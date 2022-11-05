@@ -49,3 +49,6 @@ Thumbs.db
 *.wmv
 
 /vendor
+/.env
+/public/images
+/public/videos
