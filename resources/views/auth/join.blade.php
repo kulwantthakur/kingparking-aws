@@ -1,0 +1,160 @@
+@extends('layouts.master')
+
+@section('content')
+
+<!-- START: PAGE TITLE -->
+<div class="row page-title">
+    <div class="container clear-padding text-center flight-title">
+        <h3>LOGIN/REGISTER</h3>
+        <h4 class="thank">Manage Your Account</h4>
+    </div>
+</div>
+<!-- END: PAGE TITLE -->
+
+<!-- START: LOGIN/REGISTER -->
+<div class="row login-row">
+    <div class="container clear-padding">
+            {{-- <div class="col-sm-2 useful-links">
+                <h4>Useful Links</h4>
+                <a href="{{ url('terms-conditions') }}">Terms Of Use</a>
+                <a href="{{ url('privacy') }}">Privacy Policy</a>
+                <a href="{{ url('about') }}">About Us</a>
+            </div> --}}
+            <div class="col-sm-7 sign-up-form useful-links mrg-top-0">
+                <div class="col-md-12"><h4>Sign Up</h4></div>
+                
+{{--                 @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                    @endif --}}
+
+                    <form action="{{ route('register') }}" method="POST">
+                        @csrf
+                        <div class="col-md-6">
+                            <label>First name</label>
+                            <div class="input-group">
+                                <input name="first_name" type="text" value="{{old('first_name')}}" class="form-control" placeholder="First name" required>
+                                <span class="input-group-addon"><i class="fa fa-user fa-fw"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Last name</label>
+                            <div class="input-group">
+                                <input name="last_name" type="text" value="{{old('last_name')}}" class="form-control" placeholder="Last name" required>
+                                <span class="input-group-addon"><i class="fa fa-user fa-fw"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Email</label>
+                            <div class="input-group">
+                                <input name="email" type="email" value="{{old('email')}}" class="form-control" placeholder="Email address" required>
+                                <span class="input-group-addon"><i class="fa fa-envelope-o fa-fw"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Phone</label>
+                            <div class="input-group">
+                                <input name="phone" type="text" value="{{old('phone')}}" class="form-control" placeholder="Phone Number" required>
+                                <span class="input-group-addon"><i class="fa fa-phone fa-fw"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label>Password</label>
+                            <div class="input-group">
+                                <input name="password" type="password" class="form-control password_field" placeholder="Password" required>
+                                <span class="input-group-addon password_show"><i class="fa fa-eye fa-fw"></i></span>
+                            </div> 
+                        </div>
+                        <div class="col-md-6"> 
+                            <label>Confirm Password</label>
+                            <div class="input-group">
+                                <input name="password_confirmation" type="password" class="form-control password_field" placeholder="Retype Password">
+                                <span class="input-group-addon password_show"><i class="fa fa-eye fa-fw"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label>Address</label>
+                            <div class="input-group">
+                                <input name="address" type="text" value="{{ old('address') }}" class="form-control" placeholder="Address">
+                                <span class="input-group-addon"><i class="fa fa-home"></i></span>
+                            </div>  
+                        </div>
+                        <div class="col-md-6">
+                            <label>City</label>
+                            <div class="input-group">
+                                <input name="city" type="text" value="{{ old('city') }}" class="form-control" placeholder="City">
+                                <span class="input-group-addon"><i class="fa fa-home"></i></span>
+                            </div>  
+                        </div>
+
+                        <div class="col-md-6">
+                            <label>State</label>
+                            <div class="input-group">
+                                <input name="state" type="text" value="{{ old('state') }}" min="0" class="form-control" placeholder="State">
+                                <span class="input-group-addon"><i class="fa fa-home"></i></span>
+                            </div>  
+                        </div>
+                        <div class="col-md-6">
+                            <label>Zip code</label>
+                            <div class="input-group">
+                                <input name="zip_code" type="number" value="{{ old('zip_code') }}" class="form-control" placeholder="Zip code">
+                                <span class="input-group-addon"><i class="fa fa-home"></i></span>
+                            </div>  
+                        </div>
+                        <div class="col-md-6">
+                            <label>Country</label>
+                            <div class="input-group">
+                                <select name="country" class="form-control">
+                                    <option value="USA">USA</option>
+                                    <option value="CAN">CAN</option>
+                                </select>
+                                <span class="input-group-addon"><i class="fa fa-flag"></i></span>
+                            </div>  
+                        </div>
+                        <div class="col-md-12">
+                            <input name="agree" {{ old('agree') == 'on' ? 'checked' : '' }} type="checkbox"> I agree To Terms & Conditions
+                            <button class="mrg-top-10" type="submit">REGISTER ME <i class="fa fa-edit"></i></button>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-5 login-form">
+                    <div class="col-md-12">
+                    <h4>Login</h4>
+                    <form method="POST" action="{{ route('login') }}">
+                        @csrf
+                        <label>Email</label>
+                        <div class="input-group">
+                            <input name="email" type="email" class="form-control" placeholder="Email address" required>
+                            <span class="input-group-addon"><i class="fa fa-envelope-o fa-fw"></i></span>
+                        </div>
+                        <label>Password</label>
+                        <div class="input-group">
+                            <input name="password" type="password" class="form-control password_field" placeholder="Password" required>
+                            <span class="input-group-addon password_show"><i class="fa fa-eye fa-fw"></i></span>
+                        </div>                  
+                        <label><input type="checkbox" name="remember"> Remember me</label>
+                        <button class="mrg-top-10" type="submit">LOGIN <i class="fa fa-sign-in"></i></button>
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- END: LOGIN/REGISTER -->
+        @endsection
+
+        @push('script')
+        <script>
+            $('.password_show').click(function(){
+                if($('input[type=password]').attr('type')=="password"){
+                    $('input[type=password]').attr('type', 'text');
+                }else{
+                    $('.password_field').attr('type', 'password');
+                }
+            });
+        </script>
+        @endpush

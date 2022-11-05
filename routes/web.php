@@ -1,0 +1,103 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Session;
+//
+
+//temp route
+Route::get('migrate', function(){
+    Artisan::call('migrate');
+    echo "migrated...";
+});
+Route::get('clear', function() {
+  	Artisan::call('optimize:clear');
+    Artisan::call('config:clear');
+  	Artisan::call('cache:clear');
+  	return "cleared";
+});
+//Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+//temp route end
+
+
+Auth::routes();
+//Route::get('login', 'UserController@join')->name('login');
+//Route::get('register', 'UserController@join')->name('register');
+
+Route::get('/', 'HomeController@index')->name('home');
+Route::get('about', 'FrontendController@about');
+Route::get('privacy', 'FrontendController@privacy');
+Route::get('terms-conditions', 'FrontendController@termsConditions');
+
+Route::get('low-price', 'FrontendController@lowestPrice');
+Route::get('dedicated-support', 'FrontendController@dedicatedSupport');
+Route::get('reservation-policy', 'FrontendController@reservationPolicy');
+
+
+Route::get('guest', 'ReservationController@guest');
+Route::get('remove_guest_mode', 'ReservationController@removeGuestMode');
+Route::post('cancel/{id}', 'ReservationController@cancel');
+Route::get('thankyou', 'ReservationController@thankyou')->name('thank_you');
+Route::get('get-reviews', 'cronJobController@getReviews');
+Route::get('generate-airport-slug', 'cronJobController@generateAirportSlug');
+Route::get('update-airport-slug', 'cronJobController@updateAirportSlug');
+
+Route::get('test', 'HomeController@test');
+
+//admin route
+//Route::group(['middleware' => ['auth', 'admin'], 'prefix' => 'admin'], function () {});
+Route::name('admin.')->prefix('admin')->group(function(){
+	Route::get('getlocations', function(){
+	    Artisan::call('get:locations');
+	    Session::flash('msg', 'Locations synced successfully with reservation lab');
+	    return back();
+	});
+	
+	Route::get('/', 'Admin\AdminController@showLogin');
+	Route::get('login', 'Admin\AdminController@showLogin');
+	
+	Route::middleware(['auth', 'admin'])->group(function(){
+		Route::get('dashboard', 'Admin\AdminController@dashboard');
+		Route::get('locations', 'Admin\AdminController@locations');
+		Route::get('airports', 'Admin\AdminController@airports');
+		Route::get('airport/{id}', 'Admin\AdminController@airportEdit');
+		Route::post('airport/{id}', 'Admin\AdminController@airportUpdate');
+		Route::get('reservations', 'Admin\AdminController@reservations');
+		Route::get('customers', 'Admin\AdminController@customers');
+	});
+});
+
+//user route
+Route::middleware(['auth'])->group(function(){
+	//Route::get('edit/{id}', 'ReservationController@cancel');
+	Route::get('profile', 'UserController@profile');
+	Route::post('profile/update', 'UserController@update');
+	Route::post('update-password', 'UserController@updatePassword');
+});
+
+//parking route
+Route::name('reservation.')->prefix('reservation')->group(function () {
+	Route::get('/', 'ReservationController@reservation')->name('index');
+	Route::get('detail', 'ReservationController@reservationDetails');
+	Route::get('summary', 'ReservationController@reservationSummary');
+	Route::post('confirm', 'ReservationController@confirmReservation');
+	Route::get('cancel/{id}', 'ReservationController@cancelReservation');
+	Route::get('manage/{id}', 'ReservationController@manageReservation')->name('manage');
+	Route::post('availability', 'ReservationController@availability')->name('availability');
+	Route::post('update', 'ReservationController@update')->name('update');
+	Route::get('update-time', 'ReservationController@updateDateTime');
+});
+
+//reservation route
+Route::name('bundle.')->prefix('bundle')->group(function () {
+	Route::get('/', 'BundleController@reservation')->name('index');
+	Route::get('detail', 'BundleController@reservationDetails');
+	Route::get('summary', 'BundleController@reservationSummary');
+	Route::post('confirm', 'BundleController@confirmReservation');
+});
+
+//review routes
+Route::resource('reviews', ReviewController::class);
+Route::get('location-reviews/{id}', 'ReviewController@reviewByLocationID');
+
+Route::get('{slug}', 'HomeController@airport');

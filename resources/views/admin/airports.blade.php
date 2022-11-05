@@ -1,0 +1,64 @@
+@extends('admin.layouts.master')
+
+@section('content')
+
+<div class="container-fluid">
+	<div class="row bg-title">
+		<div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
+			<h4 class="page-title">All Airports</h4> </div>
+			<div class="col-lg-9 col-sm-8 col-md-8 col-xs-12">
+				<ol class="breadcrumb">
+					<li><a href="{{ url('admin/dashboard') }}">Dashboard</a></li>
+					<li class="active">All Airports</li>
+				</ol>
+			</div>
+			<!-- /.col-lg-12 -->
+		</div>
+
+		@if(Session::has('msg'))
+		<div class="col-md-12">
+			<p class="alert alert-success">
+				 {{ Session::get('msg') }}
+				<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+			</p>
+		</div>
+		@endif
+
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="white-box">
+					<h3 class="box-title">All Locations</h3>    
+					<div class="table-responsive">
+						<table class="table">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Name</th>
+									<th>Cruise</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach($data as $d)
+								<tr>
+									<td>{{ $d->id }}</td>
+									<td>{{ $d->name }}</td>
+									<td>{{ $d->cruise==1? 'Yes':'No' }}</td>
+									<td>
+										<a href="{{ url('admin/airport')."/".$d->id }}"><i class="fa fa-edit"></i></a>
+										{{-- <a href="#"><i class="fa fa-trash"></i></a> --}}
+									</td>
+								</tr>
+								@endforeach
+							</tbody>
+						</table>
+						
+						{{ $data->render("pagination::default") }}
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- /.row -->
+	</div>
+
+	@endsection

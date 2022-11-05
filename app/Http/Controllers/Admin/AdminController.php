@@ -1,0 +1,84 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use Auth;
+use Session;
+use Carbon\Carbon;
+use App\Models\User;
+use App\Helper\ApiHelper;
+use App\Models\Location;
+use App\Models\Airport;
+use App\Models\Reservation;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+
+class AdminController extends Controller
+{
+    public function showLogin(){
+        if(Auth::check() && Auth::user()->role=="admin"){
+            return redirect('admin/dashboard');
+        }else if(Auth::check() && Auth::user()->role=="user"){
+            return redirect('/');
+        }
+        return view('admin.login');
+    }
+
+    public function dashboard(){
+        $loc_count=Location::count();
+        $res_count=Reservation::count();
+        $today_count=Reservation::whereDate('created_at', Carbon::today())->get()->count();
+        $reservations=Reservation::with('user')->orderByDesc('reservations.id')->take(10)->get();
+        return view('admin.dashboard', compact('loc_count', 'res_count', 'today_count', 'reservations'));
+    }
+
+    public function airports(){
+        $data=Airport::paginate(20);
+        return view('admin.airports', compact('data'));
+    }
+
+    public function locations(){
+        $data=Location::paginate(20);
+        return view('admin.locations', compact('data'));
+    }
+
+    // public function locationEdit($id){
+    //     $data=Location::where('id', $id)->first();
+    //     return view('admin.location_edit', compact('data'));
+    // }
+
+    // public function locationUpdate($id, Request $request){
+    //     $cruise=false;
+    //     if($request->has('cruise')){
+    //         $cruise=true;
+    //     }
+    //     $data=Location::where('id', $id)->update(['cruise'=>$cruise]);
+    //     Session::flash('msg', "Location updated successfully!");
+    //     return redirect('admin/locations');
+    // }
+
+    public function airportEdit($id){
+        $data=Airport::where('id', $id)->first();
+        return view('admin.airport_edit', compact('data'));
+    }
+
+    public function airportUpdate($id, Request $request){
+        $cruise=false;
+        if($request->has('cruise')){
+            $cruise=true;
+        }
+        $data=Airport::where('id', $id)->update(['cruise'=>$cruise]);
+        Session::flash('msg', "Airport updated successfully!");
+        return redirect('admin/airports');
+    }
+
+    public function reservations(){
+        $data=Reservation::with('user')->orderByDesc('reservations.id')->get();
+        return view('admin.reservations', compact('data'));
+    }
+
+    public function customers(){
+        $data=User::where('role', 'user')->get();
+        return view('admin.customers', compact('data'));
+    }
+}

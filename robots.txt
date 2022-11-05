@@ -1,0 +1,9 @@
+###
+# robots.txt file created at https://kingparking.us/
+# For domain: https://kingparking.us/
+###
+
+
+Sitemap: https://kingparking.us/sitemap.xml
+
+User-agent: *

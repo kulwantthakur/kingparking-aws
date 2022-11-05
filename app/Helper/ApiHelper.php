@@ -1,0 +1,275 @@
+<?php
+
+namespace App\Helper;
+
+use QrCode;
+use Cookie;
+use Session;
+use App\Models\Airport;
+use App\Models\Location;
+use Illuminate\Support\Facades\Http;
+
+class ApiHelper{
+
+    public static function getToken(){
+        if(Cookie::has('api_token')){
+            $token=Cookie::get('api_token');
+        }else{
+            if(env('APP_ENV')=="local")
+                $res_lab_key=env('RESERVATION_LAB_KEY_TEST');
+            else
+                $res_lab_key=env('RESERVATION_LAB_KEY');
+            $response = Http::post('https://api.reservationslab.com/v1/authenticate', [
+                'key' => $res_lab_key,
+                'domain' => env('RESERVATION_LAB_DOMAIN')
+            ]);
+            
+            $token=$response->object()->token;
+            Cookie::queue('api_token', $token, 50);
+        }
+        return $token;
+    }
+
+    public static function callAPI($url, $method='get', $data=null){
+        $response = Http::withToken(ApiHelper::getToken())->$method($url, $data);
+        return $response;
+    }
+
+    public static function allLocations(){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations?page=1');
+        $res=json_decode($response);
+        return $res->data;
+    }
+
+    public static function locationById($id){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations/'.$id);
+        return json_decode($response);
+    }
+
+    public static function searchLocations($airport_id){
+        // $lat=41.5048158;
+        // $lng=-73.9695832;
+        $airport=Airport::where('id', $airport_id)->first();
+        $lat=$airport->lat;
+        $lng=$airport->lng;
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations/search?lat='.$lat.'&lng='.$lng);
+        return json_decode($response);
+    }
+
+    public static function getCost($data){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/cost', 'post', $data);
+        return $response;
+    }
+
+    public static function getType($location_id, $type='both'){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations/'.$location_id.'/types?reservation_type='.$type.'');
+        return json_decode($response);
+    }
+
+    public static function createReservation($data){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/reservations', 'post', $data);
+        return json_decode($response);
+    }
+
+    public static function updateReservation($data, $id){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/reservations/'.$id, 'put', $data);
+        return json_decode($response);
+    }
+
+    public static function checkAvailability($id, $data){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/cost/'.$id, 'post', $data);
+        return json_decode($response);
+    }
+
+    public static function cancelReservation($id){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/reservations/'.$id.'/cancel', 'put');
+        return $response;
+    }
+    public static function getReservationByID($id){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/reservations/'.$id);
+        return $response;
+    }
+
+    public static function availableLocations($airport_id, $from, $to, $type, $spots=1, $price_limit=0, $rooms=1, $guests=1){
+        $list=ApiHelper::searchLocations($airport_id);
+        $data=[];
+        if($price_limit !=0){
+            $price_limit=explode(",", $price_limit);
+        }
+
+        $list_arr=(array)$list;
+        if(!array_key_exists('data', $list_arr)){
+            //divide guest on rooms
+            $guest_array=Helpers::guestsArray($rooms, $guests);
+            foreach($list as $l){
+                if(($l->id !=194 && $l->id !=34 && $l->id !=126 && $l->id !=196 && $l->id !=195) || env('APP_ENV')=="local"){
+                //get type
+                $types=ApiHelper::getType($l->id, $type);
+
+                if(!empty($types->$type)){
+                    //$type_id=$types->parking[0]->id;
+                    $type_id=$types->$type[0]->id;
+                    $type_name=$types->$type[0]->name;
+                }
+                
+                //get price
+                if(!empty($type_id)){
+                    $get_cost = array('items' =>[array("type"=>$type, "from_date"=> $from, "to_date"=> $to, "number_of_spots"=> $spots, "number_of_rooms"=> $rooms, 'guests_in_rooms'=>$guest_array, "type_id"=>$type_id)], 'location_id'=>$l->id);
+                    $cost=ApiHelper::getCost($get_cost);
+                    if($cost->successful()){
+                        $cost=json_decode($cost);
+                        $sold_out=(string)$type."_sold_out";
+
+                        if(!empty($cost->rates) && $cost->reservation->$sold_out==false){
+                            if($price_limit==0 || ($price > $price_limit[0] && $price < $price_limit[1])){
+                                $array=['location'=>$l, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];
+                                array_push($data, $array);
+                            }
+                        }else{
+                            $array=['location'=>$l, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];
+                                array_push($data, $array);
+                        }
+                    }
+                    // else{
+                    //     return json_decode($cost);
+                    // }
+                }else{
+                    $array=['location'=>$l, 'type_name'=>"Not available", 'type_id'=>0, 'cost'=>[]];
+                    array_push($data, $array);
+                }
+            }
+        }//end for loop
+        }
+        return json_decode(json_encode($data));
+    }
+    
+    public static function locationTypeAndCost($id, $from, $to, $location_type='both', $spots=1, $type_id=0, $rooms=1, $guests=1, $guest_array=[]){
+        $data=[];
+        $types=ApiHelper::getType($id, $location_type);
+        foreach($types->$location_type as $type){
+            $get_cost = array('items' =>[array("type"=>$location_type, "from_date"=> $from, "to_date"=> $to, "number_of_spots"=> $spots, 'number_of_rooms'=>$rooms, 'guests_in_rooms'=>$guest_array, "type_id"=>$type->id)], 'location_id'=>$id);
+
+            $cost=ApiHelper::getCost($get_cost);
+            if($cost->successful()){
+                $cost=json_decode($cost);
+                $price=$cost->rates[0]->price;
+                $array=['type_id'=>$type->id, 'type_name'=>$type->name, 'price'=>$price, 'cost'=>$cost];
+                if($type_id==0){
+                    array_push($data, $array);
+                }else if($type_id==$type->id){
+                    array_push($data, $array);
+                }
+            }else{
+                return json_decode($cost);
+            }
+        }
+        return json_decode(json_encode($data));
+    }
+
+    //Bundle
+    public static function availableBundleLocations($airport_id, $from, $to, $type, $spots=1, $price_limit=0, $rooms=1, $guests=1){
+        $list=ApiHelper::searchLocations($airport_id);
+        $data=[];
+        if($price_limit !=0){
+            $price_limit=explode(",", $price_limit);
+        }
+        
+        $list_arr=(array)$list;
+        if(!array_key_exists('data', $list_arr)){
+            //divide guest on rooms
+            $guest_array=Helpers::guestsArray($rooms, $guests);
+            foreach($list as $l){
+                //get type
+                $types=ApiHelper::getType($l->id, $type);
+
+                if(!empty($types->bundle)){
+                    $type_id=$types->bundle[0]->id;
+                    $type_name=$types->bundle[0]->name;
+                }
+
+                //get price
+                if(!empty($type_id)){
+                    $get_cost = array(
+                        'location_id'=>$l->id,
+                        'bundle_id'=>$type_id,
+                        'items' =>[
+                            array(
+                                "type"=>'parking',
+                                "from_date"=> $from,
+                                "to_date"=> $to,
+                                "number_of_spots"=> $spots
+                            ),
+                            array(
+                                "type"=>'room',
+                                "from_date"=> $from,
+                                "to_date"=> $to,
+                                "number_of_rooms"=> $rooms, 
+                                'guests_in_rooms'=>$guest_array
+                            )
+                        ]
+                    );
+                    $cost=ApiHelper::getCost($get_cost);
+                    if($cost->successful()){
+                        $cost=json_decode($cost);
+                        if(!empty($cost->rates) && $cost->reservation->sold_out==false){
+                            if($price_limit==0 || ($price > $price_limit[0] && $price < $price_limit[1])){
+                                $array=['location'=>$l, 'type_name'=>$type_name, 'cost'=>$cost];
+                                array_push($data, $array);
+                            }
+                        }else{
+                            $array=['location'=>$l, 'type_name'=>$type_name, 'cost'=>$cost];
+                                array_push($data, $array);
+                        }
+                    }
+                    // else{
+                    //     return json_decode($cost);
+                    // }
+                }
+            }
+        }
+        return json_decode(json_encode($data));
+    }
+    public static function locationBundleTypeAndCost($id, $from, $to, $location_type='both', $spots=1, $type_id=0, $rooms=1, $guests=1){
+        $data=[];
+        $types=ApiHelper::getType($id, $location_type);
+        //divide guest on rooms
+        $guest_array=Helpers::guestsArray($rooms, $guests);
+        foreach($types->bundle as $type){
+            $get_cost = array(
+                'location_id'=>$id,
+                'bundle_id'=>$type->id,
+                'items' =>[
+                    array(
+                        "type"=>'parking',
+                        "from_date"=> $from,
+                        "to_date"=> $to,
+                        "number_of_spots"=> $spots
+                    ),
+                    array(
+                        "type"=>'room',
+                        "from_date"=> $from,
+                        "to_date"=> $to,
+                        "number_of_rooms"=> $rooms, 
+                        'guests_in_rooms'=>$guest_array
+                    )
+                ]
+            );
+
+            $cost=ApiHelper::getCost($get_cost);
+            if($cost->successful()){
+                $cost=json_decode($cost);
+                $price=$cost->rates[0]->price;
+                $array=['type_id'=>$type->id, 'type_name'=>$type->name, 'price'=>$price, 'cost'=>$cost];
+                if($type_id==0){
+                    array_push($data, $array);
+                }else if($type_id==$type->id){
+                    array_push($data, $array);
+                }
+            }else{
+                return json_decode($cost);
+            }
+        }
+        return json_decode(json_encode($data));
+    }
+    //Bundle end
+}

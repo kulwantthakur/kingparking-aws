@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Location;
+use App\Models\Review;
+use App\Models\Airport;
+use Illuminate\Support\Str;
+
+class cronJobController extends Controller
+{
+
+    public function getReviews(){
+        $locations=Location::all();
+        foreach($locations as $location){
+            $place_details= \Helpers::getPlaceDetails($location->name);
+            $response=json_decode($place_details);
+            $reviews=@$response->result->reviews;
+            if(is_array($reviews) && count($reviews) > 0){
+                foreach($reviews as $review){
+                    if($review->rating==5){
+                    Review::updateOrCreate(
+                        [
+                            'author_name'=>$review->author_name,
+                            'review_date_int'=>$review->time, 
+                            'location_id'=>$location->location_id
+                        ],[
+                            'location_id'=>$location->location_id,
+                            'author_name'=>$review->author_name,
+                            'rating'=>$review->rating,
+                            'review_text'=>$review->text,
+                            'review_date'=>date("Y-m-d H:i:s", $review->time),
+                            'overall_rating'=>$response->result->rating,
+                            'time_description'=>$review->relative_time_description,
+                            'review_date_int'=>$review->time
+                    ]);
+                    }
+                }
+            }
+        }
+        return ['status'=>1, 'message'=>'Reviews updated successfully!'];
+    }
+
+    public function generateAirportSlug(){
+        $airports=Airport::where('slug', null)->get();
+        foreach($airports as $ap){
+            $name=preg_replace("/\([^)]+\)/","", $ap->name.' parking');
+            $slug = Str::slug($name);
+            $ap->slug=$slug;
+            $ap->save();
+        }
+    }
+
+        public function updateAirportSlug(){
+            $airports=Airport::all();
+            foreach($airports as $ap){
+                $slug_array=collect(explode("-", $ap->slug));
+                if(!$slug_array->contains('parking')){
+                    $new_slug=  $ap->slug.'-parking';
+                    $ap->slug=$new_slug;
+                    $ap->save();
+                }
+            }
+            return "slug updated successfully!";
+        }
+
+}
