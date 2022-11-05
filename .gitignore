@@ -52,3 +52,4 @@ Thumbs.db
 /.env
 /public/images
 /public/videos
+/.htaccess
