@@ -689,9 +689,10 @@
           slide_counter           :   1,    //Display slide numbers
           slide_captions          :   1,    //Slide caption (Pull from "title" in slides array)
           slides          :   [   //Slideshow Images
+          {image : 'assets/images/parking2.jpeg', title : 'Slide 1'},
           {image : 'assets/images/airport-parking.jpg', title : 'Slide 1'},
           // old image is airport.JPG
-          // {image : 'assets/images/cruise.jpeg', title : 'Slide 2'},
+          {image : 'assets/images/seattle_tacoma.jpg', title : 'Slide 2'},
           ]
         });
       
