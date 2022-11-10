@@ -1116,7 +1116,7 @@ h5 {
 }
 .vertical-search,
 .full-width-search {
-	padding: 60px 0px; 
+	padding: 20px 0px 100px 0px; 
 }
 .tran-search-box .tab-content {
 	background: rgba(10, 49, 82, 0.5);
