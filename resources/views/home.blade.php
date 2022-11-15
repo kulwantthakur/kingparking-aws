@@ -8,8 +8,8 @@
   <div class="row full-width-search">
     <div class="container clear-padding">
       <div class="col-md-10 search-section">
-        <h1 style="color: #FFCE45;"><b>Affordable, Safe & Reliable Airport Parking</b></h1>
-        <p style="color: white; margin-bottom: 40px;">Find the perfect parking spot for your next trip, Whether you are travelling by air or by sea, King Parking is here to help you. Worry less about your parking during your travels.</p>
+        <h1 style="color: #FFCE45;"><b>Affordable, Safe, Secure, & Reliable Airport Parking</b></h1>
+        <p style="color: white; margin-bottom: 40px;">Find the perfect parking spot for your next trip, Whether you are travelling by air or by sea, King Parking is here to help you. Worry less about your parking during your travels. Always An Available Space, with Lowest Price.</p>
         <div role="tabpanel">
           <!-- BEGIN: CATEGORY TAB -->
           <ul class="nav nav-tabs search-top" role="tablist" id="searchTab">
@@ -487,14 +487,14 @@
         <h4>REASONS TO TRUST US</h4>
         <div class="space"></div>
         <p>
-          KingParking.us customer service team is available through email, chat, or phone to assist you anytime.
+          Active SSL(Security Certificate) keeps your credit card payment and private information safe, <br> and is never shared with any other parties or third-party advertising campaigns.
         </p>
       </div>
       <div class="col-md-4 col-sm-4 wow slideInLeft">
         <div class="choose-us-item text-center">
           <div class="choose-icon"><i class="fa fa-suitcase"></i></div>
           <h4>Lowest Price</h4>
-          <p>By booking on KingParking.us site you can save up to 75% off compared to the cost of on-airport parking. Complimentary transportation to and from airport terminals. Free cancelation.</p>
+          <p>Pricing as low as $2.95, depending on length and time of stay, space availability, and seasonal cost variances. We provide lowest fees with the highest quality of security, safety & convenience to you and your vehicle.</p>
           <a href="{{ url('low-price') }}">KNOW MORE</a>
         </div>
       </div>
@@ -502,7 +502,7 @@
         <div class="choose-us-item text-center">
           <div class="choose-icon"><i class="fa fa-phone"></i></div>
           <h4>Dedicated Support</h4>
-          <p>KingParking.us customer service team is available through email, chat, or phone to assist you anytime.</p>
+          <p>KingParking.us customer service team is available through email, chat, or phone to assist you anytime. Friendly Web Access Best Customer Support Less Wait Time at Facility Vehicle Security.</p>
           <a href="{{ url('dedicated-support') }}">KNOW MORE</a>
         </div>
       </div>
@@ -510,7 +510,7 @@
         <div class="choose-us-item text-center">
           <div class="choose-icon"><i class="fa fa-smile-o"></i></div>
           <h4>Reservations Policy</h4>
-          <p>Our goal at KingParking.us is to make your purchasing experience easy, efficient and affordable, so we can get you on your way to your travel destination. Any Question? contact us at: Park@kingparking.us</p>
+          <p>Free cancelation, Our goal at KingParking.us is to make your purchasing experience easy, efficient and affordable, so we can get you on your way to your travel destination. Any Question? contact us at: Park@kingparking.us</p>
           <a href="{{ url('reservation-policy') }}">KNOW MORE</a>
         </div>
       </div>
