@@ -581,6 +581,9 @@ h5 {
 	.search-section {
 		margin-top: 0px !important;
 		margin-bottom: 0px !important;
+		margin: 0 auto;
+		opacity: 0.8;
+    	max-width: 356px;
 	}
 	.transparent-menu .dropdown-menu li a{
 		text-align: left;
@@ -599,7 +602,7 @@ h5 {
 		overflow: hidden;
 	}
 	li.text-tab {
-    	width: 163px;
+    	width: 157px;
 	}
 	.search-section .nav > li > a {
     	padding: 13px 6px !important;
@@ -631,6 +634,9 @@ h5 {
 	    left: 0;
 	    width: 100%;
 	    height: 100%;
+	}
+	.search-section .tab-content{
+		padding: 3px 5px 15px 5px !important;
 	}
 
 }
@@ -1116,7 +1122,7 @@ h5 {
 }
 .vertical-search,
 .full-width-search {
-	padding: 60px 0px; 
+	padding: 20px 0px 100px 0px; 
 }
 .tran-search-box .tab-content {
 	background: rgba(10, 49, 82, 0.5);
@@ -1235,7 +1241,7 @@ h5 {
 .rating-box img {
 	max-width: 100%;
 	min-height: auto !important;
-} 
+}
 .home-product .image-sm {
 	position: relative;
 }
@@ -2453,8 +2459,12 @@ h5 {
 			15. flight-list.html 
 *********************************************************************************/
 .modify-flight {
-	background: url('../images/bg-image10.jpg');
-	background-attachment: fixed;
+	background: url('../images/bg-image10.jpeg');
+	width: 100% !important;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: cover;
+	/*background-attachment: fixed;*/
 	/*background-size: contain;*/
 }
 .filter-area .airline-filter  img {
@@ -7544,7 +7554,7 @@ h5 {
     margin-top: 55px;
 }
 .best-airport{
-	margin-bottom: 4px;
+	margin-bottom: 12px;
 }
 .best-airport a:hover, .best-airport a:active {
     color: #264ad7;
