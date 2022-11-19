@@ -77,7 +77,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <!-- BEGIN: PRELOADER -->
-@if(!Request::segment(1)=="summary")
+@if(Request::segment(2)!="summary")
 <div id="loader" class="load-full-screen">
     <div class="loading-animation">
         <span><i class="fa fa-plane"></i></span>

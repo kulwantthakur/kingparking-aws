@@ -695,7 +695,10 @@
           {image : 'assets/images/car-parking.jpeg', title : 'Slide 3'},
           ]
         });
-      
+      $('.search-button').click(function(){
+        $(".search-button").css("opacity", "0.5");
+        $('.search-button').text('Finding...');
+      });
   });
 </script>
 @endpush

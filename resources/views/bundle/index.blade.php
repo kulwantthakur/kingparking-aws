@@ -4,7 +4,7 @@
 
 <!-- START: MODIFY SEARCH -->
 	<div class="row modify-search modify-flight">
-		<div class="container clear-padding">
+		<div class="container">
 			<form method="GET" action="{{ url('reservation') }}">
 				<input type="hidden" name="cruise" value="{{ Request::get('cruise') }}">
 				<input type="hidden" name="type" value="{{ Request::get('type') }}">
