@@ -77,6 +77,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <!-- BEGIN: PRELOADER -->
+@if(!Request::segment(1)=="summary")
 <div id="loader" class="load-full-screen">
     <div class="loading-animation">
         <span><i class="fa fa-plane"></i></span>
@@ -85,6 +86,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span><i class="fa fa-suitcase"></i></span>
     </div>
 </div>
+@endif
 <!-- END: PRELOADER -->
 
 <!-- BEGIN: SITE-WRAPPER -->

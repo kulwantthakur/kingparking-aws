@@ -214,6 +214,7 @@
 										</div> --}}
 										<div class="col-md-12">
 											<button id="confirm_booking" type="submit">CONFIRM BOOKING <i class="fa fa-chevron-right"></i></button>
+											<p id="confirm_text"></p>
 										</div>
 									</div>
 
@@ -543,6 +544,8 @@
 		if($("#card_number").val() !="" && $("#cvc").val() !=""){
 	    	$("#confirm_booking").css("opacity", "0.5");
 	    	$("#confirm_booking").prop('disabled', true);
+			$("#confirm_booking").text('Processing....');
+			$("#confirm_text").text('Please wait, It will take a while to complete the process.');
 	    	$("#confirm_reservation").submit();
 	    }
 	});
