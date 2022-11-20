@@ -22,7 +22,7 @@ class ReservationController extends Controller
     use Payment;
     public function reservation(Request $request)
     {
-        Log::info('Index Landing Url: '.url()->full());
+        Log::info('Index page Url: '.url()->full());
         $airpot_id=$request->location;
         $spots=$request->spots;
         $room=$request->room;
@@ -74,6 +74,7 @@ class ReservationController extends Controller
 
     public function reservationDetails(Request $request)
     {
+        Log::info('detail page Url: '.url()->full());
         $location_id=$request->location;
         $location=ApiHelper::locationById($location_id);
         $spots=$request->spots;
@@ -132,6 +133,7 @@ class ReservationController extends Controller
 
     public function reservationSummary(Request $request)
     {
+        Log::info('summary page Url: '.url()->full());
         if($request->has('type_id') && Session::has('reservation')){
             $type_id=$request->type_id;
             $res=Session::get('reservation');
@@ -183,6 +185,8 @@ class ReservationController extends Controller
             $res=Session::get('reservation');
             $res['card_number']=$request->card_number;
             Session::put('reservation', $res);
+
+            Log::info('confirm start : '.url()->full().'for location id'.$res['location_id']);
             //customer
             if(Auth::check()){
                 $name=Auth::user()->first_name.' '.Auth::user()->last_name;
@@ -213,13 +217,16 @@ class ReservationController extends Controller
             //create customer profiel on auhtorize.net
             $expiry=$request->expiry_month.'-'.$request->expiry_year;
             $user=User::find($user_id);
+            
+            Log::info('User ID : '.$user_id);
+
             if(!empty($user->customer_profile_id) && !empty($user->payment_profile_id)){
                 $customer_profile_id=$user->customer_profile_id;
                 $payment_profile_id=$user->payment_profile_id;
                 $response=$this->authorizeUpdateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
                 if (($response != null) && ($response->getMessages()->getResultCode() == "Ok"))
                 {
-                    Log::info('Authorize customer updated successfully ID:'.$user->id);
+                    //Log::info('Authorize customer updated successfully ID:'.$user->id);
                 }
             }else{
                 $response=$this->authorizeCreateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
@@ -228,7 +235,7 @@ class ReservationController extends Controller
                     $user->customer_profile_id=$response->getCustomerProfileId();
                     $user->payment_profile_id=$paymentProfiles[0];
                     $user->save();
-                    Log::info('Authorize customer created ID'.$user->id);
+                    //Log::info('Authorize customer created ID'.$user->id);
                 } else {
                     $errorMessages = $response->getMessages()->getMessage();
                     Session::flash('msg', ['error', $errorMessages[0]->getText()]);
@@ -360,6 +367,7 @@ class ReservationController extends Controller
                     return back();
                 }
             }else{
+                Log::info('transaction_id 0: '.$user_id.'location_id'.$res['location_id']);
                 Session::flash('msg', ['error', 'Payment cannot be processed!']);
                 return back();
             }
