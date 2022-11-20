@@ -696,7 +696,7 @@
           ]
         });
       $('.search-button').click(function(){
-        $(".search-button").css("opacity", "0.5");
+        $(".search-button").css("opacity", "0.7");
         $('.search-button').text('Finding...');
       });
   });

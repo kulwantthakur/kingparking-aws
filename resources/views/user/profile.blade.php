@@ -46,7 +46,7 @@
 								<div class="field-entry">
 									<div class="col-md-9 col-sm-8 col-xs-12 clear-padding">
 										<p><i class="fa fa-map-marker"></i>
-											{{ $d->location->name }}
+											{{ @$d->location->name }}
 										</p>
 									</div>
 									<div class="col-md-3 col-sm-4 col-xs-12">
@@ -146,7 +146,7 @@
 											<img src="{{ $d->location->image }}" alt="image">
 										</div>
 										<div class="col-md-4 col-sm-4">
-											<h4>{{ $d->location->name }} 
+											<h4>{{ @$d->location->name }} 
 												{{-- <i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i> --}}
 											</h4>
 											<p>Check In: {{ Helpers::getStringDate($d->check_in) }} </p>
