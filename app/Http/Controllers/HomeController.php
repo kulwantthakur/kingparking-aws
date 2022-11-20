@@ -48,37 +48,41 @@ class HomeController extends Controller
         return view('home', $data);
     }
     public function airport($slug){
-        Log::info('Slug Landing Url: '.url()->full());
-        $airports=Airport::where('cruise', 0)->orderBy('name')->get();
-        $airport=Airport::where('slug', $slug)->first();
-        $title='';
-        $description='';
-        if($airport){
-            $title=$airport->title;
-            $description=$airport->description;
-        }
-
-        //for date picker to select on load
-        $min = (date('i') < 30) ? '30':'00';
-        //api requirement
-        $check_in_time = date('H').':'.$min;
-        $check_out_time = date('H:i', strtotime( '+1 hour', strtotime($check_in_time)));
-
-        $from=Carbon::now()->addDays(2)->format('Y-m-d').' '.$check_in_time.':00';
-        $to=Carbon::now()->addDays(3)->format('Y-m-d').' '.$check_out_time.':00';
-
-        $data=ApiHelper::availableLocations($airport->id, $from, $to, 'parking');
-        
-        if(isset($data->status_code)){
-            Session::flash('msg', ['error', $data->message]);
-            if(!empty($data->errors)){
-                return back()->withErrors($data->errors);
+        try {
+            Log::info('Slug Landing Url: '.url()->full());
+            $airports=Airport::where('cruise', 0)->orderBy('name')->get();
+            $airport=Airport::where('slug', $slug)->first();
+            $title='';
+            $description='';
+            if($airport){
+                $title=$airport->title;
+                $description=$airport->description;
             }
-            $data=[];
-            return back();
-        }
 
-        return view('reservation.index', compact('airports', 'airport', 'data', 'title', 'description', 'check_in_time', 'check_out_time'));
+            //for date picker to select on load
+            $min = (date('i') < 30) ? '30':'00';
+            //api requirement
+            $check_in_time = date('H').':'.$min;
+            $check_out_time = date('H:i', strtotime( '+1 hour', strtotime($check_in_time)));
+
+            $from=Carbon::now()->addDays(2)->format('Y-m-d').' '.$check_in_time.':00';
+            $to=Carbon::now()->addDays(3)->format('Y-m-d').' '.$check_out_time.':00';
+
+            $data=ApiHelper::availableLocations($airport->id, $from, $to, 'parking');
+            
+            if(isset($data->status_code)){
+                Session::flash('msg', ['error', $data->message]);
+                if(!empty($data->errors)){
+                    return back()->withErrors($data->errors);
+                }
+                $data=[];
+                return back();
+            }
+            return view('reservation.index', compact('airports', 'airport', 'data', 'title', 'description', 'check_in_time', 'check_out_time'));
+        } catch (\Exception $e) {
+            Log::info('Reservation Exception: '.$e->getMessage());
+            return redirect('/');
+        }
     }
 
     public function test(){
