@@ -22,6 +22,7 @@ class ReservationController extends Controller
     use Payment;
     public function reservation(Request $request)
     {
+        Log::info('Index Landing Url: '.url()->full());
         $airpot_id=$request->location;
         $spots=$request->spots;
         $room=$request->room;
@@ -304,11 +305,17 @@ class ReservationController extends Controller
 
             if(isset($data->status_code)){
                 Session::flash('msg', ['error', $data->message]);
+                Log::info('Create Reservation Error: '.$data->message);
                 if(!empty($data->errors)){
+                    try {
+                        Log::info('Reservation Errors: '.print_r($data->errors, true));
+                    } catch (\Exception $e) {
+                        Log::info('Reservation Exception: '.$e->getMessage());
+                    }
                     return back()->withErrors($data->errors);
                 }
                 return back();
-            } 
+            }
 
             if($data->reservation_number !=null){
                     Reservation::create([

@@ -37,6 +37,7 @@ class HomeController extends Controller
      */
     public function index()
     {
+        Log::info('Home Landing Url: '.url()->full());
         if(Auth::check() && Auth::user()->role=="admin"){
             return redirect('admin/dashboard');
         }
@@ -47,6 +48,7 @@ class HomeController extends Controller
         return view('home', $data);
     }
     public function airport($slug){
+        Log::info('Slug Landing Url: '.url()->full());
         $airports=Airport::where('cruise', 0)->orderBy('name')->get();
         $airport=Airport::where('slug', $slug)->first();
         $title='';
