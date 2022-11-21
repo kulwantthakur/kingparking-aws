@@ -2,9 +2,11 @@
 
 namespace App\Helper;
 
+use Carbon\Carbon;
 use QrCode;
 use Cookie;
 use Session;
+use App\Models\SiteSetting;
 use App\Models\Airport;
 use App\Models\Location;
 use Illuminate\Support\Facades\Http;
@@ -12,6 +14,27 @@ use Illuminate\Support\Facades\Http;
 class ApiHelper{
 
     public static function getToken(){
+        // $ss=SiteSetting::where('api_token_name', 'reservation_lab_token')->first();
+        // if($ss && $ss->api_token_expiry > now()->format('Y-m-d H:i')){
+        //     $token=$ss->api_token;
+        // }else{
+        //     if(env('APP_ENV')=="local")
+        //         $res_lab_key=env('RESERVATION_LAB_KEY_TEST');
+        //     else
+        //         $res_lab_key=env('RESERVATION_LAB_KEY');
+        //     $response = Http::post('https://api.reservationslab.com/v1/authenticate', [
+        //         'key' => $res_lab_key,
+        //         'domain' => env('RESERVATION_LAB_DOMAIN')
+        //     ]);
+            
+        //     $token=$response->object()->token;
+        //     $ss->api_token=$token;
+        //     $ss->api_token_expiry=Carbon::now()->addMinutes(3);
+        //     $ss->save();
+        // }
+        // return $token;
+
+        //old code
         if(Cookie::has('api_token')){
             $token=Cookie::get('api_token');
         }else{

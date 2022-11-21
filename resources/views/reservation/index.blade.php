@@ -328,7 +328,7 @@
 			<div class="col-md-12">
 				<div class="hotel-list-view">
 					<h3 class="text-center text-blue"><b>SOLD OUT<b></h3>
-						<p class="text-center">Please change dates to see different results</p>
+						<p class="text-center">Please change the dates to see the different results</p>
 					</div>
 					<br>
 				</div>
