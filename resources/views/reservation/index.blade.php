@@ -183,7 +183,6 @@
 				@if(!isset($_GET['type']) || Request::get('type')=='parking')
 				<h1 style="margin-top: 50px; margin-left: 20px; font-size: 30px;">Parking at {{ $airport->name }}</h1><hr>
 				@endif
-				
 				@foreach($data as $d)
 				<?php
 				/*$link=url('reservation/detail').'?location='.$d->location->id.'&check_in='.Request::query('check_in').'&check_out='.Request::query('check_out').'&spots='.Request::query('spots').'&room='.Request::query('room').'&guests='.Request::query('guests').'&type='.Request::query('type');
@@ -329,6 +328,7 @@
 			<div class="col-md-12">
 				<div class="hotel-list-view">
 					<h3 class="text-center text-blue"><b>SOLD OUT<b></h3>
+						<p class="text-center">Please change dates to see different results</p>
 					</div>
 					<br>
 				</div>
