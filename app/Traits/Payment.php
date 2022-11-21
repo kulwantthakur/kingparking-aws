@@ -95,7 +95,7 @@ trait Payment{
 
     public function authorizeCreateCustomerProfile(User $user, $card, $expiry, $cvc)
     {
-        Log::info('Authorize customer create init ID:'.$user->id);
+        //Log::info('Authorize customer create init ID:'.$user->id);
         $refId = 'ref' . time();
         // Set credit card information for payment profile
         $creditCard = new AnetAPI\CreditCardType();
@@ -144,7 +144,7 @@ trait Payment{
 
     public function authorizeUpdateCustomerProfile(User $user, $card, $expiry, $cvc)
     {
-        Log::info('Authorize customer update init ID:'.$user->id);
+        //Log::info('Authorize customer update init ID:'.$user->id);
         $customerProfileId = $user->customer_profile_id;
         $customerPaymentProfileId = $user->payment_profile_id;
         // Set the transaction's refId
