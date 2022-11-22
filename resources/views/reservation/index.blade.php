@@ -271,10 +271,17 @@
 										}*/
 										$review_count=App\Models\Review::where('location_id', $d->location->id)->count();
 									?>
+									@if($review_count)
 									<a href="javascript:void(0)" onclick="openReviewModal({{ $d->location->id  }})">
 										<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><br>
 										<span>Reviews ({{ $review_count }})</span>
 									</a>
+									@else
+									<a href="javascript:void(0)" onclick="javascript:void(0);">
+										<i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><br>
+										<span>Reviews ({{ $review_count }})</span>
+									</a>
+									@endif
 									
 								</div>
 							</div>
