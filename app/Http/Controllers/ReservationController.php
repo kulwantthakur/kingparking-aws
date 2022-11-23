@@ -151,8 +151,8 @@ class ReservationController extends Controller
         //divide guest on rooms
         $guest_array=Helpers::guestsArray($res['room'], $res['guests']);
         $types=ApiHelper::locationTypeAndCost($res['location_id'], $res['from'], $res['to'], $booking_type, $res['spots'], $type_id, $res['room'], $res['guests'], $guest_array);
-        
         $types=$types[0];
+    
         $service_fee=Helpers::getServiceFee($location->currency->code);
         $grand_total=$types->cost->reservation->grand_total + $service_fee;
         $pay_now=$grand_total - $types->cost->reservation->due_at_location;
@@ -360,16 +360,18 @@ class ReservationController extends Controller
                             'phone'=>$phone
                         ];
 
-                        $reservation->reservation_number = $data->reservation_number;
-                        $reservation->total_price=$res['grand_total'];
-                        $reservation->paid=$pay_now;
-                        $reservation->paid_usd=$usd_amount;
-                        $reservation->transaction_id=$transaction_id;
-                        $reservation->api_data= json_encode($data);
-                        $reservation->email_data=json_encode($emailData);
-                        $reservation->reservation_data=json_encode($res);
-                        $reservation->save();
-
+                        Reservation::where('id', $reservation->id)->update(
+                                [
+                                    'reservation_number' => $data->reservation_number,
+                                    'total_price'=> $res['grand_total'],
+                                    'paid' => $pay_now,
+                                    'paid_usd' => $usd_amount,
+                                    'transaction_id' => $transaction_id,
+                                    'api_data' =>  json_encode($data),
+                                    'email_data' => json_encode($emailData),
+                                    'reservation_data' => json_encode($res)
+                                ]
+                        );
 
                         Mail::to(env('KP_EMAIL'))
                         ->cc($email)

@@ -31,7 +31,7 @@
 				<div id="review-booking" class="tab-pane fade in active">
 					<div class="col-md-8 col-sm-8">
 						<div class="location-box">
-							<h4 class="header-box">Your Selected location</h4>
+							<h4 class="header-box">Your Selected location  </h4>
 							<div class="booking-summary-v2">
 								<div class="col-md-3 col-sm-6 clear-padding">
 									@if($location->photos)
@@ -213,8 +213,12 @@
 											<label><input type="checkbox" name="alert"> Save this card for future</label>
 										</div> --}}
 										<div class="col-md-12">
+											@if(isset($types->cost->reservation->parking_sold_out) && $types->cost->reservation->parking_sold_out)
+											<button id="sold_out" disabled="true" style="opacity: 0.6;">SOLD OUT</button>
+											@else
 											<button id="confirm_booking" type="submit">CONFIRM BOOKING <i class="fa fa-chevron-right"></i></button>
 											<p id="confirm_text"></p>
+											@endif
 										</div>
 									</div>
 
@@ -241,6 +245,11 @@
 						<div class="sidebar-item">
 							<h4><i class="fa fa-bookmark"></i>Booking Details <a class="pull-right btn btn-sm btn-success" onclick="showModal();">Edit</a></h4>
 							<div class="sidebar-body">
+								@if(isset($types->cost->reservation->parking_sold_out) && $types->cost->reservation->parking_sold_out)
+								<div class="text-center text-danger">
+									<p><b style="font-size: 18px;">Sold Out in selected dates</b></p>
+								</div>
+								@endif
 								<div class="padd-bot-10">Check In 
 									<span class="pull-right">
 										{{ Helpers::getStringDate($res['from'], 'Y-m-d H:i:s', 'd M Y h:i a') }}
@@ -261,6 +270,7 @@
 									<b>Note: {{ $types->cost->warning }}</b>
 								</div>
 								@endif
+
 								<hr>
 								<div class="padd-bot-10">
 									{{-- {{ $currency."".$types->price }} <span class="text-blue">x</span> {{ $types->number_of_days }} days --}}
