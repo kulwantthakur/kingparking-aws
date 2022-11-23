@@ -15,7 +15,7 @@ class AddColumnToTableUsers extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('last_reservation_status')->default(1);
-            $table->string('last_reservation_amount');
+            $table->string('last_reservation_amount')->default(0);
         });
     }
 
@@ -27,7 +27,8 @@ class AddColumnToTableUsers extends Migration
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->dropColumn('last_reservation_status');
+            $table->dropColumn('last_reservation_amount');
         });
     }
 }

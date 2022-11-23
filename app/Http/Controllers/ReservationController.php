@@ -180,13 +180,15 @@ class ReservationController extends Controller
         return redirect(url('reservation/summary?type_id='.$request->type_id));
     }
 
+
+
     public function confirmReservation(Request $request){
         try {
             $res=Session::get('reservation');
             $res['card_number']=$request->card_number;
             Session::put('reservation', $res);
 
-            Log::info('confirm start : '.url()->full().'for location id: '.$res['location_id']);
+            Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location_id']);
             //customer
             if(Auth::check()){
                 $name=Auth::user()->first_name.' '.Auth::user()->last_name;
@@ -213,6 +215,23 @@ class ReservationController extends Controller
                 Session::flash('msg', ['error', 'Customer data not found!']);
                 return back();
             }
+            $location=ApiHelper::locationById($res['location_id']);
+
+            //save reservation in database
+            $reservation=Reservation::create([
+                'user_id'=>$user_id,
+                'location_id'=>$res['location_id'],
+                'type'=>$res['type'],
+                'reservation_number'=>'',
+                'total_price'=>$res['grand_total'],
+                'paid'=>'0',
+                'paid_usd'=>'0',
+                'check_in'=>$res['from'],
+                'check_out'=>$res['to'],
+                'transaction_id'=>'',
+                'currency_code'=>$location->currency->code
+            ]);
+            //end save
 
             //create customer profiel on auhtorize.net
             $expiry=$request->expiry_month.'-'.$request->expiry_year;
@@ -242,12 +261,12 @@ class ReservationController extends Controller
                     return back();
                 }
             }
-            //end customer
+            //end customer profile
 
 
+            //charge customer
             $pay_now=$res['pay_now'];
             $guests_name=$request->guests_name;
-            $location=ApiHelper::locationById($res['location_id']);
             if($location->parking_due_at_location==0 && $res['type']=="parking"){
                 $pay_now=$res['grand_total'];
             }else if($location->room_due_at_location==0 && $res['type']=="room"){
@@ -259,9 +278,9 @@ class ReservationController extends Controller
             if(Session::has('transaction_id')){
                 $transaction_id=Session::get('transaction_id');
             }{
-                $statement = \DB::select("SHOW TABLE STATUS LIKE 'reservations'");
-                $nextId = $statement[0]->Auto_increment;
-                $charge_response=$this->chargeCustomer($user, $usd_amount, $nextId);
+                // $statement = \DB::select("SHOW TABLE STATUS LIKE 'reservations'");
+                // $nextId = $statement[0]->Auto_increment;
+                $charge_response=$this->chargeCustomer($user, $usd_amount, $reservation->id);
                 $transaction_id=Session::get('transaction_id');
                 if($charge_response!=""){
                     $data=['user'=>$user, 'msg'=>$charge_response];
@@ -272,6 +291,7 @@ class ReservationController extends Controller
                     return back();
                 }
             }
+            //charge customer end
             
             $guests=Helpers::guestsArray($res['room'], $res['guests']);
             if($transaction_id !=0){
@@ -326,20 +346,7 @@ class ReservationController extends Controller
                 }
 
                 if($data->reservation_number !=null){
-                        Reservation::create([
-                            'user_id'=>$user_id,
-                            'location_id'=>$res['location_id'],
-                            'type'=>$res['type'],
-                            'reservation_number'=>$data->reservation_number,
-                            'total_price'=>$res['grand_total'],
-                            'paid'=>$pay_now,
-                            'paid_usd'=>$usd_amount,
-                            'check_in'=>$res['from'],
-                            'check_out'=>$res['to'],
-                            'transaction_id'=>$transaction_id,
-                            'currency_code'=>$location->currency->code
-                        ]);
-                        
+
                         Helpers::generateQRCode($data->reservation_number);
                         $res_type=(string)$res['type'];
                         $emailData = [
@@ -352,6 +359,17 @@ class ReservationController extends Controller
                             'name'=>$name,
                             'phone'=>$phone
                         ];
+
+                        $reservation->reservation_number = $data->reservation_number;
+                        $reservation->total_price=$res['grand_total'];
+                        $reservation->paid=$pay_now;
+                        $reservation->paid_usd=$usd_amount;
+                        $reservation->transaction_id=$transaction_id;
+                        $reservation->api_data= json_encode($data);
+                        $reservation->email_data=json_encode($emailData);
+                        $reservation->reservation_data=json_encode($res);
+                        $reservation->save();
+
 
                         Mail::to(env('KP_EMAIL'))
                         ->cc($email)
