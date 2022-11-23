@@ -526,9 +526,9 @@
   $can_airports=$airports->where('country', 'CAN')->where('cruise', 0);
   
   $first_column=$usa_airports->take(16);
-  $second_column=$usa_airports->skip(15)->take(15);
-  $third_column=$usa_airports->skip(30)->take(15);
-  $fourth_column=$usa_airports->skip(45)->take(15);
+  $second_column=$usa_airports->skip(16)->take(16);
+  $third_column=$usa_airports->skip(32)->take(15);
+  $fourth_column=$usa_airports->skip(47)->take(15);
 @endphp
 <!-- BEGIN: HOW IT WORK -->
 <section id="how-it-work">
