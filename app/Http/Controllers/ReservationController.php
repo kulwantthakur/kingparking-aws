@@ -186,7 +186,7 @@ class ReservationController extends Controller
             $res['card_number']=$request->card_number;
             Session::put('reservation', $res);
 
-            Log::info('confirm start : '.url()->full().'for location id'.$res['location_id']);
+            Log::info('confirm start : '.url()->full().'for location id: '.$res['location_id']);
             //customer
             if(Auth::check()){
                 $name=Auth::user()->first_name.' '.Auth::user()->last_name;
@@ -367,7 +367,7 @@ class ReservationController extends Controller
                     return back();
                 }
             }else{
-                Log::info('transaction_id 0: '.$user_id.'location_id'.$res['location_id']);
+                Log::info('transaction_id 0, user_id: '.$user_id.'location_id'.$res['location_id']);
                 Session::flash('msg', ['error', 'Payment cannot be processed!']);
                 return back();
             }
