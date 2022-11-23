@@ -65,8 +65,8 @@ class HomeController extends Controller
             $check_in_time = date('H').':'.$min;
             $check_out_time = date('H:i', strtotime( '+1 hour', strtotime($check_in_time)));
 
-            $from=Carbon::now()->addDays(2)->format('Y-m-d').' '.$check_in_time.':00';
-            $to=Carbon::now()->addDays(4)->format('Y-m-d').' '.$check_out_time.':00';
+            $from=Carbon::now()->addDays(1)->format('Y-m-d').' '.$check_in_time.':00';
+            $to=Carbon::now()->addDays(2)->format('Y-m-d').' '.$check_out_time.':00';
 
             $data=ApiHelper::availableLocations($airport->id, $from, $to, 'parking');
             
