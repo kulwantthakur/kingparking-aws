@@ -318,7 +318,7 @@ class ReservationController extends Controller
                         try {
                             Log::info('Reservation Errors: '.print_r($data->errors, true));
                         } catch (\Exception $e) {
-                            Log::info('Reservation Exception: '.$e->getMessage());
+                            Log::info('Reservation Exception: '.$e->getMessage().' on Line: '.$e->getLine());
                         }
                         return back()->withErrors($data->errors);
                     }
@@ -372,7 +372,7 @@ class ReservationController extends Controller
                 return back();
             }
         } catch (\Exception $e) {
-            Log::info('Reservation Exception error: '.$e->getMessage());
+            Log::info('Reservation Exception error: '.$e->getMessage().' on Line: '.$e->getLine());
         }
         return back();
     }
