@@ -145,7 +145,7 @@
 										</div>
 										<div class="col-md-6 ol-sm-6">
 											<label>Zipcode</label>
-											<input class="form-control" min="0" value="{{ old('zip_code') }}" required type="number" name="zip_code">
+											<input class="form-control" value="{{ old('zip_code') }}" required type="text" name="zip_code">
 										</div>
 									</div>
 								   	@else
