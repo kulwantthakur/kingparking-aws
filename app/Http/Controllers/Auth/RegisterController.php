@@ -58,7 +58,7 @@ class RegisterController extends Controller
             'address' => ['required', 'string'],
             'city' => ['required', 'string'],
             'state' => ['required', 'string'],
-            'zip_code' => ['required', 'numeric', 'min:5'],
+            'zip_code' => ['required', 'min:5'],
             'country' => ['required', 'string'],
             'agree' => ['required'],
         ],[

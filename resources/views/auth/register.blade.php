@@ -101,7 +101,7 @@
                         <div class="col-md-6">
                             <label>Zip code</label>
                             <div class="input-group">
-                                <input name="zip_code" type="number" value="{{ old('zip_code') }}" class="form-control" placeholder="Zip code">
+                                <input name="zip_code" type="text" value="{{ old('zip_code') }}" class="form-control" placeholder="Zip code">
                                 <span class="input-group-addon"><i class="fa fa-home"></i></span>
                             </div>  
                         </div>
