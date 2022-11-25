@@ -210,7 +210,9 @@
 								</a>
 								<p>
 									<i class="fa fa-map-marker"></i>
-									{{ $d->location->address }}, {{ $d->location->city }} 
+									{{ str_replace($d->location->zip_code, '', $d->location->address) }} - {{ $d->location->zip_code }} 
+									{{-- , {{ $d->location->city }}  --}}
+
 									{{-- <br><i class="fa fa-phone"></i>{{ $d->location->phone }} --}}
 								</p>
 							</div>
