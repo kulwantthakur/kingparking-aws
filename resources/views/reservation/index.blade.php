@@ -191,7 +191,7 @@
 				}*/
 				$sold_out=0;
 				$type= empty(Request::get('type'))===true ? 'parking': Request::get('type');
-				if(($type=="parking" && @$d->cost->reservation->parking_sold_out) || ($type=="room" && @$d->cost->reservation->room_sold_out)){
+				if(($type=="parking" && @$d->cost->reservation->parking_sold_out) || ($type=="room" && @$d->cost->reservation->room_sold_out) || @$d->location->id==102){
 					$sold_out=1;
 				}
 				?>
