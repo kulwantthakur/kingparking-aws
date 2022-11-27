@@ -82,6 +82,7 @@ class HomeController extends Controller
             return view('reservation.index', compact('airports', 'airport', 'data', 'title', 'description', 'check_in_time', 'check_out_time'));
         } catch (\Exception $e) {
             Log::info('slug Exception: '.$e->getMessage().' on Line: '.$e->getLine());
+            Log::info('IP Address: '.request()->ip());
             return redirect('/');
         }
     }
