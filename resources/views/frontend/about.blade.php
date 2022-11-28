@@ -6,7 +6,7 @@
 <section>
 		<!-- START: PAGE TITLE -->
 	<div class="row">
-      <img class="img-responsive" src="{{ asset('assets/images/bg-image16.jpg') }}">
+      <img class="cover_image img-responsive" src="{{ asset('assets/images/bg-image16.jpg') }}">
 		{{-- <div class="container clear-padding text-center flight-title">
 			<h3>Terms & Conditions</h3>
 		</div> --}}
