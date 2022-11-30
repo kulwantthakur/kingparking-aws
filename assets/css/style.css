@@ -605,6 +605,10 @@ h5 {
 	li.text-tab {
     	width: 157px;
 	}
+	.search-section .nav-tabs > li{
+		margin-bottom: 5px !important;
+		margin-right: 5px !important;
+	}
 	.search-section .nav > li > a {
     	padding: 13px 6px !important;
 	}

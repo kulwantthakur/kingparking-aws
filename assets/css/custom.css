@@ -820,3 +820,6 @@ html body .label-default{
 html body .display-none{
 	display: none;
 }
+html body .overflow-auto{
+	overflow: auto;
+}

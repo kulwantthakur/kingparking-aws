@@ -92,4 +92,5 @@ class RegisterController extends Controller
                 'role'=>'user'
             ]);
     }
+    
 }
