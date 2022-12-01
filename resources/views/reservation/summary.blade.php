@@ -37,7 +37,7 @@
 				<div id="review-booking" class="tab-pane fade in active">
 					<div class="col-md-8 col-sm-8">
 						<div class="location-box">
-							<h4 class="header-box">Your Selected location  </h4>
+							<h4 class="header-box">Your Selected location  <?= $sold_out==1? 'is <b class="text-danger">Sold Out</b>':"" ?></h4>
 							<div class="booking-summary-v2">
 								<div class="col-md-3 col-sm-6 clear-padding">
 									@if($location->photos)
