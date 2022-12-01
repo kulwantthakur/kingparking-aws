@@ -117,7 +117,7 @@
                         </div>
                         <div class="col-md-12">
                             <input name="agree" {{ old('agree') == 'on' ? 'checked' : '' }} type="checkbox"> I agree To Terms & Conditions
-                            <button class="mrg-top-10" type="submit">REGISTER ME <i class="fa fa-edit"></i></button>
+                            <button id="register" class="mrg-top-10" type="submit">REGISTER ME <i class="fa fa-edit"></i></button>
                         </div>
                     </form>
             </div>
@@ -133,6 +133,11 @@
         }else{
             $('.password_field').attr('type', 'password');
         }
+    });
+
+    $('#register').click(function(){
+        $("#register").css("opacity", "0.7");
+        $('#register').text('Processing...');
     });
 </script>
 @endpush

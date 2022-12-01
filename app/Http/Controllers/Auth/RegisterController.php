@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Session;
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use App\Models\User;
@@ -29,7 +30,23 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = RouteServiceProvider::HOME;
+
+    //default code
+    //protected $redirectTo = RouteServiceProvider::HOME;
+
+    protected function redirectTo()
+    {
+        $redirect = RouteServiceProvider::HOME;
+        try{
+            if(isset(Session::get('reservation')['type_id'])){
+                $type_id=Session::get('reservation')['type_id'];
+                $redirect=url('reservation/summary?type_id='.$type_id);
+                return $redirect;
+            }
+        } catch (\Exception $e) {
+            return $redirect;   
+        }
+    }
 
     /**
      * Create a new controller instance.

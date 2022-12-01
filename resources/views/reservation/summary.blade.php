@@ -11,7 +11,13 @@
 	</div> --}}
 	<!-- END: PAGE TITLE -->
 	@php 
-	$res=Session::get('reservation') @endphp
+	$res=Session::get('reservation'); 
+	$sold_out=0;
+	if(isset($types->cost->reservation->parking_sold_out) && $types->cost->reservation->parking_sold_out){
+		$sold_out=1;	
+	}
+	
+	@endphp
 	
 	<!-- START: BOOKING TAB -->
 	<div class="row booking-tab">
@@ -213,7 +219,7 @@
 											<label><input type="checkbox" name="alert"> Save this card for future</label>
 										</div> --}}
 										<div class="col-md-12">
-											@if(isset($types->cost->reservation->parking_sold_out) && $types->cost->reservation->parking_sold_out)
+											@if($sold_out==1)
 											<button id="sold_out" disabled="true" style="opacity: 0.6;">SOLD OUT</button>
 											@else
 											<button id="confirm_booking" type="submit">CONFIRM BOOKING <i class="fa fa-chevron-right"></i></button>
@@ -245,7 +251,7 @@
 						<div class="sidebar-item">
 							<h4><i class="fa fa-bookmark"></i>Booking Details <a class="pull-right btn btn-sm btn-success" onclick="showModal();">Edit</a></h4>
 							<div class="sidebar-body">
-								@if(isset($types->cost->reservation->parking_sold_out) && $types->cost->reservation->parking_sold_out)
+								@if($sold_out==1)
 								<div class="text-center text-danger">
 									<p><b style="font-size: 18px;">Sold Out in selected dates</b></p>
 								</div>
