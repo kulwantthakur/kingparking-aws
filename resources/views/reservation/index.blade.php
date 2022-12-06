@@ -195,7 +195,7 @@
 
 				$sold_out=0;
 				$type= empty(Request::get('type'))===true ? 'parking': Request::get('type');
-				if(($type=="parking" && @$d->cost->reservation->parking_sold_out) || ($type=="room" && @$d->cost->reservation->room_sold_out)){
+				if(($type=="parking" && @$d->cost->reservation->parking_sold_out) || ($type=="room" && @$d->cost->reservation->room_sold_out) || @$d->location->id==45){
 					$sold_out=1;
 				}
 				?>
@@ -203,7 +203,7 @@
 				<div class="wrapper">
 					<div class="col-md-4 col-sm-6 switch-img clear-padding">
 						@if(!empty($d->location->photos))
-						<img style="width: 100px; position: absolute;" class="hidden visible-xs visible-sm" src="{{ url('assets/images/logo/logo_blue_bg.jpeg') }}" alt="parking">
+						{{-- <img style="width: 100px; position: absolute;" class="hidden visible-xs visible-sm" src="{{ url('assets/images/logo/logo_blue_bg.jpeg') }}" alt="parking"> --}}
 						<img src="{{ isset($d->location->photos[1]) ? $d->location->photos[1]->filename:$d->location->photos[0]->filename }}" alt="parking">
 						@endif
 					</div>
@@ -216,7 +216,7 @@
 								</a>
 								<p>
 									<i class="fa fa-map-marker"></i>
-									{{ str_replace($d->location->zip_code, '', $d->location->address) }} - {{ $d->location->zip_code }} 
+									{{ str_replace($d->location->zip_code, '', $d->location->address) }} - {{ $d->location->zip_code }}
 									{{-- , {{ $d->location->city }}  --}}
 
 									{{-- <br><i class="fa fa-phone"></i>{{ $d->location->phone }} --}}
