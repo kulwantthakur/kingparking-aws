@@ -16,6 +16,7 @@ use App\Models\Location;
 use App\Models\Reservation;
 use App\Helper\ApiHelper;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class ReservationController extends Controller
 {
@@ -196,6 +197,16 @@ class ReservationController extends Controller
                 $phone=Auth::user()->phone;
                 $user_id=Auth::user()->id;
             }elseif(Session::get('guest')==1){
+                $validator = Validator::make($request->all(), [
+                    'name'=>'required',
+                    'email'=>'email:rfc,dns',
+                    'phone'=>['required', 'digits:10'],
+                    'zip_code'=>'required'
+                ]);
+                if ($validator->fails()) {
+                    Session::flash('msg', ['error', 'Please fill all the required field.']);
+                    return back()->withInput();
+                }
                 $name=$request->name;
                 $email=$request->email;
                 $phone=$request->phone;
@@ -213,7 +224,7 @@ class ReservationController extends Controller
                 $user_id=$user->id;
             }else{
                 Session::flash('msg', ['error', 'Customer data not found!']);
-                return back();
+                return back()->withInput();
             }
             $location=ApiHelper::locationById($res['location_id']);
 
@@ -258,7 +269,7 @@ class ReservationController extends Controller
                 } else {
                     $errorMessages = $response->getMessages()->getMessage();
                     Session::flash('msg', ['error', $errorMessages[0]->getText()]);
-                    return back();
+                    return back()->withInput();
                 }
             }
             //end customer profile
@@ -288,7 +299,7 @@ class ReservationController extends Controller
                     ->cc($email)
                     ->send(new \App\Mail\PaymentFailed($data));
                     Session::flash('msg', ['error', $charge_response]);
-                    return back();
+                    return back()->withInput();
                 }
             }
             //charge customer end
@@ -342,7 +353,7 @@ class ReservationController extends Controller
                         }
                         return back()->withErrors($data->errors);
                     }
-                    return back();
+                    return back()->withInput();
                 }
 
                 if($data->reservation_number !=null){
@@ -384,17 +395,19 @@ class ReservationController extends Controller
                         return view('reservation/thankyou', compact('data'));
                 }else{
                     Session::flash('msg', ['error', 'Something went wrong, try again!']);
-                    return back();
+                    return back()->withInput();
                 }
             }else{
-                Log::info('transaction_id 0, user_id: '.$user_id.'location_id'.$res['location_id']);
+                Log::info('transaction_id 0, user_id: '.$user_id.'location_id: '.$res['location_id']);
                 Session::flash('msg', ['error', 'Payment cannot be processed!']);
-                return back();
+                return back()->withInput();
             }
         } catch (\Exception $e) {
+            //Session::flash('msg', ['error', $e->getMessage()]);
             Log::info('Reservation Exception error: '.$e->getMessage().' on Line: '.$e->getLine());
+            return back()->withInput();
         }
-        return back();
+        return back()->withInput();
     }
 
     public function chargeCustomer(User $user, $usd_amount, $nextId){
