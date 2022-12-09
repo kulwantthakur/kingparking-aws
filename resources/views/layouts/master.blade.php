@@ -42,8 +42,29 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 
     })(window,document,'script','dataLayer','GTM-TQV4FFD');</script>
-
     <!-- End Google Tag Manager -->
+
+    <!-- tiktok pixel code -->
+    <script>
+      !function (w, d, t) {
+        w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++
+)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      
+        ttq.load('CBP89CRC77UB6N07URG0');
+        ttq.page();
+      }(window, document, 'ttq');
+  </script>
+  <!-- tiktok pixel code end -->
+
+{{-- Eco pixel code --}}
+<script type="text/javascript">
+  var _pxDataLayer = {};  _pxDataLayer.cdmn = 'aa.trkn.us'; _pxDataLayer.lm = 'e'; _pxDataLayer.cid = 'c013'; _pxDataLayer.tt = 'cs.js'; _pxDataLayer.evid = 'bd77d0d6-cc65-4502-8d83-8e52a9f295da'; _pxDataLayer.suu = '1'; function __pxDataTag(p, d, w, l) { function q(n, v) { return p[n] ? ((v ? '' : '&')+ n + '=' + p[n]) : ''; } p.dmn = p.dmn || (w.top[l] === w[l] ? w[l].toString() : d.referrer).split('/')[2]; var a = '//' + p.cdmn + '/1/' + p.lm + '/' + p.tt, t = p.tt.split('.').pop(); p.evid = p.evid || (Date.now() || newdate.getTime()) + '-' + Math.floor(Math.random() * 9999);
+    delete p.cdmn; delete p.lm; delete p.tt; var b = t == 'dhj' ? q('cid', 1) + q('cls') + q('dmn') + q('evid') : Object.keys(p).map(function (k)
+            { return q(k, 1); }).join('&'); s = d.createElement(t == 'gif' ? 'img' : 'script'); s.id = 'pxscrpt'; s.async = s.defer = !0; s.src = a + '?' +
+            b; d.body.appendChild(s); }; var pxcelData = pxDataLayer; if(document.readyState === "complete" || document.readyState === "interactive") {_pxDataTag(_pxDataLayer, document, window, 'location'); } else {document.addEventListener('DOMContentLoaded', function () { __pxDataTag(_pxDataLayer, document, window, 'location');});}
+</script>
+{{-- Eco pixel code end --}}
+
 
     @include('partials.stylesheet')
 
@@ -53,20 +74,7 @@
         color: white !important;
     }
     </style>
-    {{-- @endif --}}
-    
-    <!-- tiktok pixel code -->
-    <script>
-        !function (w, d, t) {
-          w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++
-)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-        
-          ttq.load('CBP89CRC77UB6N07URG0');
-          ttq.page();
-        }(window, document, 'ttq');
-    </script>
-    <!-- tiktok pixel code end -->
-    
+    {{-- @endif --}}    
 </head>
 <body class="load-full-screen">
 
