@@ -11,15 +11,25 @@
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
     <!-- site favicon -->
     <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/logo/logo_blue.jpeg') }}">
-    <script type='application/ld+json'> 
-{
-  "@context": "http://www.schema.org",
-  "@type": "WebSite",
-  "name": "King Parking",
-  "alternateName": "parking, airport parking, long term parking, cheap airport parking, miami cruise port parking, parking near airport, port everglades parking, cape liberty cruise port parking, tampa cruise port parking, cruise port parking, cheap cruise port parking, sea port parking, atlanta (atl) airport parking, newark (ewr) airport parking",
-  "url": "https://kingparking.us/"
-}
+  <script type='application/ld+json'> 
+    {
+      "@context": "http://www.schema.org",
+      "@type": "WebSite",
+      "name": "King Parking",
+      "alternateName": "parking, airport parking, long term parking, cheap airport parking, miami cruise port parking, parking near airport, port everglades parking, cape liberty cruise port parking, tampa cruise port parking, cruise port parking, cheap cruise port parking, sea port parking, atlanta (atl) airport parking, newark (ewr) airport parking",
+      "url": "https://kingparking.us/"
+    }
  </script>
+
+ {{-- Eco pixel code --}}
+<script type="text/javascript">
+  var _pxDataLayer = {};  _pxDataLayer.cdmn = 'aa.trkn.us'; _pxDataLayer.lm = 'e'; _pxDataLayer.cid = 'c013'; _pxDataLayer.tt = 'cs.js'; _pxDataLayer.evid = 'bd77d0d6-cc65-4502-8d83-8e52a9f295da'; _pxDataLayer.suu = '1'; function __pxDataTag(p, d, w, l) { function q(n, v) { return p[n] ? ((v ? '' : '&')+ n + '=' + p[n]) : ''; } p.dmn = p.dmn || (w.top[l] === w[l] ? w[l].toString() : d.referrer).split('/')[2]; var a = '//' + p.cdmn + '/1/' + p.lm + '/' + p.tt, t = p.tt.split('.').pop(); p.evid = p.evid || (Date.now() || newdate.getTime()) + '-' + Math.floor(Math.random() * 9999);
+    delete p.cdmn; delete p.lm; delete p.tt; var b = t == 'dhj' ? q('cid', 1) + q('cls') + q('dmn') + q('evid') : Object.keys(p).map(function (k)
+            { return q(k, 1); }).join('&'); s = d.createElement(t == 'gif' ? 'img' : 'script'); s.id = 'pxscrpt'; s.async = s.defer = !0; s.src = a + '?' +
+            b; d.body.appendChild(s); }; var pxcelData = _pxDataLayer; if(document.readyState === "complete" || document.readyState === "interactive") {__pxDataTag(_pxDataLayer, document, window, 'location'); } else {document.addEventListener('DOMContentLoaded', function () { __pxDataTag(_pxDataLayer, document, window, 'location');});}
+</script>
+{{-- Eco pixel code end --}}
+
     <!-- Global site tag (gtag.js) - Google Ads: 10829904137 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10829904137"></script>
     <script>
@@ -55,16 +65,6 @@
       }(window, document, 'ttq');
   </script>
   <!-- tiktok pixel code end -->
-
-{{-- Eco pixel code --}}
-<script type="text/javascript">
-  var _pxDataLayer = {};  _pxDataLayer.cdmn = 'aa.trkn.us'; _pxDataLayer.lm = 'e'; _pxDataLayer.cid = 'c013'; _pxDataLayer.tt = 'cs.js'; _pxDataLayer.evid = 'bd77d0d6-cc65-4502-8d83-8e52a9f295da'; _pxDataLayer.suu = '1'; function __pxDataTag(p, d, w, l) { function q(n, v) { return p[n] ? ((v ? '' : '&')+ n + '=' + p[n]) : ''; } p.dmn = p.dmn || (w.top[l] === w[l] ? w[l].toString() : d.referrer).split('/')[2]; var a = '//' + p.cdmn + '/1/' + p.lm + '/' + p.tt, t = p.tt.split('.').pop(); p.evid = p.evid || (Date.now() || newdate.getTime()) + '-' + Math.floor(Math.random() * 9999);
-    delete p.cdmn; delete p.lm; delete p.tt; var b = t == 'dhj' ? q('cid', 1) + q('cls') + q('dmn') + q('evid') : Object.keys(p).map(function (k)
-            { return q(k, 1); }).join('&'); s = d.createElement(t == 'gif' ? 'img' : 'script'); s.id = 'pxscrpt'; s.async = s.defer = !0; s.src = a + '?' +
-            b; d.body.appendChild(s); }; var pxcelData = pxDataLayer; if(document.readyState === "complete" || document.readyState === "interactive") {_pxDataTag(_pxDataLayer, document, window, 'location'); } else {document.addEventListener('DOMContentLoaded', function () { __pxDataTag(_pxDataLayer, document, window, 'location');});}
-</script>
-{{-- Eco pixel code end --}}
-
 
     @include('partials.stylesheet')
 
