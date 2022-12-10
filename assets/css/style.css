@@ -2360,6 +2360,7 @@ h5 {
 .hotel-list-view .hotel-info {
 	border-right: 1px solid #e6e6e6;
 	min-height: 200px;
+	padding-bottom: 10px;
 }
 .hotel-list-view .hotel-header h5 {
 	font-weight: 700;
@@ -2377,8 +2378,7 @@ h5 {
 	margin: 0 5px;
 	color: #1d3baf;
 }
-
-.hotel-list-view .hotel-facility i {
+.amenities i {
     border: 1px solid #3ac46b;
     border-radius: 50%;
     color: #3ac46b;

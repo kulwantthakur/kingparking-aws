@@ -246,7 +246,7 @@
 
 								@if($d->location->amenities)
 									@foreach($d->location->amenities as $am)
-									<div><i class="fa fa-check"></i> {{ $am->display_name }}</div>
+									<div class="amenities"><i class="fa fa-check"></i> {{ $am->display_name }}</div class="amenties">
 									@endforeach
 								@endif
 							</div>
