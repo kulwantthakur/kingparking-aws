@@ -603,7 +603,7 @@ h5 {
 		overflow: hidden;
 	}
 	li.text-tab {
-    	width: 157px;
+    	width: 165px;
 	}
 	.search-section .nav-tabs > li{
 		margin-bottom: 5px !important;
@@ -2355,7 +2355,6 @@ h5 {
 .hotel-list-view  img{
 	max-width: 100%;
 	min-height: 200px;
-	max-height: 200px;
 	padding: 15px;
 }
 .hotel-list-view .hotel-info {
@@ -2378,6 +2377,7 @@ h5 {
 	margin: 0 5px;
 	color: #1d3baf;
 }
+
 .hotel-list-view .hotel-facility i {
     border: 1px solid #3ac46b;
     border-radius: 50%;

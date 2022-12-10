@@ -207,7 +207,6 @@
 						<img src="{{ isset($d->location->photos[1]) ? $d->location->photos[1]->filename:$d->location->photos[0]->filename }}" alt="parking">
 						@endif
 					</div>
-					
 					<div class="col-md-6 col-sm-6 hotel-info">
 						<div class="padd-bot-10">
 							<div class="hotel-header">
@@ -216,19 +215,19 @@
 								</a>
 								<p>
 									<i class="fa fa-map-marker"></i>
-									{{ str_replace($d->location->zip_code, '', $d->location->address) }} - {{ $d->location->zip_code }}
+									{{ str_replace($d->location->zip_code, '', $d->location->address) }} - {{ $d->location->zip_code }} 
 									{{-- , {{ $d->location->city }}  --}}
 
 									{{-- <br><i class="fa fa-phone"></i>{{ $d->location->phone }} --}}
 								</p>
 							</div>
 							<div class="hotel-desc padd-l-5">
-							<p>
-							<b>Type:</b> {{ $d->type_name }}<br>
-							@if(!empty($d->location->shuttle_info_details))
-							<b>Shuttle Available</b><br>
-							@endif
-							
+							<div class="col-md-8">
+								<b>Type:</b> {{ $d->type_name }}<br>
+								@if(!empty($d->location->shuttle_info_details))
+								<b>Shuttle Available</b><br>
+								@endif
+								<p>
 								<?php 
 									/*$loc=App\Models\Location::where('location_id', $d->location->id)->first();
 									if(!empty($loc->distance)){
@@ -236,31 +235,25 @@
 									}*/
 									echo Helpers::calculate_distance($airport->lat, $airport->lng, $d->location->latitude, $d->location->longitude, $unit='M').' mi from airport';
 								?>
-							</p>
-							</div>
-
-							@if(!empty($d->cost))
-								@if($type=="room" && $sold_out==0)
-								<div class="hotel-desc padd-l-5">
-									<p style="color: green;"><b>Available rooms:</b> {{ $d->cost->reservation->available_rooms }}</p>
-								</div>
-								@elseif($type=="parking" && $sold_out==0)
-								<div class="hotel-desc padd-l-5">
-									<p style="color: green;"><b>Available spots:</b> {{ $d->cost->reservation->available_spots }}</p>
-								</div>
+								</p>
+								@if(!empty($d->cost))
+									@if($type=="room" && $sold_out==0)
+										<p style="color: green;"><b>Available rooms:</b> {{ $d->cost->reservation->available_rooms }}</p>
+									@elseif($type=="parking" && $sold_out==0)
+										<p style="color: green;"><b>Available spots:</b> {{ $d->cost->reservation->available_spots }}</p>
+									@endif
 								@endif
-							@endif
 
-							@if($d->location->amenities)
-							<div class="hotel-facility padd-l-5">
-								{{-- <b>Amenities: </b><br> --}}
-								@foreach($d->location->amenities as $am)
-								<div><i class="fa fa-check"></i> {{ $am->display_name }}</div>
-								@endforeach
-
-								{{-- <p><i class="fa fa-wifi" title="Free Wifi"></i><i class="fa fa-bed" title="Luxury Bedroom"></i><i class="fa fa-taxi" title="Transportation"></i><i class="fa fa-beer" title="Bar"></i><i class="fa fa-cutlery" title="Restaurant"></i></p> --}}
+								@if($d->location->amenities)
+									@foreach($d->location->amenities as $am)
+									<div><i class="fa fa-check"></i> {{ $am->display_name }}</div>
+									@endforeach
+								@endif
 							</div>
-							@endif
+							<div class="col-md-4">
+								<img style="width: 100px; min-height: 90px; float:right;" class="hidden visible-md visible-lg" src="{{ url('assets/images/logo/logo_blue_bg.jpeg') }}" alt="parking">
+							</div>
+							</div>
 						</div>
 					</div>
 					<div class="clearfix visible-sm-block"></div>
