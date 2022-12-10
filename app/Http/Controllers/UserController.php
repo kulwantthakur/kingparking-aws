@@ -44,6 +44,11 @@ class UserController extends Controller
         $user->last_name=$request->lname;
         $user->email=$request->email;
         $user->phone=$request->phone;
+        $user->address=$request->address;
+        $user->city=$request->city;
+        $user->state=$request->state;
+        $user->zip_code=$request->zip_code;
+        $user->country=$request->country;
         $user->save();
         Session::flash('msg', ['success', 'Info updated successfully!']);
         return back();
