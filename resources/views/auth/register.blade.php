@@ -140,6 +140,11 @@
         $('#register').text('Processing...');
     });
 </script>
+
+<!-- Event snippet for Inscrição_Cadastro no Site conversion page -->
+<script>
+gtag('event', 'conversion', {'send_to': 'AW-11012097706/yKtkCL-x8oQYEKqN_YIp'});
+</script>
 @endpush
 
 {{-- <div class="container">

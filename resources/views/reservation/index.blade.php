@@ -211,7 +211,31 @@
 						<div class="padd-bot-10">
 							<div class="hotel-header">
 								<a href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail')" id="{{ $d->location->id }}">
-								<h3>{{ $d->location->name }}</h3>
+								<h4>
+									{{ $d->location->name }}
+									<small>
+									<?php
+										/* if(!isset($_GET['type'])){
+											$detail_url='javascript:void(0)';
+										}else{
+											$detail_url=($link==''? 'javascript:void(0)':$link);
+											//$detail_url=($link==''? 'javascript:void(0)':$link.'#reviews');
+										}*/
+										$review_count=App\Models\Review::where('location_id', $d->location->id)->count();
+									?>
+									@if($review_count)
+									<a href="javascript:void(0)" onclick="openReviewModal({{ $d->location->id  }})"><br>
+										<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+										<span> ({{ $review_count }})</span>
+									</a>
+									@else
+									<a href="javascript:void(0)" onclick="javascript:void(0);"><br>
+										<i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i>
+										<span> ({{ $review_count }})</span>
+									</a>
+									@endif
+								</small>
+								</h4>
 								</a>
 								<p>
 									<i class="fa fa-map-marker"></i>
@@ -222,7 +246,7 @@
 								</p>
 							</div>
 							<div class="hotel-desc padd-l-5">
-							<div class="col-md-8">
+							
 								<b>Type:</b> {{ $d->type_name }}<br>
 								@if(!empty($d->location->shuttle_info_details))
 								<b>Shuttle Available</b><br>
@@ -246,13 +270,9 @@
 
 								@if($d->location->amenities)
 									@foreach($d->location->amenities as $am)
-									<div class="amenities"><i class="fa fa-check"></i> {{ $am->display_name }}</div class="amenties">
+									<div class="amenities"><i class="fa fa-check"></i> {{ $am->display_name }}</div>
 									@endforeach
 								@endif
-							</div>
-							<div class="col-md-4">
-								<img style="width: 100px; min-height: 90px; float:right;" class="hidden visible-md visible-lg" src="{{ url('assets/images/logo/logo_blue_bg.jpeg') }}" alt="parking">
-							</div>
 							</div>
 						</div>
 					</div>
@@ -262,7 +282,7 @@
 							<div class="tripadvisor-rating">
 								<img src="assets/images/tripadvisor.png" alt="cruise"><span>4.5/5.0</span>
 							</div>
-							<div class="user-rating">
+								<div class="user-rating">
 								<?php
 										/* if(!isset($_GET['type'])){
 											$detail_url='javascript:void(0)';
@@ -270,9 +290,9 @@
 											$detail_url=($link==''? 'javascript:void(0)':$link);
 											//$detail_url=($link==''? 'javascript:void(0)':$link.'#reviews');
 										}*/
-										$review_count=App\Models\Review::where('location_id', $d->location->id)->count();
+										// $review_count=App\Models\Review::where('location_id', $d->location->id)->count();
 									?>
-									@if($review_count)
+									{{-- @if($review_count)
 									<a href="javascript:void(0)" onclick="openReviewModal({{ $d->location->id  }})">
 										<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><br>
 										<span>Reviews ({{ $review_count }})</span>
@@ -282,8 +302,8 @@
 										<i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><br>
 										<span>Reviews ({{ $review_count }})</span>
 									</a>
-									@endif
-									
+									@endif --}}
+									<img src="https://localhost/project/laravel/kingparking/assets/images/logo/logo_blue_bg.jpeg" alt="parking">
 								</div>
 							</div>
 							<div class="room-book-box" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'summary')" id="{{ $d->location->id }}">

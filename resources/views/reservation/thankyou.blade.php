@@ -17,6 +17,7 @@
       gtag('js', new Date());
 
       gtag('config', 'AW-10829904137');
+      gtag('config', 'AW-11012097706');
     </script>
     @include('partials.stylesheet')
     <style type="text/css">
@@ -62,6 +63,16 @@
       'currency': 'USD',
       'transaction_id': '{{ $data->reservation_number }}'
   });
+</script>
+<!-- Event snippet for Compra_Reservar
+horário conversion page --> 
+<script>
+gtag('event', 'conversion', { 
+  'send_to': 'AW11012097706/zKzICNaJ8oQYEKqN_YIp',
+  'value': 3.0, 
+  'currency': 'USD', 
+  'transaction_id': '{{ $data->reservation_number }}'
+  }); 
 </script>
 @endif
 </body>
