@@ -57,7 +57,7 @@
 					</div>
 					<div class="clearfix"></div>
 					
-					<div class="col-md-6 col-sm-6 text-center service">
+					{{-- <div class="col-md-6 col-sm-6 text-center service">
 						<i class="fa fa-plane"></i>
 						<div class="service-desc">
 							<h5>FLIGHT BOOKING</h5>
@@ -70,7 +70,7 @@
 							<h5>HOTEL BOOKING</h5>
 							<p>KingParking.us provides travelers the most affordable and convenient Hotel Booking</p>
 						</div>
-					</div>
+					</div> --}}
 			</div>
 			</div>
 			</div>
