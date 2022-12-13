@@ -33,7 +33,7 @@
             <div class="text-center col-md-4 col-sm-6 about-box">
                <h3>Support</h3>
                <p>KingParking.us customer service team is available through email, chat, or phone to assist you anytime. Feel free to contact us at anytime.</p>
-               <a href="#">READ MORE</a>
+               {{-- <a href="#">READ MORE</a> --}}
             </div>
 {{--             <div class="col-md-3 col-sm-6 links">
                <h4>Popular Locations</h4>
@@ -49,11 +49,12 @@
             <div class="text-center col-md-4 col-sm-6 links">
                <h4>Our Services</h4>
                <ul>
-                  <li><a onclick="activeTab('flight');" class="dropdown-toggle" href="#flight" aria-controls="flight" role="tab" data-toggle="tab">Airport Parking</a></li>
-                  <li><a onclick="activeTab('cruise');" class="dropdown-toggle" href="#cruise" aria-controls="cruise" role="tab" data-toggle="tab">Cruise Parking</a></li>
-                  {{-- <li><a href="#">Hotel Booking</a></li>
-                  <li><a href="#">Flight Booking</a></li>
-                  <li><a href="#">Car Rental</a></li> --}}
+                  {{-- <li><a onclick="activeTab('flight');" class="dropdown-toggle" href="#flight" aria-controls="flight" role="tab" data-toggle="tab">Airport Parking</a></li>
+                  <li><a onclick="activeTab('cruise');" class="dropdown-toggle" href="#cruise" aria-controls="cruise" role="tab" data-toggle="tab">Cruise Parking</a></li> --}}
+
+                  <li>Airport Parking</li>
+                  <li>Cruise Parking</li>
+                  
                </ul>
             </div>
             <div class="text-center col-md-4 col-sm-6 contact-box">
