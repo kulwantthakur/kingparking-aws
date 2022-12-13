@@ -6908,12 +6908,12 @@ h5 {
 .main-footer-nav ul li a:hover {
 	color: #264ad7;
 }
-.main-footer .links ul li:before {
+/* .main-footer .links ul li:before {
 	content: "\f105";
 	position: absolute;
 	font-family: "FontAwesome";
 	color: #BEC4C8;
-}
+} */
 .main-footer .contact-box p {
 	color: #BEC4C8;
 	line-height: 2;
