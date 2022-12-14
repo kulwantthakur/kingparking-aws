@@ -121,12 +121,13 @@
 										<label>Password</label>
 										<input class="form-control" type="password" name="password" placeholder="Enter Password" required>
 										{{-- <a href="#">Forget Password?</a> --}}
-										<label><input type="checkbox" name="remember"> Remember me</label>
+										<label style="display: none;"><input type="checkbox" name="remember"> Remember me</label>
 										<button type="submit" class="">Login</button>
 									</form>
 								</div>
 								<div class="col-md-6 col-sm-6">
 									<div class="social-media-login">
+										<h4>Don't have a time? Do it quickly</h4>
 										<a href="{{ url('guest') }}" class="button-red"><i class="fa fa-user"></i>Continue as guest</a>
 									</div>
 								</div>

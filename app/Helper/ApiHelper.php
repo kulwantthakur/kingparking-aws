@@ -115,6 +115,17 @@ class ApiHelper{
 
     public static function availableLocations($airport_id, $from, $to, $type, $spots=1, $price_limit=0, $rooms=1, $guests=1){
         $list=ApiHelper::searchLocations($airport_id);
+        //move specific location at top of list
+        // $priority_location=[117, 189];
+        // collect($list)->search(function($item, $key) use($priority_location, $list) {
+        //     if(in_array($item->id, $priority_location)){
+        //         $value = $list[$key];
+        //         unset($list[$key]);
+        //         array_unshift($list, $value);
+        //         break;
+        //     }
+        // });
+
         $data=[];
         if($price_limit !=0){
             $price_limit=explode(",", $price_limit);
@@ -124,8 +135,12 @@ class ApiHelper{
         if(!array_key_exists('data', $list_arr)){
             //divide guest on rooms
             $guest_array=Helpers::guestsArray($rooms, $guests);
+            $test_locations=[34, 126, 194, 195, 196];
             foreach($list as $l){
-                if(($l->id !=194 && $l->id !=34 && $l->id !=126 && $l->id !=196 && $l->id !=195) || env('APP_ENV')=="local"){
+                if(in_array($l->id, $test_locations) && env('APP_ENV')=="production"){
+                    continue;
+                }
+                //($l->id !=194 && $l->id !=34 && $l->id !=126 && $l->id !=196 && $l->id !=195)
                 //get type
                 $types=ApiHelper::getType($l->id, $type);
 
@@ -160,8 +175,7 @@ class ApiHelper{
                     $array=['location'=>$l, 'type_name'=>"Not available", 'type_id'=>0, 'cost'=>[]];
                     array_push($data, $array);
                 }
-            }
-        }//end for loop
+            }//end for loop
         }
         return json_decode(json_encode($data));
     }
