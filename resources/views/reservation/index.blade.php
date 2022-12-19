@@ -303,7 +303,7 @@
 										<span>Reviews ({{ $review_count }})</span>
 									</a>
 									@endif --}}
-									<img src="{{ url('assets/images/logo/logo_blue_bg.jpeg') }}" alt="parking">
+									<img src="{{ url('assets/images/logo/logo_blue_bg.png') }}" alt="parking">
 								</div>
 							</div>
 							<div class="room-book-box" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'summary')" id="{{ $d->location->id }}">
