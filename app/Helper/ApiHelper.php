@@ -6,13 +6,12 @@ use Carbon\Carbon;
 use QrCode;
 use Cookie;
 use Session;
-use App\Models\SiteSetting;
 use App\Models\Airport;
 use App\Models\Location;
+use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Http;
 
 class ApiHelper{
-
     public static function getToken(){
         // $ss=SiteSetting::where('api_token_name', 'reservation_lab_token')->first();
         // if($ss && $ss->api_token_expiry > now()->format('Y-m-d H:i')){

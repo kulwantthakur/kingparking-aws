@@ -7,61 +7,72 @@ use DB;
 use QrCode;
 use Cookie;
 use Storage;
+use Carbon\Carbon;
 use App\Models\Location;
 use Illuminate\Support\Facades\Http;
-use Carbon\Carbon;
+use Illuminate\Support\Facades\Response;
 
 class Helpers{
-
- public static function  getStringDate($date, $from_format='Y-m-d H:i:s', $to_format='d M Y H:i a'){
-     return Carbon::createFromFormat($from_format, $date)->format($to_format);
- }
-
- public static function getNumber($from=1, $to){
-  $array=[];
-  $i=$from;
-  while($i<=$to){
-   $number = str_pad($i, 2, '0', STR_PAD_LEFT);
-   array_push($array, $number);
-   $i++;
-}
-return $array;
-}
-//get currency symbol
-public static function getCurrency($code){
-  $currency="$";
-  if($code=="CAD")
-   $currency="C$";
-return $currency;
-}
-
-public static function getServiceFee($code){
-    $usd=4.99;
-    if($code=="CAD")
-       $usd=self::convertTo("USD", 4.99, "CAD");
-   return $usd;
-}
-
-public static function convertTo($from, $amount, $to="USD"){
-    if($from=="USD" && $to=="USD"){
-        return round($amount, 2);
-    }else{
-       $url="https://api.exchangeratesapi.io/v1/convert?access_key=2ed4e282240f53a61426fca770c32ad3&from=".$from."&to=".$to."&amount=".$amount;
-       $response=Http::GET($url);
-       $response=json_decode($response);
-       return round($response->result, 2);
+    
+    //start api msg
+    public static function sendSuccess($message, $data) {
+        return Response::json(array('status' => 'success', 'message' => $message, 'data' => $data), 200, [], JSON_NUMERIC_CHECK);
     }
-}
-
-public static function generateQRCode($data){
-            QrCode::backgroundColor(255, 255, 0)->color(255, 0, 127)
-            ->format('png')
-            //->merge('siteware/logo.png', 0.3, true)
-            ->size(300)
-            ->generate($data, public_path('images/qr-codes/'.$data.'.png'));
-}
-
-public static function guestsArray($rooms, $guests){
+    
+    public static function sendError($error_message, $code, $data = null) {
+        return Response::json(array('status' => 'error', 'message' => str_replace('.,', '.', $error_message), 'data' => $data), $code);
+    }
+    //end api msg
+    
+    public static function  getStringDate($date, $from_format='Y-m-d H:i:s', $to_format='d M Y H:i a'){
+        return Carbon::createFromFormat($from_format, $date)->format($to_format);
+    }
+    
+    public static function getNumber($from=1, $to=1){
+        $array=[];
+        $i=$from;
+        while($i<=$to){
+            $number = str_pad($i, 2, '0', STR_PAD_LEFT);
+            array_push($array, $number);
+            $i++;
+        }
+        return $array;
+    }
+    //get currency symbol
+    public static function getCurrency($code){
+        $currency="$";
+        if($code=="CAD")
+        $currency="C$";
+        return $currency;
+    }
+    
+    public static function getServiceFee($code){
+        $usd=4.99;
+        if($code=="CAD")
+        $usd=self::convertTo("USD", 4.99, "CAD");
+        return $usd;
+    }
+    
+    public static function convertTo($from, $amount, $to="USD"){
+        if($from=="USD" && $to=="USD"){
+            return round($amount, 2);
+        }else{
+            $url="https://api.exchangeratesapi.io/v1/convert?access_key=2ed4e282240f53a61426fca770c32ad3&from=".$from."&to=".$to."&amount=".$amount;
+            $response=Http::GET($url);
+            $response=json_decode($response);
+            return round($response->result, 2);
+        }
+    }
+    
+    public static function generateQRCode($data){
+        QrCode::backgroundColor(255, 255, 0)->color(255, 0, 127)
+        ->format('png')
+        //->merge('siteware/logo.png', 0.3, true)
+        ->size(300)
+        ->generate($data, public_path('images/qr-codes/'.$data.'.png'));
+    }
+    
+    public static function guestsArray($rooms, $guests){
         $guest_array=[];
         if($rooms > 1 && $guests%2==1){
             $guests_num=$guests-1;
@@ -74,50 +85,50 @@ public static function guestsArray($rooms, $guests){
                 }
             }
         }else if($rooms > 1 && $guests%2==0){
-           $guests_num=$guests;
-           $guests_num=$guests_num/$rooms;
-           for($i=1; $i<=$guests; $i++){
-            array_push($guest_array, $guests_num);
+            $guests_num=$guests;
+            $guests_num=$guests_num/$rooms;
+            for($i=1; $i<=$guests; $i++){
+                array_push($guest_array, $guests_num);
+            }
+        }
+        else{
+            $guest_array=[1];
+        }
+        return $guest_array;
+    }
+    
+    //google review api
+    public static function getPlace($placeName){
+        $response = Http::get('https://maps.googleapis.com/maps/api/place/findplacefromtext/json?input='.$placeName.'&inputtype=textquery&fields=place_id&key='.env('GOOGLE_PLACES_API_KEY'));
+        return $response;
+    }
+    
+    public static function getPlaceDetails($placeName){
+        $place=json_decode(Helpers::getPlace($placeName));
+        if(!empty($place->candidates)){
+            $place_id=$place->candidates[0]->place_id;
+            $place_details = Http::get('https://maps.googleapis.com/maps/api/place/details/json?place_id='.$place_id.'&fields=name,rating,reviews&key='.env('GOOGLE_PLACES_API_KEY'));
+            return $place_details;
         }
     }
-    else{
-        $guest_array=[1];
+    //google review api end
+    
+    function calculate_distance($lat1, $lon1, $lat2, $lon2, $unit) {
+        $theta = $lon1 - $lon2;
+        $dist = sin(deg2rad($lat1)) * sin(deg2rad($lat2)) +  cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * cos(deg2rad($theta));
+        $dist = acos($dist);
+        $dist = rad2deg($dist);
+        $miles = $dist * 60 * 1.1515;
+        $unit = strtoupper($unit);
+        
+        if ($unit == "K") {
+            return round($miles * 1.609344, 1);
+        } else if ($unit == "N") {
+            return round($miles * 0.8684, 1);
+        } else {
+            return round($miles, 1);
+        }
     }
-    return $guest_array;
-}
-
-//google review api
-public static function getPlace($placeName){
-    $response = Http::get('https://maps.googleapis.com/maps/api/place/findplacefromtext/json?input='.$placeName.'&inputtype=textquery&fields=place_id&key='.env('GOOGLE_PLACES_API_KEY'));
-    return $response;
-}
-
-public static function getPlaceDetails($placeName){
-    $place=json_decode(Helpers::getPlace($placeName));
-    if(!empty($place->candidates)){
-        $place_id=$place->candidates[0]->place_id;
-        $place_details = Http::get('https://maps.googleapis.com/maps/api/place/details/json?place_id='.$place_id.'&fields=name,rating,reviews&key='.env('GOOGLE_PLACES_API_KEY'));
-        return $place_details;
-    }
-}
-//google review api end
-
-function calculate_distance($lat1, $lon1, $lat2, $lon2, $unit) {
-  $theta = $lon1 - $lon2;
-  $dist = sin(deg2rad($lat1)) * sin(deg2rad($lat2)) +  cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * cos(deg2rad($theta));
-  $dist = acos($dist);
-  $dist = rad2deg($dist);
-  $miles = $dist * 60 * 1.1515;
-  $unit = strtoupper($unit);
-
-  if ($unit == "K") {
-      return round($miles * 1.609344, 1);
-  } else if ($unit == "N") {
-      return round($miles * 0.8684, 1);
-  } else {
-      return round($miles, 1);
-  }
-}
-
-
+    
+    
 }

@@ -390,10 +390,10 @@
     <div class="row mrg-top-5">
       <div class="col-lg-3 col-md-6 col-12 mb-3">
           <div class="card room-grid-view mrg-bot-15">
-            <a href="{{ url('buf-airport-parking-buffalo') }}">
-             <img src="{{ url('assets/images/buffalo.jpg') }}" class="card-img-top" alt="Buffalo (BUF) Airport" width="100%" height="200">
+            <a href="{{ url('new-york-kennedy-airport-parking') }}">
+             <img src="{{ url('assets/images/jfk_airport.jpeg') }}" class="card-img-top" alt="New York, Kennedy (JFK) Airport" width="100%" height="200">
              <div class="card-body text-center">
-              <h5 class="card-title mb-0 btn-airport">Buffalo (BUF) Airport</h5>
+              <h5 class="card-title mb-0 btn-airport">Kennedy (JFK) Airport</h5>
             </div>
           </a>
         </div>
