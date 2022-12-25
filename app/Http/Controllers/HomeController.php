@@ -2,9 +2,6 @@
 namespace App\Http\Controllers;
 
 use DB;
-use Log;
-use Mail;
-use Auth;
 use Cookie;
 use Helpers;
 use Carbon\Carbon;
@@ -16,6 +13,10 @@ use App\Traits\Payment;
 use App\Models\Location;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 
 class HomeController extends Controller
 {

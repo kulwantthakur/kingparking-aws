@@ -2,10 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Log;
-use Mail;
-use Auth;
-use Session;
 use Helpers;
 use Carbon\Carbon;
 use App\Models\User;
@@ -16,6 +12,10 @@ use App\Models\Location;
 use App\Models\Reservation;
 use App\Helper\ApiHelper;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 
 class ReservationController extends Controller
@@ -24,7 +24,7 @@ class ReservationController extends Controller
     public function reservation(Request $request)
     {
         Log::info('Index page Url: '.url()->full());
-        $airpot_id=$request->location;
+        $airport_id=$request->location;
         $spots=$request->spots;
         $room=$request->room;
         $guests=$request->guests;
@@ -36,7 +36,7 @@ class ReservationController extends Controller
             $cruise=$request->cruise;
         }
         $airports=Airport::where('cruise', $cruise)->orderBy('name')->get();
-        $airport=Airport::where('id', $airpot_id)->first();
+        $airport=Airport::where('id', $airport_id)->first();
         
         //for date picker to select on load
         $min = (date('i') < 30) ? '30':'00';
@@ -55,7 +55,7 @@ class ReservationController extends Controller
             $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out." "."00:30")->format('Y-m-d H:i:s');
         }
 
-        $data=ApiHelper::availableLocations($airpot_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
+        $data=ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
         //dd($data);
         if(isset($data->status_code)){
             Session::flash('msg', ['error', $data->message]);
@@ -244,7 +244,7 @@ class ReservationController extends Controller
             ]);
             //end save
 
-            //create customer profiel on auhtorize.net
+            //create customer profile on authorize.net
             $expiry=$request->expiry_month.'-'.$request->expiry_year;
             $user=User::find($user_id);
             
@@ -390,7 +390,7 @@ class ReservationController extends Controller
 
                         Session::forget('transaction_id');
                         Session::forget('reservation');
-                        Session::flash('reservation_success', 'Reservation Successfull!');
+                        Session::flash('reservation_success', 'Reservation Successful!');
                         //return redirect()->route('thankyou')->with(['data' => $data]);
                         return view('reservation/thankyou', compact('data'));
                 }else{
