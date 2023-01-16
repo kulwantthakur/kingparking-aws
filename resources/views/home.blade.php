@@ -401,7 +401,7 @@
       <div class="col-lg-3 col-md-6 col-12 mb-3">
         <div class="card room-grid-view mrg-bot-15">
           <a href="{{ url('fll-airport-parking-ft-lauderdale') }}">
-           <img src="{{ url('assets/images/fort_lauderdale.JPG') }}" class="card-img-top" alt="Fort Lauderdale Airport" width="100%" height="200">
+           <img src="{{ url('assets/images/fort_lauderdale.jpg') }}" class="card-img-top" alt="Fort Lauderdale Airport" width="100%" height="200">
            <div class="card-body text-center">
              <h5 class="card-title mb-0 btn-airport">Fort Lauderdale (FLL) Airport Parking</h5>
            </div>
