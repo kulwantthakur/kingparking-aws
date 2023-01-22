@@ -56,7 +56,6 @@ class ReservationController extends Controller
         }
 
         $data=ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
-        //dd($data);
         if(isset($data->status_code)){
             Session::flash('msg', ['error', $data->message]);
             if(!empty($data->errors)){
@@ -65,11 +64,6 @@ class ReservationController extends Controller
             $data=[];
             return back();
         }
-        // $data['airports']=$airports;
-        // $data['airport']=$airport;
-        // $data['data']=$data;
-        // $data['check_in_time']=$check_in_time;
-        // $data['check_out_time']=$check_out_time;
         return view('reservation.index', compact('airports', 'airport', 'data', 'check_in_time', 'check_out_time'));
     }
 
