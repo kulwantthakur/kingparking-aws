@@ -9,6 +9,7 @@ use Cookie;
 use Storage;
 use Carbon\Carbon;
 use App\Models\Location;
+use App\Models\Review;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Response;
 
@@ -128,6 +129,17 @@ class Helpers{
         } else {
             return round($miles, 1);
         }
+    }
+
+    function getReviews($location_id){
+        $reviews=Review::where('location_id', $location_id)
+        ->where(function($q){
+            $q->where('review_text', 'like', '%parking%');
+            $q->orWhere('review_text', 'like', '%Parking%');
+            $q->orWhere('review_text', 'like', '%PARKING%');
+        })
+        ->orderByDesc('review_date')->get();
+        return $reviews;
     }
     
     

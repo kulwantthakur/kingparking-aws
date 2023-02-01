@@ -122,7 +122,7 @@ class ReservationController extends Controller
             return redirect(url('reservation/summary?type_id='.$types->type_id));
         }
         //reviews
-        $reviews=Review::where('location_id', $location_id)->orderByDesc('review_date')->get();
+        $reviews=Helpers::getReviews($location_id);
         return view('reservation.detail', compact('location', 'types', 'reviews'));
     }
 

@@ -219,7 +219,7 @@
 											$detail_url=($link==''? 'javascript:void(0)':$link);
 											//$detail_url=($link==''? 'javascript:void(0)':$link.'#reviews');
 										}*/
-										$review_count=App\Models\Review::where('location_id', $d->location->id)->count();
+										$review_count=$reviews=Helpers::getReviews($d->location->id)->count();
 									?>
 									@if($review_count)
 									<a href="javascript:void(0)" onclick="openReviewModal({{ $d->location->id  }})">
