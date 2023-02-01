@@ -85,8 +85,9 @@
 									<h4>{{ $review->author_name }} <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
 									{{-- ({{ $review->rating }}) --}}
 									</h4>
-									<p>({{ $review->review_date }})</p>
-									<div>{{ $review->time_description }}</div>
+									{{-- <p>({{ $review->review_date }})</p> --}}
+									{{-- $review->time_description --}}
+									<div>{{ \Carbon\Carbon::parse($review->review_date)->diffForHumans() }}</div>
 									<p>{{ $review->review_text }}</p>
 								</div>
 								<div class="clearfix"></div>
