@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Location;
 use App\Models\Review;
 use App\Models\Airport;
+use App\Models\Coupon;
 use Illuminate\Support\Str;
 
 class cronJobController extends Controller
@@ -52,17 +53,43 @@ class cronJobController extends Controller
         }
     }
 
-        public function updateAirportSlug(){
-            $airports=Airport::all();
-            foreach($airports as $ap){
-                $slug_array=collect(explode("-", $ap->slug));
-                if(!$slug_array->contains('parking')){
-                    $new_slug=  $ap->slug.'-parking';
-                    $ap->slug=$new_slug;
-                    $ap->save();
-                }
+    public function updateAirportSlug(){
+        $airports=Airport::all();
+        foreach($airports as $ap){
+            $slug_array=collect(explode("-", $ap->slug));
+            if(!$slug_array->contains('parking')){
+                $new_slug=  $ap->slug.'-parking';
+                $ap->slug=$new_slug;
+                $ap->save();
             }
-            return "slug updated successfully!";
         }
+        return "slug updated successfully!";
+    }
+
+    public function coupon($limit){
+        $coupon=[];
+        for($i=1; $i <= $limit; $i++){
+            $coupon[] = ["coupon" => $this->generateRandomString()];
+        }
+        
+        if(Coupon::insert($coupon)){
+            return $limit." coupon generated successfully.";
+        }
+    }
+
+    public function generateRandomString($length = 7) {
+        $char = $this->getString(3, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+        $num = $this->getString(4, '0123456789');
+        return $char.$num;
+    }
+
+    public function getString($length, $characters){
+        $charactersLength = strlen($characters);
+        $randomString = '';
+        for ($i = 0; $i < $length; $i++) {
+            $randomString .= $characters[random_int(0, $charactersLength - 1)];
+        }
+        return $randomString;
+    }
 
 }

@@ -89,16 +89,6 @@ class HomeController extends Controller
     }
 
     public function test(){
-        $airport_lat=42.9402016;
-        $airport_lon=-78.7307523;
-        $location_lat=42.9325360;
-        $location_lon=-78.7270205;
-        $unit='M';
-        return Helpers::calculate_distance($airport_lat, $airport_lon, $location_lat, $location_lon, $unit='N');
-
-        // $place_details=Helpers::getPlaceDetails('Courtyard Atlanta Airport South');
-        // $response=json_decode($place_details);
-        // //$overall_rating=$response->result->rating;
-        // $reviews=$response->result->reviews;
+        
     }
 }

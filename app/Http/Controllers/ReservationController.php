@@ -9,6 +9,7 @@ use App\Models\Review;
 use App\Traits\Payment;
 use App\Models\Airport;
 use App\Models\Location;
+use App\Models\Coupon;
 use App\Models\Reservation;
 use App\Helper\ApiHelper;
 use Illuminate\Http\Request;
@@ -184,6 +185,7 @@ class ReservationController extends Controller
             Session::put('reservation', $res);
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location_id']);
+            
             //customer
             if(Auth::check()){
                 $name=Auth::user()->first_name.' '.Auth::user()->last_name;
@@ -194,12 +196,11 @@ class ReservationController extends Controller
                 $validator = Validator::make($request->all(), [
                     'name'=>'required',
                     'email'=>'email:rfc,dns',
-                    'phone'=>['required', 'digits:10'],
+                    'phone'=>['required'],
                     'zip_code'=>'required'
                 ]);
                 if ($validator->fails()) {
-                    Session::flash('msg', ['error', 'Please fill all the required field.']);
-                    return back()->withInput();
+                    return redirect()->back()->withErrors($validator)->withInput();
                 }
                 $name=$request->name;
                 $email=$request->email;
@@ -248,10 +249,10 @@ class ReservationController extends Controller
                 $customer_profile_id=$user->customer_profile_id;
                 $payment_profile_id=$user->payment_profile_id;
                 $response=$this->authorizeUpdateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
-                if (($response != null) && ($response->getMessages()->getResultCode() == "Ok"))
-                {
-                    //Log::info('Authorize customer updated successfully ID:'.$user->id);
-                }
+                // if (($response != null) && ($response->getMessages()->getResultCode() == "Ok"))
+                // {
+                //     //Log::info('Authorize customer updated successfully ID:'.$user->id);
+                // }
             }else{
                 $response=$this->authorizeCreateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
                 if (($response != null) && ($response->getMessages()->getResultCode() == "Ok")) {
@@ -277,14 +278,30 @@ class ReservationController extends Controller
             }else if($location->room_due_at_location==0 && $res['type']=="room"){
                 $pay_now=$res['grand_total'];
             }
+
+            //coupon
+            $coupon_applied=0;
+            if($request->has('coupon')){
+                $coupon=Coupon::where('coupon', $request->coupon)->first();
+                if($coupon && $coupon->status==0){
+                    $pay_now = $pay_now - 5;
+                    $res['pay_now']=$pay_now;
+                    $res['grand_total'] = $res['grand_total'] - 5;
+                    $res['coupon']=$request->coupon;
+                    $res['coupon_applied']=1;
+                    Session::put('reservation', $res);
+                    $coupon_applied=1;
+                }
+            }
             
             $usd_amount=Helpers::convertTo($location->currency->code, (string)$pay_now);
+           
             $transaction_id=0;
             if(Session::has('transaction_id')){
                 $transaction_id=Session::get('transaction_id');
             }{
                 // $statement = \DB::select("SHOW TABLE STATUS LIKE 'reservations'");
-                // $nextId = $statement[0]->Auto_increment;
+                // $nextId = $statement[0]->Auto_increment; 
                 $charge_response=$this->chargeCustomer($user, $usd_amount, $reservation->id);
                 $transaction_id=Session::get('transaction_id');
                 if($charge_response!=""){
@@ -295,6 +312,12 @@ class ReservationController extends Controller
                     Session::flash('msg', ['error', $charge_response]);
                     return back()->withInput();
                 }
+            }
+
+            if($coupon_applied==1){
+                $coupon->status= true;
+                $coupon->reservation_id = $reservation->id;
+                $coupon->save();
             }
             //charge customer end
             
@@ -351,7 +374,6 @@ class ReservationController extends Controller
                 }
 
                 if($data->reservation_number !=null){
-
                         Helpers::generateQRCode($data->reservation_number);
                         $res_type=(string)$res['type'];
                         $emailData = [

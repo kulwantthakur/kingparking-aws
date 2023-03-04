@@ -60,7 +60,7 @@
             <div class="text-center col-md-4 col-sm-6 contact-box">
                <h4>Contact Us</h4>
                {{-- <p><i class="fa fa-home"></i> Fort Lauderdale, FL, USA</p> --}}
-               {{-- <p><i class="fa fa-phone"></i> <a href="tel:+13059225334">+13059225334</a></p> --}}
+               <p><i class="fa fa-phone"></i> <a href="tel:+13059225334">+13059225334</a></p>
                <p><i class="fa fa-envelope-o"></i> <a href="mailto:Park@kingparking.us">Park@kingparking.us</a></p>
             </div>
             <div class="clearfix"></div>
