@@ -63,9 +63,9 @@ if($data['action']=="create"){
 		@if(isset($res['coupon_applied']) && $res['coupon_applied']==1)
 		<tr>
 			<th>
-				Coupon({{ $res['coupon'] }})
+				Coupon Code: {{ $res['coupon'] }}
 			</th>
-			<td><del>$4.99</del></td>
+			<td><del>$5</del></td>
 		</tr>
 		@endif
 		@if($res["taxes"]!=0)
