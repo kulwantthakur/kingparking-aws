@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Session;
@@ -16,6 +17,8 @@ Route::get('clear', function() {
   	Artisan::call('cache:clear');
   	return "cleared";
 });
+
+Route::get('/test', 'HomeController@test');
 //Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 //temp route end
 
@@ -99,5 +102,9 @@ Route::name('bundle.')->prefix('bundle')->group(function () {
 //review routes
 Route::resource('reviews', ReviewController::class);
 Route::get('location-reviews/{id}', 'ReviewController@reviewByLocationID');
+
+//generate coupon codes
+Route::get('generate-coupon/{limit}', 'cronJobController@coupon');
+Route::get('verify-coupon/{coupon}', 'AjaxController@verifyCoupon');
 
 Route::get('{slug}', 'HomeController@airport');

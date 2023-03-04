@@ -87,7 +87,12 @@ class ReviewController extends Controller
 
     public function reviewByLocationID($id)
     {
-        $reviews=Review::where('location_id', $id)->orderByDesc('review_date')->get();
+        $reviews=Review::where('location_id', $id)->where(function($q){
+            $q->where('review_text', 'like', '%parking%');
+            $q->orWhere('review_text', 'like', '%Parking%');
+            $q->orWhere('review_text', 'like', '%PARKING%');
+        })
+        ->orderByDesc('review_date')->get();
         $data=[];
         foreach($reviews as $key=>$review){
             $data[$key]['author_name']=$review->author_name;

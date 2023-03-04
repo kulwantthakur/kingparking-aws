@@ -2,10 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Log;
-use Mail;
-use Auth;
-use Session;
 use Helpers;
 use Carbon\Carbon;
 use App\Models\User;
@@ -13,9 +9,14 @@ use App\Models\Review;
 use App\Traits\Payment;
 use App\Models\Airport;
 use App\Models\Location;
+use App\Models\Coupon;
 use App\Models\Reservation;
 use App\Helper\ApiHelper;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 
 class ReservationController extends Controller
@@ -24,7 +25,7 @@ class ReservationController extends Controller
     public function reservation(Request $request)
     {
         Log::info('Index page Url: '.url()->full());
-        $airpot_id=$request->location;
+        $airport_id=$request->location;
         $spots=$request->spots;
         $room=$request->room;
         $guests=$request->guests;
@@ -36,7 +37,7 @@ class ReservationController extends Controller
             $cruise=$request->cruise;
         }
         $airports=Airport::where('cruise', $cruise)->orderBy('name')->get();
-        $airport=Airport::where('id', $airpot_id)->first();
+        $airport=Airport::where('id', $airport_id)->first();
         
         //for date picker to select on load
         $min = (date('i') < 30) ? '30':'00';
@@ -55,8 +56,7 @@ class ReservationController extends Controller
             $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out." "."00:30")->format('Y-m-d H:i:s');
         }
 
-        $data=ApiHelper::availableLocations($airpot_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
-        //dd($data);
+        $data=ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
         if(isset($data->status_code)){
             Session::flash('msg', ['error', $data->message]);
             if(!empty($data->errors)){
@@ -65,11 +65,6 @@ class ReservationController extends Controller
             $data=[];
             return back();
         }
-        // $data['airports']=$airports;
-        // $data['airport']=$airport;
-        // $data['data']=$data;
-        // $data['check_in_time']=$check_in_time;
-        // $data['check_out_time']=$check_out_time;
         return view('reservation.index', compact('airports', 'airport', 'data', 'check_in_time', 'check_out_time'));
     }
 
@@ -128,7 +123,7 @@ class ReservationController extends Controller
             return redirect(url('reservation/summary?type_id='.$types->type_id));
         }
         //reviews
-        $reviews=Review::where('location_id', $location_id)->get();
+        $reviews=Helpers::getReviews($location_id);
         return view('reservation.detail', compact('location', 'types', 'reviews'));
     }
 
@@ -190,6 +185,7 @@ class ReservationController extends Controller
             Session::put('reservation', $res);
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location_id']);
+            
             //customer
             if(Auth::check()){
                 $name=Auth::user()->first_name.' '.Auth::user()->last_name;
@@ -200,12 +196,11 @@ class ReservationController extends Controller
                 $validator = Validator::make($request->all(), [
                     'name'=>'required',
                     'email'=>'email:rfc,dns',
-                    'phone'=>['required', 'digits:10'],
+                    'phone'=>['required'],
                     'zip_code'=>'required'
                 ]);
                 if ($validator->fails()) {
-                    Session::flash('msg', ['error', 'Please fill all the required field.']);
-                    return back()->withInput();
+                    return redirect()->back()->withErrors($validator)->withInput();
                 }
                 $name=$request->name;
                 $email=$request->email;
@@ -244,7 +239,7 @@ class ReservationController extends Controller
             ]);
             //end save
 
-            //create customer profiel on auhtorize.net
+            //create customer profile on authorize.net
             $expiry=$request->expiry_month.'-'.$request->expiry_year;
             $user=User::find($user_id);
             
@@ -254,10 +249,10 @@ class ReservationController extends Controller
                 $customer_profile_id=$user->customer_profile_id;
                 $payment_profile_id=$user->payment_profile_id;
                 $response=$this->authorizeUpdateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
-                if (($response != null) && ($response->getMessages()->getResultCode() == "Ok"))
-                {
-                    //Log::info('Authorize customer updated successfully ID:'.$user->id);
-                }
+                // if (($response != null) && ($response->getMessages()->getResultCode() == "Ok"))
+                // {
+                //     //Log::info('Authorize customer updated successfully ID:'.$user->id);
+                // }
             }else{
                 $response=$this->authorizeCreateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
                 if (($response != null) && ($response->getMessages()->getResultCode() == "Ok")) {
@@ -283,14 +278,30 @@ class ReservationController extends Controller
             }else if($location->room_due_at_location==0 && $res['type']=="room"){
                 $pay_now=$res['grand_total'];
             }
+
+            //coupon
+            $coupon_applied=0;
+            if($request->has('coupon')){
+                $coupon=Coupon::where('coupon', $request->coupon)->first();
+                if($coupon && $coupon->status==0){
+                    $pay_now = $pay_now - 5;
+                    $res['pay_now']=$pay_now;
+                    $res['grand_total'] = $res['grand_total'] - 5;
+                    $res['coupon']=$request->coupon;
+                    $res['coupon_applied']=1;
+                    Session::put('reservation', $res);
+                    $coupon_applied=1;
+                }
+            }
             
             $usd_amount=Helpers::convertTo($location->currency->code, (string)$pay_now);
+           
             $transaction_id=0;
             if(Session::has('transaction_id')){
                 $transaction_id=Session::get('transaction_id');
             }{
                 // $statement = \DB::select("SHOW TABLE STATUS LIKE 'reservations'");
-                // $nextId = $statement[0]->Auto_increment;
+                // $nextId = $statement[0]->Auto_increment; 
                 $charge_response=$this->chargeCustomer($user, $usd_amount, $reservation->id);
                 $transaction_id=Session::get('transaction_id');
                 if($charge_response!=""){
@@ -301,6 +312,12 @@ class ReservationController extends Controller
                     Session::flash('msg', ['error', $charge_response]);
                     return back()->withInput();
                 }
+            }
+
+            if($coupon_applied==1){
+                $coupon->status= true;
+                $coupon->reservation_id = $reservation->id;
+                $coupon->save();
             }
             //charge customer end
             
@@ -357,7 +374,6 @@ class ReservationController extends Controller
                 }
 
                 if($data->reservation_number !=null){
-
                         Helpers::generateQRCode($data->reservation_number);
                         $res_type=(string)$res['type'];
                         $emailData = [
@@ -390,7 +406,7 @@ class ReservationController extends Controller
 
                         Session::forget('transaction_id');
                         Session::forget('reservation');
-                        Session::flash('reservation_success', 'Reservation Successfull!');
+                        Session::flash('reservation_success', 'Reservation Successful!');
                         //return redirect()->route('thankyou')->with(['data' => $data]);
                         return view('reservation/thankyou', compact('data'));
                 }else{

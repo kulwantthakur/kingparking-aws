@@ -2,9 +2,6 @@
 namespace App\Http\Controllers;
 
 use DB;
-use Log;
-use Mail;
-use Auth;
 use Cookie;
 use Helpers;
 use Carbon\Carbon;
@@ -16,6 +13,10 @@ use App\Traits\Payment;
 use App\Models\Location;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 
 class HomeController extends Controller
 {
@@ -88,16 +89,6 @@ class HomeController extends Controller
     }
 
     public function test(){
-        $airport_lat=42.9402016;
-        $airport_lon=-78.7307523;
-        $location_lat=42.9325360;
-        $location_lon=-78.7270205;
-        $unit='M';
-        return Helpers::calculate_distance($airport_lat, $airport_lon, $location_lat, $location_lon, $unit='N');
-
-        // $place_details=Helpers::getPlaceDetails('Courtyard Atlanta Airport South');
-        // $response=json_decode($place_details);
-        // //$overall_rating=$response->result->rating;
-        // $reviews=$response->result->reviews;
+        
     }
 }

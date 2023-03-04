@@ -216,6 +216,13 @@
 												@endforeach
 											</select>
 										</div>
+
+										<div class="col-md-6 ol-sm-6">
+											<label>Do you have coupon code?</label>
+											<input type="text" id="coupon" placeholder="Enter valid coupon code here" value="{{ old('coupon') }}" name="coupon" class="form-control">
+											<a href="javascript:void(0)" id="btn-coupon" class="btn btn-sm btn-success" style="max-width: 100px;" max="10" onclick="verifyCoupon()">Verify Coupon</a>
+											<div id="coupon_msg"></div>
+										</div>
 										{{-- <div class="col-md-12">
 											<label><input type="checkbox" name="alert"> Save this card for future</label>
 										</div> --}}
@@ -607,6 +614,26 @@
 			window.location.href=link;
 		}
 	});
+
+	function verifyCoupon(){
+		$('#btn-coupon').text('Verifying...');
+		let coupon =$('#coupon').val();
+		$.ajax({
+			type: "GET",
+			url: "{{ url('verify-coupon') }}/" + coupon,
+			success: function(res) {
+				if(res==0){
+					$('#btn-coupon').text('Verified');
+					$('#coupon_msg').html('<lable class="text-success">Congratulations! You will save $5 on your reservation.</label>');
+				}else{
+					$('#btn-coupon').text('Try Again!');
+					$('#coupon_msg').html('<lable class="text-danger">Sorry, The coupon code is not valid.</label>');
+				}
+			},
+			error: function(response) {
+			},
+		});
+	}
 
 </script>
 @endpush

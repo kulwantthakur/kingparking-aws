@@ -3,12 +3,12 @@
 @section('content')
 
 <!-- BEGIN: SEARCH SECTION -->
-<div style="display: none;"><h1>Find Cheap & Affordable Airport Parking 2022</h1></div>
+<div style="display: none;"><h1>Affordable, Safe, Secure, & Reliable Airport Parking</h1></div>
 <section>
   <div class="row full-width-search">
     <div class="container clear-padding">
       <div class="col-md-10 search-section">
-        <h1 style="color: #FFCE45;"><b>Affordable, Safe, Secure, & Reliable Airport Parking</b></h1>
+        <h1 style="color: #FFCE45;"><b>From $2.65 per day Affordable Airport Parking</b></h1>
         <p class="hidden visible-lg visible-md" style="color: white; margin-bottom: 40px;">Find the perfect parking spot for your next trip, Whether you are travelling by air or by sea, King Parking is here to help you. Worry less about your parking during your travels. Always An Available Space, with Lowest Price.</p>
         <div role="tabpanel">
           <!-- BEGIN: CATEGORY TAB -->
@@ -390,10 +390,10 @@
     <div class="row mrg-top-5">
       <div class="col-lg-3 col-md-6 col-12 mb-3">
           <div class="card room-grid-view mrg-bot-15">
-            <a href="{{ url('buf-airport-parking-buffalo') }}">
-             <img src="{{ url('assets/images/buffalo.jpg') }}" class="card-img-top" alt="Buffalo (BUF) Airport" width="100%" height="200">
+            <a href="{{ url('new-york-kennedy-airport-parking') }}">
+             <img src="{{ url('assets/images/jfk_airport.jpeg') }}" class="card-img-top" alt="New York, Kennedy (JFK) Airport" width="100%" height="200">
              <div class="card-body text-center">
-              <h5 class="card-title mb-0 btn-airport">Buffalo (BUF) Airport</h5>
+              <h5 class="card-title mb-0 btn-airport">Kennedy (JFK) Airport Parking</h5>
             </div>
           </a>
         </div>
@@ -401,9 +401,9 @@
       <div class="col-lg-3 col-md-6 col-12 mb-3">
         <div class="card room-grid-view mrg-bot-15">
           <a href="{{ url('fll-airport-parking-ft-lauderdale') }}">
-           <img src="{{ url('assets/images/fort_lauderdale.png') }}" class="card-img-top" alt="Fort Lauderdale Airport" width="100%" height="200">
+           <img src="{{ url('assets/images/fort_lauderdale.jpg') }}" class="card-img-top" alt="Fort Lauderdale Airport" width="100%" height="200">
            <div class="card-body text-center">
-             <h5 class="card-title mb-0 btn-airport">Fort Lauderdale (FLL) Airport</h5>
+             <h5 class="card-title mb-0 btn-airport">Fort Lauderdale (FLL) Airport Parking</h5>
            </div>
          </a>
        </div>
@@ -413,7 +413,7 @@
         <a href="{{ url('sea-airport-parking-seattle') }}">
          <img src="{{ url('assets/images/seattle_tacoma.jpg') }}" class="card-img-top" alt="Seattle Tacoma (SEA) Airport" width="100%" height="200">
          <div class="card-body text-center">
-           <h5 class="card-title mb-0 btn-airport">Seattle Tacoma (SEA) Airport</h5>
+           <h5 class="card-title mb-0 btn-airport">Seattle Tacoma (SEA) Airport Parking</h5>
          </div>
        </a>
      </div>
@@ -423,7 +423,7 @@
       <a href="{{ url('atl-airport-parking-atlanta') }}">
        <img src="{{ url('assets/images/atlanta_airport.jpg') }}" class="card-img-top" alt="Atlanta (ATL) Airport" width="100%" height="200">
        <div class="card-body text-center">
-         <h5 class="card-title mb-0 btn-airport">Atlanta (ATL) Airport</h5>
+         <h5 class="card-title mb-0 btn-airport">Atlanta (ATL) Airport Parking</h5>
        </div>
      </a>
    </div>

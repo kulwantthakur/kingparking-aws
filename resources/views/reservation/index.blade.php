@@ -208,12 +208,10 @@
 						@endif
 					</div>
 					<div class="col-md-6 col-sm-6 hotel-info">
-						<div class="padd-bot-10">
+						<div class="padd-bot-10 padd-top-10">
 							<div class="hotel-header">
-								<a href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail')" id="{{ $d->location->id }}">
-								<h4>
-									{{ $d->location->name }}
-									<small>
+								<a style="display:none;" href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail')" id="{{ $d->location->id }}">{{ $d->location->name }}</a>
+								<div>
 									<?php
 										/* if(!isset($_GET['type'])){
 											$detail_url='javascript:void(0)';
@@ -221,32 +219,27 @@
 											$detail_url=($link==''? 'javascript:void(0)':$link);
 											//$detail_url=($link==''? 'javascript:void(0)':$link.'#reviews');
 										}*/
-										$review_count=App\Models\Review::where('location_id', $d->location->id)->count();
+										$review_count=$reviews=Helpers::getReviews($d->location->id)->count();
 									?>
 									@if($review_count)
-									<a href="javascript:void(0)" onclick="openReviewModal({{ $d->location->id  }})"><br>
+									<a href="javascript:void(0)" onclick="openReviewModal({{ $d->location->id  }})">
 										<i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
 										<span> ({{ $review_count }})</span>
 									</a>
 									@else
-									<a href="javascript:void(0)" onclick="javascript:void(0);"><br>
+									<a href="javascript:void(0)" onclick="javascript:void(0)">
 										<i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i>
 										<span> ({{ $review_count }})</span>
 									</a>
 									@endif
-								</small>
-								</h4>
-								</a>
-								<p>
-									<i class="fa fa-map-marker"></i>
+								</div>
+							</div>
+							<div class="mrg-5">
+								<a href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail')">
 									{{ str_replace($d->location->zip_code, '', $d->location->address) }} - {{ $d->location->zip_code }} 
-									{{-- , {{ $d->location->city }}  --}}
-
-									{{-- <br><i class="fa fa-phone"></i>{{ $d->location->phone }} --}}
-								</p>
+								</a>
 							</div>
 							<div class="hotel-desc padd-l-5">
-							
 								<b>Type:</b> {{ $d->type_name }}<br>
 								@if(!empty($d->location->shuttle_info_details))
 								<b>Shuttle Available</b><br>
