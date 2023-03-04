@@ -282,7 +282,7 @@ class ReservationController extends Controller
             //coupon
             $coupon_applied=0;
             if($request->has('coupon')){
-                $coupon=Coupon::where('coupon', $request->coupon)->first();
+                $coupon=Coupon::where('coupon', $request->coupon)->where('status', false)->first();
                 if($coupon && $coupon->status==0){
                     $pay_now = $pay_now - 5;
                     $res['pay_now']=$pay_now;
