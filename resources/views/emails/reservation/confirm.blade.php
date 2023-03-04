@@ -42,6 +42,14 @@ if($data['action']=="create"){
 			</th>
 			<td>{{ $currency."".$data['sub_total'] }}</td>
 		</tr>
+		@if(isset($res['coupon_applied']) && $res['coupon_applied']==1)
+		<tr>
+			<th style="color: red;">
+				Coupon Code: {{ $res['coupon'] }}
+			</th>
+			<td style="color: red;">-$5.00</td>
+		</tr>
+		@endif
 		@foreach($res['fees_details'] as $fee)
 		@if($fee->id!=25)
 		<tr>
@@ -60,14 +68,6 @@ if($data['action']=="create"){
 			</th>
 			<td>{{ $currency.Helpers::getServiceFee($location->currency->code) }}</td>
 		</tr>
-		@if(isset($res['coupon_applied']) && $res['coupon_applied']==1)
-		<tr>
-			<th>
-				Coupon Code: {{ $res['coupon'] }}
-			</th>
-			<td><del>$5</del></td>
-		</tr>
-		@endif
 		@if($res["taxes"]!=0)
 		<tr>
 			<th>

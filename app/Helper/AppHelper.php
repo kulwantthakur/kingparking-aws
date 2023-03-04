@@ -48,9 +48,9 @@ class Helpers{
     }
     
     public static function getServiceFee($code){
-        $usd=4.99;
+        $usd=5;
         if($code=="CAD")
-        $usd=self::convertTo("USD", 4.99, "CAD");
+        $usd=self::convertTo("USD", 5, "CAD");
         return $usd;
     }
     
