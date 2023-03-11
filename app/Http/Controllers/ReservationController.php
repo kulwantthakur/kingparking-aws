@@ -48,7 +48,6 @@ class ReservationController extends Controller
         if($reservation_type!="room"){
             $from=$request->check_in.' '.$check_in_time;
             $to=$request->check_out.' '.$check_out_time;
-            
             $from=Carbon::createFromFormat('m-d-Y H:i', $from)->format('Y-m-d H:i:s');
             $to=Carbon::createFromFormat('m-d-Y H:i', $to)->format('Y-m-d H:i:s');
         }else{
