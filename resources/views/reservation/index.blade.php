@@ -346,6 +346,7 @@
 					<div class="col-md-12">
 						<div class="hotel-list-view">
 							<h3 class="text-center text-blue"><b>No result found<b></h3>
+							<div class="text-center text-danger">{{ Session::get('msg')[1] }}</div>
 							</div>
 							<br>
 						</div>
