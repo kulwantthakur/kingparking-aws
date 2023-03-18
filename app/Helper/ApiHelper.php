@@ -139,12 +139,10 @@ class ApiHelper{
                 if(in_array($l->id, $test_locations) && env('APP_ENV')=="production"){
                     continue;
                 }
-                //($l->id !=194 && $l->id !=34 && $l->id !=126 && $l->id !=196 && $l->id !=195)
                 //get type
                 $types=ApiHelper::getType($l->id, $type);
 
                 if(!empty($types->$type)){
-                    //$type_id=$types->parking[0]->id;
                     $type_id=$types->$type[0]->id;
                     $type_name=$types->$type[0]->name;
                 }
@@ -184,7 +182,6 @@ class ApiHelper{
         $types=ApiHelper::getType($id, $location_type);
         foreach($types->$location_type as $type){
             $get_cost = array('items' =>[array("type"=>$location_type, "from_date"=> $from, "to_date"=> $to, "number_of_spots"=> $spots, 'number_of_rooms'=>$rooms, 'guests_in_rooms'=>$guest_array, "type_id"=>$type->id)], 'location_id'=>$id);
-
             $cost=ApiHelper::getCost($get_cost);
             if($cost->successful()){
                 $cost=json_decode($cost);
