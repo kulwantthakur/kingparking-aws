@@ -1,4 +1,4 @@
-<!--START: FOOTER -->
+<!--START : FOOTER-->
 <section id="footer">
    <footer>
       <div class="row main-footer-sub">

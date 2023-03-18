@@ -2,6 +2,7 @@
 
 @section('content')
 
+
 <!-- START: MODIFY SEARCH -->
 <div class="row modify-search modify-flight">
 	<div class="container clear-padding">
@@ -203,8 +204,11 @@
 				<div class="wrapper">
 					<div class="col-md-4 col-sm-6 switch-img clear-padding">
 						@if(!empty($d->location->photos))
-						{{-- <img style="width: 100px; position: absolute;" class="hidden visible-xs visible-sm" src="{{ url('assets/images/logo/logo_blue_bg.jpeg') }}" alt="parking"> --}}
-						<img src="{{ isset($d->location->photos[1]) ? $d->location->photos[1]->filename:$d->location->photos[0]->filename }}" alt="parking">
+							@if($d->location->id==35)
+								<img src="{{ isset($d->location->photos[0]) ? $d->location->photos[0]->filename : "" }}" alt="parking">
+							@else
+								<img src="{{ isset($d->location->photos[1]) ? $d->location->photos[1]->filename : $d->location->photos[0]->filename }}" alt="parking">
+							@endif
 						@endif
 					</div>
 					<div class="col-md-6 col-sm-6 hotel-info">

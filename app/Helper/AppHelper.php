@@ -48,9 +48,9 @@ class Helpers{
     }
     
     public static function getServiceFee($code){
-        $usd=4.99;
+        $usd=5;
         if($code=="CAD")
-        $usd=self::convertTo("USD", 4.99, "CAD");
+        $usd=self::convertTo("USD", 5, "CAD");
         return $usd;
     }
     
@@ -114,7 +114,7 @@ class Helpers{
     }
     //google review api end
     
-    function calculate_distance($lat1, $lon1, $lat2, $lon2, $unit) {
+    public static function calculate_distance($lat1, $lon1, $lat2, $lon2, $unit) {
         $theta = $lon1 - $lon2;
         $dist = sin(deg2rad($lat1)) * sin(deg2rad($lat2)) +  cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * cos(deg2rad($theta));
         $dist = acos($dist);
@@ -131,7 +131,7 @@ class Helpers{
         }
     }
 
-    function getReviews($location_id){
+    public static function getReviews($location_id){
         $reviews=Review::where('location_id', $location_id)
         ->where(function($q){
             $q->where('review_text', 'like', '%parking%');

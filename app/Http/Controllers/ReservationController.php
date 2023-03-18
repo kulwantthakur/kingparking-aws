@@ -48,7 +48,6 @@ class ReservationController extends Controller
         if($reservation_type!="room"){
             $from=$request->check_in.' '.$check_in_time;
             $to=$request->check_out.' '.$check_out_time;
-            
             $from=Carbon::createFromFormat('m-d-Y H:i', $from)->format('Y-m-d H:i:s');
             $to=Carbon::createFromFormat('m-d-Y H:i', $to)->format('Y-m-d H:i:s');
         }else{
@@ -282,7 +281,7 @@ class ReservationController extends Controller
             //coupon
             $coupon_applied=0;
             if($request->has('coupon')){
-                $coupon=Coupon::where('coupon', $request->coupon)->first();
+                $coupon=Coupon::where('coupon', $request->coupon)->where('status', false)->first();
                 if($coupon && $coupon->status==0){
                     $pay_now = $pay_now - 5;
                     $res['pay_now']=$pay_now;
