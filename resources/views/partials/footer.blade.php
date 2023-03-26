@@ -72,13 +72,13 @@
                   <li><img src="{{ asset('assets/images/card/visa.png') }}" alt="card"></li>
                   <li><img src="{{ asset('assets/images/card/mastercard.png') }}" alt="card"></li>
                </ul>
-
+            </div>
+            <div class="col-md-12 text-center">
                 <!-- (c) 2005, 2023. Authorize.Net is a registered trademark of CyberSource Corporation --> 
-               <div class="AuthorizeNetSeal"> 
+                <div class="AuthorizeNetSeal"> 
                   <script type="text/javascript" language="javascript">var ANS_customer_id="9d3dd589-8a2f-4946-8518-5aa7f9fad10c";</script> 
                   <script type="text/javascript" language="javascript" src="//verify.authorize.net:443/anetseal/seal.js" ></script> 
                </div>
-
             </div>
          </div>
       </div>
