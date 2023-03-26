@@ -2,6 +2,14 @@
 <section id="footer">
    <footer>
       <div class="row main-footer-sub">
+         
+         <!-- (c) 2005, 2023. Authorize.Net is a registered trademark of CyberSource Corporation --> 
+         <div class="AuthorizeNetSeal"> 
+            <script type="text/javascript" language="javascript">var ANS_customer_id="9d3dd589-8a2f-4946-8518-5aa7f9fad10c";</script> 
+            <script type="text/javascript" language="javascript" src="//verify.authorize.net:443/anetseal/seal.js" ></script> 
+         </div>
+
+
          {{-- <div class="container clear-padding">
             <div class="col-md-7 col-sm-7">
                <form >
