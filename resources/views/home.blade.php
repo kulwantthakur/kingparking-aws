@@ -3,7 +3,7 @@
 @section('content')
 
 <!-- BEGIN: SEARCH SECTION -->
-<div style="display: none;"><h1>Affordable, Safe, Secure, & Reliable Airport Parking</h1></div>
+<div style="display: none;"><h1>Affordable, Safe, Secure, & Reliable Airport Parking - Free Shuttle to the Airport</h1></div>
 <section>
   <div class="row full-width-search">
     <div class="container clear-padding">
