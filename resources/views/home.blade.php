@@ -102,8 +102,10 @@
                 </div>
                 <input type="hidden" name="cruise" value="0">
                 <input type="hidden" name="type" value="parking">
-                <div class="col-md-2">
-                <button type="submit" class="search-button btn transition-effect">Find Parking</button></div>
+                
+                <div class="col-md-2 col-sm-12">
+                  <button type="submit" class="search-button btn transition-effect">Find Parking</button>
+                </div>
                 <div class="clearfix"></div>
               </form>
             </div>
