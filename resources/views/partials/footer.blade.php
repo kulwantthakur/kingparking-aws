@@ -2,32 +2,6 @@
 <section id="footer">
    <footer>
       <div class="row main-footer-sub">
-         {{-- <div class="container clear-padding">
-            <div class="col-md-7 col-sm-7">
-               <form >
-                  <label>SUBSCRIBE TO OUR NEWSLETTER</label>
-                  <div class="clearfix"></div>
-                  <div class="col-md-9 col-sm-8 col-xs-6 clear-padding">
-                     <input class="form-control" type="email" required placeholder="Enter Your Email" name="email">
-                  </div>
-                  <div class="col-md-3 col-sm-4 col-xs-6 clear-padding">
-                     <button type="submit"><i class="fa fa-paper-plane"></i>SUBSCRIBE</button>
-                  </div>
-               </form>
-            </div>
-            <div class="col-md-5 col-sm-5">
-               <div class="social-media pull-right">
-                  <ul>
-                     <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                     <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                     <li><a href="#"><i class="fa fa-instagram"></i></a></li>
-                     <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
-                     <li><a href="#"><i class="fa fa-youtube"></i></a></li>
-                  </ul>
-               </div>
-            </div>
-         </div>
-      </div> --}}
       <div class="main-footer row">
          <div class="container clear-padding">
             <div class="text-center col-md-4 col-sm-6 about-box">
@@ -64,7 +38,7 @@
                <p><i class="fa fa-envelope-o"></i> <a href="mailto:Park@kingparking.us">Park@kingparking.us</a></p>
             </div>
             <div class="clearfix"></div>
-            <div class="col-md-6 text-center we-accept">
+            <div class="col-md-6 we-accept">
                <h4>We Accept</h4>
                <ul>
                   <li><img src="{{ asset('assets/images/card/mastercard.png') }}" alt="card"></li>
