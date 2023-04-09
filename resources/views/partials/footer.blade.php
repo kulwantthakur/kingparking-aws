@@ -64,7 +64,7 @@
                <p><i class="fa fa-envelope-o"></i> <a href="mailto:Park@kingparking.us">Park@kingparking.us</a></p>
             </div>
             <div class="clearfix"></div>
-            <div class="col-md-12 text-center we-accept">
+            <div class="col-md-6 text-center we-accept">
                <h4>We Accept</h4>
                <ul>
                   <li><img src="{{ asset('assets/images/card/mastercard.png') }}" alt="card"></li>
@@ -72,6 +72,16 @@
                   <li><img src="{{ asset('assets/images/card/visa.png') }}" alt="card"></li>
                   <li><img src="{{ asset('assets/images/card/mastercard.png') }}" alt="card"></li>
                </ul>
+            </div>
+            <div class="col-md-6">
+               <div class="social-media pull-right">
+                  <ul>
+                     <li><a href="https://www.facebook.com/kingparkingus"><i class="fa fa-facebook"></i></a></li>
+                     <li><a href="https://www.instagram.com/kingparkingus"><i class="fa fa-instagram"></i></a></li>
+                     <li><a href="https://www.tiktok.com/@kingparkingus"><i class="font-bold">T</i></a></li>
+                     <li><a href=" https://www.youtube.com/@kingparkingus"><i class="fa fa-youtube"></i></a></li>
+                  </ul>
+               </div>
             </div>
             <!-- (c) 2005, 2023. Authorize.Net is a registered trademark of CyberSource Corporation --> 
             <div class="AuthorizeNetSeal" style="margin: 0 auto;"> 

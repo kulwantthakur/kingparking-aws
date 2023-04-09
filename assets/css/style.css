@@ -6929,9 +6929,6 @@ h5 {
     padding: 10px 11px;
     width: 40px;
 }
-.we-accept {
-	padding: 30px 0px 0px;
-}
 .we-accept ul li,
 .main-footer-nav ul li {
 	display: inline;
@@ -7582,4 +7579,9 @@ h5 {
 	object-fit: cover;
 	width: 100%;
 	max-height: 400px;
+}
+.location_name{
+	font-size: 18px;
+    font-weight: bold;
+    padding-left: 4px;
 }
