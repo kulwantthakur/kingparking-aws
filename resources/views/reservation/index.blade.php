@@ -267,6 +267,7 @@
 											<div class="amenities"><i class="fa fa-check"></i> {{ $am->display_name }}</div>
 											@endforeach
 											@endif
+											<div class="mrg-top-10"><a href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail')">More Details <i class="fa fa-arrow-right"></i></a></div>
 										</div>
 									</div>
 								</div>
