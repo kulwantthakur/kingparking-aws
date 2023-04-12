@@ -9,8 +9,8 @@
 				<div class="row">
 					<h3 class="tab-heading">{{ $location->name }}</h3>
 					<p class="text-blue font-20">{{ $location->address.', '.$location->city.', '.$location->state->code.', '.$location->country->code }}</p>
+					<p class="font-18" style="color: #31b733;">{{ $types[0]->cost->reservation->available_spots }} Spots Available</p>
 
-					<p class="font-18" style="color: #31b733;">Free Spots Available</p>
 					<div class="row">
 						@foreach($types as $t)
 						<a href="{{ url('reservation/summary').'?type_id='.$t->type_id }}">
