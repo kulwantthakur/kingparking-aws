@@ -7,6 +7,7 @@
 			<div class="main-content col-md-8">
 
 				<div class="row">
+					<p class="text-blue font-20"><b>King Parking</b></p>
 					<h3 class="tab-heading">{{ $location->name }}</h3>
 					<p class="text-blue font-20">{{ $location->address.', '.$location->city.', '.$location->state->code.', '.$location->country->code }}</p>
 					<p class="font-18" style="color: #31b733;">{{ $types[0]->cost->reservation->available_spots }} Spots Available</p>
