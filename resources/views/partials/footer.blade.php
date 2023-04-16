@@ -35,7 +35,7 @@
                <h4>Contact Us</h4>
                {{-- <p><i class="fa fa-home"></i> Fort Lauderdale, FL, USA</p> --}}
                <p><i class="fa fa-phone"></i> <a href="tel:+13059225334">+13059225334</a></p>
-               <p style="margin-left: 45px;"><i class="fa fa-envelope-o"></i> <a href="mailto:Park@kingparking.us">Park@kingparking.us</a></p>
+               <p><i class="fa fa-envelope-o"></i> <a href="mailto:Park@kingparking.us">Park@kingparking.us</a></p>
             </div>
             <div class="clearfix"></div>
 
@@ -62,10 +62,10 @@
                <div class="text-center">
                <h4>Follow Us</h4>
                <ul>
-                     <li><a href="https://www.facebook.com/kingparkingus"><img height="40px" src="{{ asset('assets/images/social/facebook.png') }}"/></a></li>
-                     <li><a href="https://www.instagram.com/kingparkingus"><img height="40px" src="{{ asset('assets/images/social/instagram.png') }}"/></li>
-                     <li><a href="https://www.tiktok.com/@kingparkingus"><img height="40px" src="{{ asset('assets/images/social/tiktok.png') }}"/></a></li>
-                     <li><a href=" https://www.youtube.com/@kingparkingus"><img height="40px" src="{{ asset('assets/images/social/youtube.png') }}"/></a></li>
+                     <li><a href="https://www.facebook.com/kingparkingus"><img height="35px" src="{{ asset('assets/images/social/facebook.png') }}"/></a></li>
+                     <li><a href="https://www.instagram.com/kingparkingus"><img height="35px" src="{{ asset('assets/images/social/instagram.png') }}"/></li>
+                     <li><a href="https://www.tiktok.com/@kingparkingus"><img height="35px" src="{{ asset('assets/images/social/tiktok.png') }}"/></a></li>
+                     <li><a href=" https://www.youtube.com/@kingparkingus"><img height="35px" src="{{ asset('assets/images/social/youtube.png') }}"/></a></li>
                </ul>
             </div>
             </div>
