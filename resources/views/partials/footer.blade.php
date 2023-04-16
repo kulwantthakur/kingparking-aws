@@ -62,10 +62,10 @@
                <div class="text-center">
                <h4>Follow Us</h4>
                <ul>
-                     <li><a href="https://www.facebook.com/kingparkingus"><img height="35px" src="{{ asset('assets/images/social/facebook.png') }}"/></a></li>
-                     <li><a href="https://www.instagram.com/kingparkingus"><img height="35px" src="{{ asset('assets/images/social/instagram.png') }}"/></li>
-                     <li><a href="https://www.tiktok.com/@kingparkingus"><img height="35px" src="{{ asset('assets/images/social/tiktok.png') }}"/></a></li>
-                     <li><a href=" https://www.youtube.com/@kingparkingus"><img height="35px" src="{{ asset('assets/images/social/youtube.png') }}"/></a></li>
+                     <li><a target="blank" href="https://www.facebook.com/kingparkingus"><img height="35px" src="{{ asset('assets/images/social/facebook.png') }}"/></a></li>
+                     <li><a target="blank" href="https://www.instagram.com/kingparkingus"><img height="35px" src="{{ asset('assets/images/social/instagram.png') }}"/></li>
+                     <li><a target="blank" href="https://www.tiktok.com/@kingparkingus"><img height="35px" src="{{ asset('assets/images/social/tiktok.png') }}"/></a></li>
+                     <li><a target="blank" href=" https://www.youtube.com/@kingparkingus"><img height="35px" src="{{ asset('assets/images/social/youtube.png') }}"/></a></li>
                </ul>
             </div>
             </div>
