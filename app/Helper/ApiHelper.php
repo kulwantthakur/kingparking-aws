@@ -158,7 +158,7 @@ class ApiHelper{
                         if(!empty($cost->rates) && $cost->reservation->$sold_out==false){
                             if($price_limit==0 || ($price > $price_limit[0] && $price < $price_limit[1])){
                                 $array=['location'=>$l, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];
-                                array_push($data, $array);
+                                array_unshift($data, $array);
                             }
                         }else{
                             $array=['location'=>$l, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];

@@ -1,0 +1,167 @@
+@push('script')
+<script>
+    function openModal(id){
+        $('#'+id).modal("show");
+    }
+    function closeModal(id){
+        $('#'+id).modal("hide");
+    }
+    /* Price Range Slider */
+    $(function() {
+        var price=$("#price_range").val();
+        if(price!=""){
+            price=JSON.parse("["+price.toString()+"]");
+        }else{
+            price=[1,1000];
+        }
+        
+        "use strict";
+        $( "#price-range" ).slider({
+            range: true,
+            min: 0,
+            max: 1000,
+            values: price,
+            slide: function( event, ui ) {
+                $("#amount").val( "$ " + ui.values[ 0 ] + " - $ " + ui.values[ 1 ] );
+                //console.log(ui.values[0]+","+ui.values[ 1 ]);
+                $("#price_range").val(ui.values[0]+","+ui.values[ 1 ]);
+                reloadPage();
+            }
+        });
+        $( "#amount" ).val("$" + $("#price-range").slider("values", 0) +
+        " - $" + $( "#price-range" ).slider("values", 1));
+        
+        //check if date is selected
+        // $('.rating-price-box').click(function(){
+        // 	$('#location_id').val($(this).attr("id"));
+        // 	$('#dateModal').modal("show");
+        //   // if($('.check_in').val()==''){
+        //   // 		$('.check_in').focus();
+        //   // 		return false;
+        //   // 	}else if($('.check_out').val()==''){
+        //   // 		$('.check_out').focus();
+        //   // 		return false;
+        // 	 //  //}else if($('#type').val()==''){
+        //   // }
+        // });
+                        
+        });
+        function showModal(id, sold_out, go_to){
+            if(sold_out==0){
+                $('#location_id').val(id);
+                $('#go_to').val(go_to);
+                if(go_to=='detail'){
+                    let from_date=$('#modal_check_in').val()!="" ? $('#modal_check_in').val():'<?= date("m-d-Y") ?>';
+                    let to_date=$('#modal_check_out').val()!="" ? $('#modal_check_out').val():'<?= date("m-d-Y") ?>';
+                    
+                    let from_time=$('#from_time').val()!="" ? $('#from_time').val():'<?= $check_in_time ?>';
+                    let to_time=$('#to_time').val()!="" ? $('#to_time').val():'<?= $check_out_time ?>';
+                    
+                    let check_in=from_date+' '+from_time;
+                    let check_out=to_date+' '+to_time;
+                    let link=base_url+'/reservation/detail?location='+$('#location_id').val()+'&check_in='+check_in+'&check_out='+check_out+'&spots='+$('#spots').val()+'&type=parking&go_to='+$('#go_to').val();
+                    window.location.href=link;
+                }else{
+                    openModal('dateModal');
+                }
+            }
+        }
+        function openReviewModal(id){
+            $('#review-modal-body').html('loading...');
+            $.ajax({
+                // headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+                type: "get",
+                //async: false,
+                url: base_url+'/location-reviews/'+id,
+                contentType: "application/json",
+                success: function(res) {
+                    $('#review-modal-body').html(getReviewString(res));  
+                },
+                error: function(response) {
+                },
+            });
+            openModal('reviewModal');
+        }
+        function getReviewString(data){
+            var dark_review="dark-review";
+            var str='';
+            // for(i=0; i < reviews.length; i++){
+                $.each(data,function(index,item){
+                    str +=`<div class="individual-review `+dark_review+`">
+                        <h4>`+item['author_name']+`
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                        </h4>
+                        <div>`+item['time_description']+`</div>
+                        <p>`+item['review_text']+`</p>
+                    </div>
+                    <div class="clearfix"></div>`;
+                    //<p>(`+item['review_date']+`)</p>
+                    if(dark_review==""){
+                        dark_review="dark-review";
+                    }
+                    else{
+                        dark_review="";
+                    }
+                });
+                return str;
+            }
+            
+            // $('#modifySearch').click(function(){
+            // 	if($('.check_in').val()==''){
+            //   		$('.check_in').focus();
+            //   		return false;
+            // 	}else if($('.check_out').val()==''){
+            // 		$('.check_out').focus();
+            //   		return false;
+            // 	}
+            // });
+                        
+        $('#continue').click(function(){
+            if($('#modal_check_in').val()==''){
+                $('#modal_check_in').focus();
+                $('#check_in_msg').text('Check in date/time required');
+                return false;
+            }else if($('#modal_check_out').val()==''){
+                $('#modal_check_out').focus();
+                $('#check_out_msg').text('Check out date/time required');
+                return false;
+            }else if($('#from_time').val()==''){
+                $('#from_time').focus();
+                $('#check_in_msg').text('Check in time required');
+                return false;
+            }else if($('#to_time').val()==''){
+                $('#to_time').focus();
+                $('#check_out_msg').text('Check out time required');
+                return false;
+            }else{
+                let check_in=$('#modal_check_in').val()+' '+$('#from_time').val();
+                let check_out=$('#modal_check_out').val()+' '+$('#to_time').val();
+                
+                let now = new Date();
+                if(Date.parse(check_in)-Date.parse(new Date())<0){
+                    $('#check_in_msg').text('Please choose date after '+  now.toLocaleString());
+                    return false;
+                }
+                $("#continue").attr('disabled', true);
+                let link=base_url+'/reservation/detail?location='+$('#location_id').val()+'&check_in='+check_in+'&check_out='+check_out+'&spots='+$('#spots').val()+'&type=parking&go_to='+$('#go_to').val();
+                window.location.href=link;
+            }
+        });
+        
+        var interval;
+        function reloadPage(){
+            clearInterval(interval);
+            interval = setTimeout(function() {
+                $("#loader").fadeIn();
+                var currentUrl = document.location.toString();
+                var url = new URL(currentUrl);
+                url.searchParams.set("price", $("#price_range").val());
+                window.location.href=url.href;
+            }, 1000);
+        }
+    </script>
+    @endpush

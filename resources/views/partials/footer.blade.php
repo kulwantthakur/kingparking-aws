@@ -35,28 +35,35 @@
                <h4>Contact Us</h4>
                {{-- <p><i class="fa fa-home"></i> Fort Lauderdale, FL, USA</p> --}}
                <p><i class="fa fa-phone"></i> <a href="tel:+13059225334">+13059225334</a></p>
-               <p><i class="fa fa-envelope-o"></i> <a href="mailto:Park@kingparking.us">Park@kingparking.us</a></p>
+               <p style="margin-left: 45px;"><i class="fa fa-envelope-o"></i> <a href="mailto:Park@kingparking.us">Park@kingparking.us</a></p>
             </div>
             <div class="clearfix"></div>
-            <div class="col-md-6 we-accept">
+
+            <div class="row">
+               <div class="text-center col-md-4 col-sm-6 we-accept">
+               <div class="text-center">
                <h4>We Accept</h4>
                <ul>
                   <li><img src="{{ asset('assets/images/card/mastercard.png') }}" alt="card"></li>
                   <li><img src="{{ asset('assets/images/card/american-express.png') }}" alt="card"></li>
                   <li><img src="{{ asset('assets/images/card/visa.png') }}" alt="card"></li>
-                  <li><img src="{{ asset('assets/images/card/mastercard.png') }}" alt="card"></li>
                </ul>
-            </div>
-            <div class="col-md-6">
-               <div class="social-media pull-right">
-                  <ul>
-                     <li><a href="https://www.facebook.com/kingparkingus"><i class="fa fa-facebook"></i></a></li>
-                     <li><a href="https://www.instagram.com/kingparkingus"><i class="fa fa-instagram"></i></a></li>
-                     <li><a href="https://www.tiktok.com/@kingparkingus"><i class="font-bold">T</i></a></li>
-                     <li><a href=" https://www.youtube.com/@kingparkingus"><i class="fa fa-youtube"></i></a></li>
-                  </ul>
                </div>
             </div>
+            <div class="col-md-4"></div>
+            <div class="text-center col-md-4 col-sm-6 we-accept">
+               <div class="text-center">
+               <h4>Follow Us</h4>
+               <ul>
+                     <li><a href="https://www.facebook.com/kingparkingus"><img height="40px" src="{{ asset('assets/images/social/facebook.png') }}"/></a></li>
+                     <li><a href="https://www.instagram.com/kingparkingus"><img height="40px" src="{{ asset('assets/images/social/instagram.png') }}"/></li>
+                     <li><a href="https://www.tiktok.com/@kingparkingus"><img height="40px" src="{{ asset('assets/images/social/tiktok.png') }}"/></a></li>
+                     <li><a href=" https://www.youtube.com/@kingparkingus"><img height="40px" src="{{ asset('assets/images/social/youtube.png') }}"/></a></li>
+               </ul>
+            </div>
+            </div>
+            </div>
+
             <!-- (c) 2005, 2023. Authorize.Net is a registered trademark of CyberSource Corporation --> 
             <div class="AuthorizeNetSeal" style="margin: 0 auto;"> 
                <script type="text/javascript" language="javascript">var ANS_customer_id="9d3dd589-8a2f-4946-8518-5aa7f9fad10c";</script> 
