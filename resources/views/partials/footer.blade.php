@@ -50,7 +50,14 @@
                </ul>
                </div>
             </div>
-            <div class="col-md-4"></div>
+            <div class="text-center col-md-4 col-sm-6">
+                <!-- (c) 2005, 2023. Authorize.Net is a registered trademark of CyberSource Corporation --> 
+            <div class="AuthorizeNetSeal" style="margin: 0 auto;"> 
+               <script type="text/javascript" language="javascript">var ANS_customer_id="9d3dd589-8a2f-4946-8518-5aa7f9fad10c";</script> 
+               <script type="text/javascript" language="javascript" src="//verify.authorize.net:443/anetseal/seal.js" ></script> 
+            </div>
+
+            </div>
             <div class="text-center col-md-4 col-sm-6 we-accept">
                <div class="text-center">
                <h4>Follow Us</h4>
@@ -64,11 +71,7 @@
             </div>
             </div>
 
-            <!-- (c) 2005, 2023. Authorize.Net is a registered trademark of CyberSource Corporation --> 
-            <div class="AuthorizeNetSeal" style="margin: 0 auto;"> 
-               <script type="text/javascript" language="javascript">var ANS_customer_id="9d3dd589-8a2f-4946-8518-5aa7f9fad10c";</script> 
-               <script type="text/javascript" language="javascript" src="//verify.authorize.net:443/anetseal/seal.js" ></script> 
-            </div>
+           
 
          </div>
       </div>
