@@ -393,7 +393,7 @@
       <div class="col-lg-3 col-md-6 col-12 mb-3">
           <div class="card room-grid-view mrg-bot-15">
             <a href="{{ url('new-york-kennedy-airport-parking') }}">
-             <img src="{{ url('assets/images/jfk_airport.jpeg') }}" class="card-img-top" alt="New York, Kennedy (JFK) Airport" width="100%" height="200">
+             <img src="{{ url('assets/images/jfk_airport.webp') }}" class="card-img-top" alt="New York, Kennedy (JFK) Airport" width="100%" height="200">
              <div class="card-body text-center">
               <h5 class="card-title mb-0 btn-airport">Kennedy (JFK) Airport Parking</h5>
             </div>
@@ -403,7 +403,7 @@
       <div class="col-lg-3 col-md-6 col-12 mb-3">
         <div class="card room-grid-view mrg-bot-15">
           <a href="{{ url('fll-airport-parking-ft-lauderdale') }}">
-           <img src="{{ url('assets/images/fort_lauderdale.jpg') }}" class="card-img-top" alt="Fort Lauderdale Airport" width="100%" height="200">
+           <img src="{{ url('assets/images/fort_lauderdale.webp') }}" class="card-img-top" alt="Fort Lauderdale Airport" width="100%" height="200">
            <div class="card-body text-center">
              <h5 class="card-title mb-0 btn-airport">Fort Lauderdale (FLL) Airport Parking</h5>
            </div>
@@ -413,7 +413,7 @@
      <div class="col-lg-3 col-md-6 col-12 mb-3">
       <div class="card room-grid-view mrg-bot-15">
         <a href="{{ url('sea-airport-parking-seattle') }}">
-         <img src="{{ url('assets/images/seattle_tacoma.jpg') }}" class="card-img-top" alt="Seattle Tacoma (SEA) Airport" width="100%" height="200">
+         <img src="{{ url('assets/images/seattle_tacoma.webp') }}" class="card-img-top" alt="Seattle Tacoma (SEA) Airport" width="100%" height="200">
          <div class="card-body text-center">
            <h5 class="card-title mb-0 btn-airport">Seattle Tacoma (SEA) Airport Parking</h5>
          </div>
@@ -423,7 +423,7 @@
    <div class="col-lg-3 col-md-6 col-12 mb-3">
     <div class="card room-grid-view mrg-bot-15">
       <a href="{{ url('atl-airport-parking-atlanta') }}">
-       <img src="{{ url('assets/images/atlanta_airport.jpg') }}" class="card-img-top" alt="Atlanta (ATL) Airport" width="100%" height="200">
+       <img src="{{ url('assets/images/atlanta_airport.webp') }}" class="card-img-top" alt="Atlanta (ATL) Airport" width="100%" height="200">
        <div class="card-body text-center">
          <h5 class="card-title mb-0 btn-airport">Atlanta (ATL) Airport Parking</h5>
        </div>
@@ -692,10 +692,9 @@
           slide_counter           :   1,    //Display slide numbers
           slide_captions          :   1,    //Slide caption (Pull from "title" in slides array)
           slides          :   [   //Slideshow Images
-          {image : 'assets/images/parking2.jpeg', title : 'Slide 1'},
-          {image : 'assets/images/airport-parking.jpg', title : 'Slide 2'},
-          // old image is airport.JPG
-          {image : 'assets/images/car-parking.jpeg', title : 'Slide 3'},
+          {image : 'assets/images/aeroplane.webp', title : 'Slide 1'},
+          // {image : 'assets/images/airport-parking.jpg', title : 'Slide 2'},
+          // {image : 'assets/images/car-parking.jpeg', title : 'Slide 3'},
           ]
         });
       $('.search-button').click(function(){
