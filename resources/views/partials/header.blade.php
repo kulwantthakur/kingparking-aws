@@ -18,7 +18,7 @@
                      
                      <!-- BEGIN: LOGO -->
                      <a class="navbar-brand logo padd-0" href="{{ url('/') }}">
-                        <img style="margin-left: 15px;" class="pull-left" src="{{ asset('assets/images/logo/site_logo.png') }}" width="55">
+                        <img style="margin-left: 15px;" class="pull-left" src="{{ asset('assets/images/logo/site_logo.web') }}" width="55">
                         <h2 class="comp-name"><b>KingParking</b></h2>
                      </a>
                   </div>
