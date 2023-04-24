@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="">
     <meta name="author" content="">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/logo/site_logo.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/logo/site_logo.webp') }}">
     <title>Admin King Parking</title>
 
     <!-- Bootstrap Core CSS -->
@@ -44,7 +44,7 @@
                 <!-- /Logo -->
                 <ul class="nav navbar-top-links navbar-right pull-right">
                     <li>
-                        <a class="profile-pic" href="#"> <img src="{{ asset('assets/images/logo/site_logo.png') }}" alt="user-img" width="36" class="img-circle"><b class="hidden-xs">{{ Auth::user()->first_name.", ".Auth::user()->last_name }}</b></a>
+                        <a class="profile-pic" href="#"> <img src="{{ asset('assets/images/logo/site_logo.webp') }}" alt="user-img" width="36" class="img-circle"><b class="hidden-xs">{{ Auth::user()->first_name.", ".Auth::user()->last_name }}</b></a>
                     </li>
                 </ul>
             </div>
