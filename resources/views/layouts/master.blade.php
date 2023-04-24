@@ -31,7 +31,7 @@
 {{-- Eco pixel code end --}}
 
     <!-- Global site tag (gtag.js) - Google Ads: 10829904137 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10829904137"></script>
+    <script async rel="preload" src="https://www.googletagmanager.com/gtag/js?id=AW-10829904137"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -44,7 +44,7 @@
 
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.defer=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-TQV4FFD');</script>
     <!-- End Google Tag Manager -->
