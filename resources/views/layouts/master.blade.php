@@ -31,7 +31,7 @@
 {{-- Eco pixel code end --}}
 
     <!-- Global site tag (gtag.js) - Google Ads: 10829904137 -->
-    <script async rel="preload" src="https://www.googletagmanager.com/gtag/js?id=AW-10829904137"></script>
+    <script async rel="dns-prefetch" src="https://www.googletagmanager.com/gtag/js?id=AW-10829904137"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
