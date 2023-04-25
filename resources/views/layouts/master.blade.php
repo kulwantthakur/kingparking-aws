@@ -10,6 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" id="csrf-token" content="{{ csrf_token() }}">
     <!-- site favicon -->
+    <meta name="facebook domain verification" content="sawymsw8b2rjyjj3izc9yb02u97q9c" />
     <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/logo/logo_blue.jpeg') }}">
   <script type='application/ld+json'> 
     {
