@@ -11,6 +11,36 @@ class Location extends Model
 {
     use HasFactory;
     
+    protected $fillables = [
+        'location_id',
+        'name',
+        'address',
+        'country',
+        'city',
+        "phone_number",
+        "state",
+        "fax_number",
+        "timezone",
+        "address",
+        "postal_code",
+        "specific_direction",
+        "checkin_time",
+        "trip_advisor_id",
+        "front_desk_officer",
+        "description",
+        "special_condition",
+        "shuttle_info_summary",
+        "is_booking_excluded",
+        "from_time_1",
+        "to_time_1",
+        "frequency_1",
+        "from_time_2",
+        "to_time_2",
+        "frequency_2",
+        "comment",
+        "coordinates_name",
+    ];
+
     protected $guarded=[];
 
     public static function getLocations($cruise=0){
