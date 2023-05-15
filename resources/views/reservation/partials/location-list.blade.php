@@ -1,17 +1,23 @@
 @foreach($data as $d)
-<?php
-/*$link=url('reservation/detail').'?location='.$d->location->id.'&check_in='.Request::query('check_in').'&check_out='.Request::query('check_out').'&spots='.Request::query('spots').'&room='.Request::query('room').'&guests='.Request::query('guests').'&type='.Request::query('type');
-if((Request::get('type')=="parking" && @$d->cost->reservation->parking_sold_out) || (Request::get('type')=="room" && @$d->cost->reservation->room_sold_out)){
-    $link="";
-}*/
+    <?php
+    
+        $loc=\App\Models\Location::where('location_id', $d->location->id)->first();
+        if($loc){
+            $loc->airport_id = $airport->id;
+            $loc->save();
+        }
+        /*$link=url('reservation/detail').'?location='.$d->location->id.'&check_in='.Request::query('check_in').'&check_out='.Request::query('check_out').'&spots='.Request::query('spots').'&room='.Request::query('room').'&guests='.Request::query('guests').'&type='.Request::query('type');
+        if((Request::get('type')=="parking" && @$d->cost->reservation->parking_sold_out) || (Request::get('type')=="room" && @$d->cost->reservation->room_sold_out)){
+            $link="";
+        }*/
 
-$sold_out=0;
-$type= empty(Request::get('type'))===true ? 'parking': Request::get('type');
-if(($type=="parking" && @$d->cost->reservation->parking_sold_out) || ($type=="room" && @$d->cost->reservation->room_sold_out) || @$d->location->id==45){
-    $sold_out=1;
-}
-?>
-<div class="hotel-list-view">
+        $sold_out=0;
+        $type= empty(Request::get('type'))===true ? 'parking': Request::get('type');
+        if(($type=="parking" && @$d->cost->reservation->parking_sold_out) || ($type=="room" && @$d->cost->reservation->room_sold_out) || @$d->location->id==45){
+            $sold_out=1;
+        }
+    ?>
+    <div class="hotel-list-view">
     <div class="wrapper">
         <div class="col-md-4 col-sm-6 switch-img clear-padding">
             @if(!empty($d->location->photos))
@@ -132,4 +138,4 @@ if(($type=="parking" && @$d->cost->reservation->parking_sold_out) || ($type=="ro
             </div>
         </div>
     </div>
-    @endforeach
+@endforeach

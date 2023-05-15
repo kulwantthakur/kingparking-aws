@@ -39,6 +39,9 @@ class Location extends Model
         "frequency_2",
         "comment",
         "coordinates_name",
+        "api_location",
+        "airport_id",
+        "price"
     ];
 
     protected $guarded=[];

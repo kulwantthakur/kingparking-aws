@@ -31,7 +31,7 @@ class LocationController extends Controller
 
         } catch(\Exception $e){
 
-            session()->put("error","Server error.");
+            session()->put("error", $e->getMessage());
 
         }
 

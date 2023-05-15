@@ -45,7 +45,7 @@
                         @csrf
                         <div class="row"> 
                             <div class="col-md-6"> 
-                                
+                                <input type="hidden" name="api_location" value="0"/>
                                 <div class="form-group">
                                     <label class="col-md-12">Location Name
                                         <input type="text" required="" name="name" value="" placeholder="" autofocus=""  class="form-control form-control-line"/>
@@ -76,11 +76,11 @@
                                         <input type="text" required="" name="city" value="" placeholder="" autofocus=""  class="form-control form-control-line"/>
                                     </label>
                                 </div>
-                                <div class="form-group">
+                                {{-- <div class="form-group">
                                     <label class="col-md-12">Timezone
                                         <input type="text" name="timezone" value="" placeholder="" autofocus=""  class="form-control form-control-line"/>
                                     </label>
-                                </div>
+                                </div>   --}}
                                 <div class="form-group">
                                     <label class="col-md-12">Address
                                         <input type="text" required="" name="address" value="" placeholder="" autofocus=""  class="form-control form-control-line"/>
@@ -96,7 +96,7 @@
                                         <input type="text" name="specific_direction" value="" placeholder="" autofocus=""  class="form-control form-control-line"/>
                                     </label>
                                 </div>
-                                <div class="form-group">
+                                {{-- <div class="form-group">
                                     <label class="col-md-12">Checkin Time
                                         <input type="time" required="" name="checkin_time" value="" placeholder="" autofocus=""  class="form-control form-control-line"/>
                                     </label>
@@ -105,7 +105,7 @@
                                     <label class="col-md-12">Trip Advisor ID
                                         <input type="text" required="" name="trip_advisor_id" value="" placeholder="" autofocus=""  class="form-control form-control-line"/>
                                     </label>
-                                </div>
+                                </div> --}}
                             </div>
                             <div class="col-md-6"> 
                                 <div class="form-group">
@@ -134,13 +134,14 @@
                                     </label>
                                 </div>
                                 <div class="form-group"> 
-                                    <label style="margin-left:13px"> Exclude booking outside of shuttle hours</label>
+                                    <label style="margin-left:13px">Shuttle Available</label>
                                     <label class="switch">
-                                        <input name="is_booking_excluded" value="1" type="checkbox">
+                                        <input name="shuttle_available" value="1" type="checkbox">
                                         <span class="slider round"></span>
                                     </label>
                                 </div>
-                                <div class="row">
+
+                                {{-- <div class="row">
                                     <div class="col-md-12"> 
                                         <h4>Shuttle Schedule </h4>
                                     </div>
@@ -198,7 +199,7 @@
                                             </label>
                                         </div>
                                     </div>
-                                </div>
+                                </div> --}}
                                 
                                 <div class="form-group">
                                     <div class="col-sm-12">
