@@ -25,11 +25,12 @@
     <link href="{{ asset('assets/admin/css/custom.css') }}" rel="stylesheet">
     <!-- color CSS -->
     <link href="{{ asset('assets/admin/css/colors/default.css') }}" id="theme" rel="stylesheet">
+
+    @yield("style")
 </head>
 
 <body class="fix-header">
     <div id="wrapper">
-
         <nav class="navbar navbar-default navbar-static-top m-b-0">
             <div class="navbar-header">
                 <div class="top-left-part">
@@ -83,6 +84,7 @@
                     </li>--}}
                 </ul>
             <div class="center p-20">
+                
                {{-- <a href="#" class="btn btn-danger btn-block waves-effect waves-light">Log Out</a> --}}
                <a class="btn btn-danger btn-block waves-effect waves-light" href="{{ route('logout') }}"
                                    onclick="event.preventDefault();
@@ -96,10 +98,22 @@
            </div>
        </div>
        <div id="page-wrapper">
-        
-        @yield('content')
 
-    </div>
+            @if(Session::has('success'))
+                <p class="alert alert-success" style="position:relative; top:20px;margin-bottom:20px">
+                    {{Session::get('success')}}
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                </p>
+            @endif
+            @if(Session::has('error'))
+            <p class="alert alert-error" style="position:relative; top:20px;margin-bottom:20px">
+                {{Session::get('error')}}
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+            </p>
+            @endif
+            @yield('content')
+            
+        </div>
     <footer class="footer text-center"> {{ date('Y') }} &copy; King Parking </footer>
 </div>
 </div>
