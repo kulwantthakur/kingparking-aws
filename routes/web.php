@@ -61,7 +61,7 @@ Route::name('admin.')->prefix('admin')->group(function(){
 	
 	Route::middleware(['auth', 'admin'])->group(function(){
 		Route::get('dashboard', 'Admin\AdminController@dashboard');
-		Route::get('locations', 'Admin\AdminController@locations');
+		Route::resource('locations', 'Admin\LocationController');
 		Route::get('airports', 'Admin\AdminController@airports');
 		Route::get('airport/{id}', 'Admin\AdminController@airportEdit');
 		Route::post('airport/{id}', 'Admin\AdminController@airportUpdate');
