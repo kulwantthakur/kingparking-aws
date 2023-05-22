@@ -3,6 +3,7 @@
 	<div class="container clear-padding">
 		<input type="hidden" name="location_id" id="location_id">
 		<input type="hidden" name="go_to" id="go_to">
+		<input type="hidden" name="api_location" id="api_location">
 		<form method="GET" action="{{ url('reservation') }}">
 			<div class="col-md-3 col-sm-6 col-xs-6">
 				<div class="form-gp">

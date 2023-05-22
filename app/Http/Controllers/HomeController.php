@@ -69,18 +69,29 @@ class HomeController extends Controller
             $from=Carbon::now()->addDays(7)->format('Y-m-d').' '.$check_in_time.':00';
             $to=Carbon::now()->addDays(9)->format('Y-m-d').' '.$check_out_time.':00';
 
-            $data=ApiHelper::availableLocations($airport->id, $from, $to, 'parking');
+            $api_locations=ApiHelper::availableLocations($airport->id, $from, $to, 'parking');
+            //$data = Location::where('airport_id', $airport->id)->get();
             
             
-            if(isset($data->status_code)){
-                Session::flash('msg', ['error', $data->message]);
-                if(!empty($data->errors)){
-                    return back()->withErrors($data->errors);
+            if(isset($api_locations->status_code)){
+                Session::flash('msg', ['error', $api_locations->message]);
+                if(!empty($api_locations->errors)){
+                    return back()->withErrors($api_locations->errors);
                 }
-                $data=[];
+                $api_locations=[];
                 return back();
             }
-            return view('reservation.index', compact('airports', 'airport', 'data', 'title', 'description', 'check_in_time', 'check_out_time'));
+        
+        $data['title']=$title;
+        $data['description']=$description;
+        $data['api_locations']=$api_locations;
+        $data['locations'] = Location::where('airport_id', $airport->id)->where('api_location', 0)->get();
+        $data['check_in_time'] = $check_in_time;
+        $data['check_out_time'] = $check_out_time;
+        $data['airports'] = $airports;
+        $data['airport'] = $airport;
+
+            return view('reservation.index', $data);
         } catch (\Exception $e) {
             Log::info('slug Exception: '.$e->getMessage().' on Line: '.$e->getLine());
             Log::info('IP Address: '.request()->ip());

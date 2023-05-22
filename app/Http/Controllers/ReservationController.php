@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Review;
 use App\Traits\Payment;
+use App\Traits\Booking;
 use App\Models\Airport;
 use App\Models\Location;
 use App\Models\Coupon;
@@ -22,6 +23,8 @@ use Illuminate\Support\Facades\Validator;
 class ReservationController extends Controller
 {
     use Payment;
+    use Booking;
+
     public function reservation(Request $request)
     {
         Log::info('Index page Url: '.url()->full());
@@ -55,7 +58,13 @@ class ReservationController extends Controller
             $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out." "."00:30")->format('Y-m-d H:i:s');
         }
 
-        $data=ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
+        $data['api_locations']=ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
+        $data['locations'] = Location::where('airport_id', $airport->id)->where('api_location', 0)->get();
+        $data['check_in_time'] = $check_in_time;
+        $data['check_out_time'] = $check_out_time;
+        $data['airports'] = $airports;
+        $data['airport'] = $airport;
+
         if(isset($data->status_code)){
             Session::flash('msg', ['error', $data->message]);
             if(!empty($data->errors)){
@@ -64,7 +73,8 @@ class ReservationController extends Controller
             $data=[];
             return back();
         }
-        return view('reservation.index', compact('airports', 'airport', 'data', 'check_in_time', 'check_out_time'));
+        //compact('airports', 'airport', 'data', 'check_in_time', 'check_out_time')
+        return view('reservation.index', $data);
     }
 
     public function reservationDetails(Request $request)
@@ -425,47 +435,7 @@ class ReservationController extends Controller
         return back()->withInput();
     }
 
-    public function chargeCustomer(User $user, $usd_amount, $nextId){
-            $response=$this->authorizeChargeCustomerProfile($user->customer_profile_id, $user->payment_profile_id, $usd_amount, $nextId);
-            $ErrorMsg="";
-            if ($response != null)
-            {
-                $tresponse = $response->getTransactionResponse();
-              if($response->getMessages()->getResultCode() == "Ok")
-              {
-                if ($tresponse != null && $tresponse->getMessages() != null)   
-                {
-                    $transaction_id= $tresponse->getTransId();
-                    Session::put('transaction_id', $transaction_id);
-                }
-                else
-                {
-                  if($tresponse->getErrors() != null)
-                  {
-                    $ErrorMsg=$tresponse->getErrors()[0]->getErrorText();
-                  }else{
-                    $ErrorMsg='Charge Credit Card ERROR';
-                  }
-                }
-              }
-              else
-              {
-                if($tresponse != null && $tresponse->getErrors() != null)
-                {
-                    $ErrorMsg=$tresponse->getErrors()[0]->getErrorText();
-                }
-                else
-                {
-                    $ErrorMsg=$response->getMessages()->getMessage()[0]->getText();
-                }
-              }
-            }
-            else
-            {
-                $ErrorMsg='Charge Credit Card Null response returned';
-            }
-        return $ErrorMsg;
-    }
+    
 
      public function cancel(Request $request, $id){
         $array=[];

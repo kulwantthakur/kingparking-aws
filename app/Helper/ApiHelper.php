@@ -114,17 +114,6 @@ class ApiHelper{
 
     public static function availableLocations($airport_id, $from, $to, $type, $spots=1, $price_limit=0, $rooms=1, $guests=1){
         $list=ApiHelper::searchLocations($airport_id);
-        //move specific location at top of list
-        // $priority_location=[117, 189];
-        // collect($list)->search(function($item, $key) use($priority_location, $list) {
-        //     if(in_array($item->id, $priority_location)){
-        //         $value = $list[$key];
-        //         unset($list[$key]);
-        //         array_unshift($list, $value);
-        //         break;
-        //     }
-        // });
-
         $data=[];
         if($price_limit !=0){
             $price_limit=explode(",", $price_limit);
@@ -135,8 +124,10 @@ class ApiHelper{
             //divide guest on rooms
             $guest_array=Helpers::guestsArray($rooms, $guests);
             $test_locations=[34, 126, 194, 195, 196];
+            $own_locations=[97, 117, 189, 102, 115];
             foreach($list as $l){
-                if(in_array($l->id, $test_locations) && env('APP_ENV')=="production"){
+                //skip own and testing locations
+                if((in_array($l->id, $test_locations) && env('APP_ENV')=="production") || in_array($l->id, $own_locations)){
                     continue;
                 }
                 //get type
