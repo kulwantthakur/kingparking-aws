@@ -135,8 +135,9 @@ class ApiHelper{
             //divide guest on rooms
             $guest_array=Helpers::guestsArray($rooms, $guests);
             $test_locations=[34, 126, 194, 195, 196];
+            $own_locations=[189];
             foreach($list as $l){
-                if(in_array($l->id, $test_locations) && env('APP_ENV')=="production"){
+                if((in_array($l->id, $test_locations) && env('APP_ENV')=="production") || in_array($l->id, $own_locations)){
                     continue;
                 }
                 //get type
