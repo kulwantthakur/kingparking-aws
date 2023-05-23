@@ -58,21 +58,11 @@
 @if(!empty($data))
 <script>
   gtag('event', 'conversion', {
-      'send_to': 'AW-10845400454/jdHQCLumxbADEIbbvrMo',
+      'send_to': 'AW-11185624415/U8_SCK3Mi6MYEN-q3NUp',
       'value': 1.0,
       'currency': 'USD',
       'transaction_id': '{{ $data->reservation_number }}'
   });
-</script>
-<!-- Event snippet for Compra_Reservar
-horário conversion page --> 
-<script>
-gtag('event', 'conversion', { 
-  'send_to': 'AW11012097706/zKzICNaJ8oQYEKqN_YIp',
-  'value': 3.0, 
-  'currency': 'USD', 
-  'transaction_id': '{{ $data->reservation_number }}'
-  }); 
 </script>
 @endif
 </body>
