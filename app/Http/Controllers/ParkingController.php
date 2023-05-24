@@ -26,7 +26,7 @@ class ParkingController extends Controller
     use Booking;
     
     public function parkingSummary(Request $request){
-        Log::info('parking summary page Url: '.url()->full());
+        Log::info('own location parking summary page Url: '.url()->full());
         $from=Carbon::createFromFormat('m-d-Y H:i', $request->check_in)->format('Y-m-d H:i:s');
         $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out)->format('Y-m-d H:i:s');
         $daysDifference = Carbon::parse($from)->diffInDays(Carbon::parse($to)) + 1;
@@ -34,11 +34,20 @@ class ParkingController extends Controller
         $data['from']=$from;
         $data['to']=$to;
         $data['number_of_days']=$daysDifference;
-        $data['grand_total']= ($daysDifference * $location->price) + Helpers::getServiceFee($location->currency->code);
+        $data['sub_total']=$daysDifference * $location->price * $request->spots;
+        $data['grand_total']= (float)$data['sub_total'] + Helpers::getServiceFee("USD");
         $data['location']=$location;
         Session::put('booking', $data);
 
         return view('reservation.parking-summary', $data);
+    }
+
+    public function reservationDetails(Request $request)
+    {
+        Log::info('own location detail page Url: '.url()->full());
+        $data = Session::get('booking');
+        $reviews=Helpers::getReviews($location_id);
+        return view('reservation.detail', $data);
     }
 
 
@@ -179,8 +188,8 @@ class ParkingController extends Controller
                 $emailData = [
                     'action'=>'create',
                     'transaction_id'=>$transaction_id,
-                    'reservation_number'=>$reservation->id,
-                    'sub_total'=>$pay_now,
+                    'reservation_number'=>$reservation_number,
+                    'sub_total'=>$res['sub_total'],
                     'pay_now'=>$pay_now,
                     'email'=>$email,
                     'name'=>$name,
@@ -204,10 +213,10 @@ class ParkingController extends Controller
                 ->send(new \App\Mail\ConfirmParking($emailData, $res['location']));
 
                 Session::forget('transaction_id');
-                Session::forget('reservation');
+                Session::forget('booking');
                 Session::flash('reservation_success', 'Reservation Successful!');
                 //return redirect()->route('thankyou')->with(['data' => $data]);
-                $data['reservation_number'] = "RKP".$reservation->id;
+                $data['reservation_number'] = $reservation_number;
                 return view('reservation/thankyou', collect($data));
                 
             }else{

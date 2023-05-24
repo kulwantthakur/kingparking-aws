@@ -32,12 +32,12 @@
 {{-- Eco pixel code end --}}
 
     <!-- Global site tag (gtag.js) - Google Ads: 10829904137 -->
-    <script async rel="preload" src="https://www.googletagmanager.com/gtag/js?id=AW-10829904137"></script>
+    <script async rel="preload" src="https://www.googletagmanager.com/gtag/js?id=AW-11185624415"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'AW-10829904137');
+      gtag('config', 'AW-11185624415');
       gtag('config', 'AW-11012097706');
       gtag('config', 'G-LC563RVXJS');
     </script>

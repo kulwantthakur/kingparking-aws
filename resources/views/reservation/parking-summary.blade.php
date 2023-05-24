@@ -163,15 +163,20 @@
 										{{ $number_of_days }}
 									</span>
 								</div>
-
-								<hr>
-								{{-- <div class="padd-bot-10">
+								<div class="padd-bot-10">
 									Subtotal
 									<span class="pull-right">
-										{{ $currency."".($number_of_days * $location->price) }}
+										{{ $currency."".$sub_total }}
 									</span>
-								</div> --}}
-								
+								</div>
+								<div class="padd-bot-10">
+									Service Fee
+									<span class="pull-right">
+										{{ $currency."".Helpers::getServiceFee("USD") }}
+									</span>
+								</div>
+
+								<hr>
 								<div class="padd-bot-10 text-blue font-20">Pay Now
 									<span class="pull-right">
 										{{ $currency."".$grand_total }}
