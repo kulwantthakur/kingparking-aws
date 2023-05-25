@@ -99,11 +99,11 @@
 @foreach($api_locations as $d)
     <?php
     
-    $loc=\App\Models\Location::where('location_id', $d->location->id)->first();
-    if(!is_null($loc)){
-            $loc->airport_id = $airport->id;
-            $loc->save();
-        }
+    // $loc=\App\Models\Location::where('location_id', $d->location->id)->first();
+    // if(!is_null($loc)){
+    //         $loc->airport_id = $airport->id;
+    //         $loc->save();
+    //     }
         
         /*$link=url('reservation/detail').'?location='.$d->location->id.'&check_in='.Request::query('check_in').'&check_out='.Request::query('check_out').'&spots='.Request::query('spots').'&room='.Request::query('room').'&guests='.Request::query('guests').'&type='.Request::query('type');
         if((Request::get('type')=="parking" && @$d->cost->reservation->parking_sold_out) || (Request::get('type')=="room" && @$d->cost->reservation->room_sold_out)){
