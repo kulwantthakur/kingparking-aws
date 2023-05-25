@@ -36,6 +36,13 @@
                     </div>
                 </div>
 
+                <div class="mrg-5">
+                    {{ $d->address }} 
+                    {{-- <a href="javascript:void(0);" onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail')">
+                        
+                    </a> --}}
+                </div>
+
                 <div class="hotel-desc padd-l-5">
                     <b>Type:</b> Parking<br>
                     <b>Shuttle Available</b><br>
@@ -153,11 +160,12 @@
                                 @endif
                             </div>
                         </div>
-                        {{-- <div class="mrg-5">
-                            <a href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail')">
-                                {{ str_replace($d->location->zip_code, '', $d->location->address) }} - {{ $d->location->zip_code }} 
-                            </a>
-                        </div> --}}
+                        <div class="mrg-5">
+                            {{ str_replace($d->location->zip_code, '', $d->location->address) }} - {{ $d->location->zip_code }} 
+                            {{-- <a href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail')">
+                                
+                            </a> --}}
+                        </div>
                         <div class="hotel-desc padd-l-5">
                             <b>Type:</b> {{ $d->type_name }}<br>
                             @if(!empty($d->location->shuttle_info_details))

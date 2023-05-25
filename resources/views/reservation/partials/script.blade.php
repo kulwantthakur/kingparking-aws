@@ -64,7 +64,7 @@
                     let queryString='location='+$('#location_id').val()+'&check_in='+check_in+'&check_out='+check_out+'&spots='+$('#spots').val()+'&type=parking&go_to='+$('#go_to').val();
                     let link=base_url+'/reservation/detail?'+queryString;
                     if(api==0){
-                        link=base_url+'/reservation/parking?'+queryString;
+                        link=base_url+'/reservation/parking-detail?'+queryString;
                     }
                     window.location.href=link;
                 }else{
@@ -158,7 +158,7 @@
                 let queryString='location='+$('#location_id').val()+'&check_in='+check_in+'&check_out='+check_out+'&spots='+$('#spots').val()+'&type=parking&go_to='+$('#go_to').val();
                 let link=base_url+'/reservation/detail?'+queryString;
                 if($('#api_location').val()==0){
-                    link=base_url+'/reservation/parking?'+queryString;
+                    link=base_url+'/reservation/parking-detail?'+queryString;
                 }
                 window.location.href=link;
             }

@@ -91,8 +91,10 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 	Route::get('update-time', 'ReservationController@updateDateTime');
 
 	//own location routes
+	Route::get('parking-detail', 'ParkingController@parkingDetail');
 	Route::get('parking', 'ParkingController@parkingSummary');
 	Route::post('confirm-booking', 'ParkingController@confirmReservation');
+	Route::get('update-datetime', 'ParkingController@updateDateTime');
 });
 
 //bundle reservation route

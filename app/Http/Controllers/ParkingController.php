@@ -24,6 +24,13 @@ class ParkingController extends Controller
 {
     use Payment;
     use Booking;
+
+    public function parkingDetail(Request $request)
+    {
+        Log::info('own location detail page Url: '.url()->full());
+        $data = Session::get('booking');
+        return view('reservation.parking-detail', $data);
+    }
     
     public function parkingSummary(Request $request){
         Log::info('own location parking summary page Url: '.url()->full());
@@ -40,14 +47,6 @@ class ParkingController extends Controller
         Session::put('booking', $data);
 
         return view('reservation.parking-summary', $data);
-    }
-
-    public function reservationDetails(Request $request)
-    {
-        Log::info('own location detail page Url: '.url()->full());
-        $data = Session::get('booking');
-        $reviews=Helpers::getReviews($location_id);
-        return view('reservation.detail', $data);
     }
 
 
@@ -229,6 +228,16 @@ class ParkingController extends Controller
             return back()->withInput();
         }
         return back()->withInput();
+    }
+
+    public function updateDateTime(Request $request){
+        $from=Carbon::createFromFormat('m-d-Y H:i', $request->check_in)->format('Y-m-d H:i:s');
+        $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out)->format('Y-m-d H:i:s');
+        $res=Session::get('booking');
+        $res['from']=$from;
+        $res['to']=$to;
+        Session::put('booking', $res);
+        return redirect(url('reservation/parking')."?".request()->getQueryString());
     }
 
 }

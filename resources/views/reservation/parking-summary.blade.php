@@ -305,7 +305,7 @@
 			  	return false;
 			}
 			$("#continue").attr('disabled', true);
-			var link=base_url+'/reservation/update-time?type_id='+'{{ Request::query('type_id') }}'+'&check_in='+check_in+'&check_out='+check_out;
+			var link=base_url+'/reservation/update-datetime?location='+{{ Request::get('location') }}+'&spots='+{{ Request::get('spots') }}+'&check_in='+check_in+'&check_out='+check_out;
 			window.location.href=link;
 		}
 	});

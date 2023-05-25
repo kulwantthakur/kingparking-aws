@@ -12,7 +12,7 @@
 					<p class="text-blue font-20">{{ $location->address }}</p>
 
 					<div class="row">
-						<a href="{{ url('reservation/parking') }}">
+						<a href="{{ url('reservation/parking')."?".request()->getQueryString(); }}">
 						<div class="select_type_button">
 							<div class="price pull-left">
 									{{ Helpers::getCurrency('USD')."".$location->price }}
@@ -20,7 +20,7 @@
 									PER DAY
 							</div>
 							<div class="pull-right">
-							<div class="font-15 mrg-top-15">BOOK NOW</div>
+							<div class="font-15 mrg-top-15">BOOK NOW ></div>
 							</div>
 						</div>
 						</a>
@@ -85,7 +85,7 @@
 							<h3 class="tab-heading" id="reviews">Reviews</h3><hr>
 							<div class="guest-review">
 								<?php $dark_review="dark-review"; ?>
-								@foreach($reviews as $review)
+								@foreach(Helpers::getReviews($location->id) as $review)
 								<div class="individual-review {{ $dark_review }}">
 									<h4>{{ $review->author_name }} <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
 									{{-- ({{ $review->rating }}) --}}
