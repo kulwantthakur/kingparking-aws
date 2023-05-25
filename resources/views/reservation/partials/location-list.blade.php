@@ -100,7 +100,7 @@
     <?php
     
     $loc=\App\Models\Location::where('location_id', $d->location->id)->first();
-    if(!is_null($loc) && is_null($loc->aiport_id)){
+    if(!is_null($loc)){
             $loc->airport_id = $airport->id;
             $loc->save();
         }
