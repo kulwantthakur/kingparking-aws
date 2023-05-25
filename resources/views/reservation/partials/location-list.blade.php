@@ -9,8 +9,8 @@
             <div class="padd-bot-10 padd-top-10">
                 <div class="hotel-header">
                     <a class="location_name" href="javascript:void(0);" onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail', 0)" id="{{ $d->id }}">
-                        {{-- King Parking --}}
-                        {{ $d->name }}
+                        King Parking
+                        {{-- {{ $d->name }} --}}
                     </a>
                     <div>
                         <?php
@@ -134,8 +134,8 @@
                     <div class="padd-bot-10 padd-top-10">
                         <div class="hotel-header">
                             <a class="location_name" href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail', 1)" id="{{ $d->location->id }}">
-                                {{-- King Parking --}}
-                                {{ $d->location->name }}
+                                King Parking
+                                {{-- {{ $d->location->name }} --}}
                             </a>
                             <div>
                                 <?php
