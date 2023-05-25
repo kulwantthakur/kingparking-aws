@@ -28,7 +28,7 @@ class ParkingController extends Controller
     public function parkingDetail(Request $request)
     {
         Log::info('own location detail page Url: '.url()->full());
-        $data = Session::get('booking');
+        $data['location']=Location::find($request->location);
         return view('reservation.parking-detail', $data);
     }
     
