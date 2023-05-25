@@ -7,11 +7,11 @@
 <!-- START: LISTING AREA-->
 <div class="row">
 	<div class="container">
-		@if(count($data) > 0 && !$errors->any() && !Session::has('msg'))
+		@if( (count($api_locations) > 0 || count($locations) > 0) && !$errors->any() && !Session::has('msg'))
 		<!-- START: FILTER AREA -->
 		<div class="col-md-3 clear-padding" style="display: none;">
 			<div class="filter-head text-center">
-				<h4>{{ count($data) }} Result Found Matching Your Search.</h4>
+				<h4>{{ (count($api_locations) > 0 || count($locations) > 0) }} Result Found Matching Your Search.</h4>
 			</div>
 			<div class="filter-area">
 				<div class="price-filter filter">

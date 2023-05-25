@@ -1,0 +1,94 @@
+@component('mail::message')
+<style>
+	.inner-body{
+		-premailer-width: 570px;
+		width: 700px !important;
+	}
+</style>
+@php
+if($data['action']=="create"){
+	$res=Session::get('booking');
+}else{
+	$res=Session::get('booking_update');
+}
+ @endphp
+<div style="margin: 0 auto; width: 100%;">
+	<h3 style="padding: 15px; background: #07253F; color: white;">
+		King Parking Reservation @if($data['action']=="create") Detail @else Update @endif
+		<span style="float: right;"> Res. No.: #{{ $data['reservation_number'] }} </span>
+	</h3>
+	<p><b>Parking Lot: </b> {{ $location->name  }} </p>
+	<p><b>Location: </b> {{ $location->address  }} </p>
+	<p><b>Number of booking days:</b> {{ $res['number_of_days'] }} days</p>
+	<p><b>Payment Transaction ID: </b> {{ $data['transaction_id'] }}</p>
+	<p><b>Check in: </b> {{ Helpers::getStringDate($res['from'], 'Y-m-d H:i:s', 'd M Y h:i a') }}</p>
+	<p><b>Check out: </b> {{ Helpers::getStringDate($res['to'], 'Y-m-d H:i:s', 'd M Y h:i a') }}</p>
+	<p><b>Location phone: </b> {{ $location->phone_number }}</p>
+	@php
+	$currency="$"; @endphp
+	<table width="100%">
+		<tbody><tr>
+			<th>
+				Subtotal
+			</th>
+			<td>{{ $currency."".$data['sub_total'] }}</td>
+		</tr>
+		@if(isset($res['coupon_applied']) && $res['coupon_applied']==1)
+		<tr>
+			<th style="color: red;">
+				Coupon Code: {{ $res['coupon'] }}
+			</th>
+			<td style="color: red;">-$5.00</td>
+		</tr>
+		@endif
+		<tr>
+			<th>
+				Service Fee
+			</th>
+			<td>{{ $currency."5" }}</td>
+		</tr>
+	</tbody>
+</table>
+<hr>
+<table width="100%">
+	<tbody>
+		<tr>
+			<th>Payment (xxxx-{{ substr($res['card_number'],-4) }}):</th>
+			<td>{{ $currency."".$res['grand_total'] }}</td>
+		</tr>
+		@if( (float)$data['pay_now'] < 0)
+		<tr>
+			<th style="color: red;">Refund Amount:</th>
+			<td style="color: red;">{{ "-".$currency."".str_replace("-", "", $data['pay_now']) }}</td>
+		</tr>
+		@else
+		<tr>
+			<th>Already Paid:</th>
+			<td>{{ $currency."".$res['grand_total'] }}</td>
+		</tr>
+		@endif
+		<tr>
+			<th>Grand Total:</th>
+			<td>{{ $currency."".$res['grand_total'] }}</td>
+		</tr>                    
+	</tbody>
+</table>
+<hr>
+<h4>Customer Info</h4>
+<p><b>Customer name: </b> {{ $data['name'] }}</p>
+<p><b>Customer email: </b> {{ $data['email'] }}</p>
+<p><b>Customer phone: </b> {{ $data['phone'] }}</p>
+<hr>
+<img style="overflow: auto; display: block; margin: 0 auto;" src="{{ url('public/images/qr-codes/'.$data['reservation_number'].'.png') }}"/>
+
+<h4>Shuttle Information</h4>
+<p>{!! $location->shuttle_info_details !!}</p>
+<h4>Cancellation Policy</h4>
+<p>-Free cancellation {{ $res['number_of_days'] }} day before the reservation starts.</p>
+<p>FULL REFUND if you cancel any time up to your scheduled arrival date and time. We will not accept any cancelation after the scheduled arrival date and time. please be sure to cancel in advance to qualify for a FULL REFUND. All cancelation must be made to <a href="{{ url('') }}">KingParking.us</a>. Not the parking facility.
+</p>
+<hr>
+<p>{!! $location->description !!}</p>
+<p>Thank you for using KingParking Services</p>
+</div>
+@endcomponent

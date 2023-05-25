@@ -89,9 +89,15 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 	Route::post('availability', 'ReservationController@availability')->name('availability');
 	Route::post('update', 'ReservationController@update')->name('update');
 	Route::get('update-time', 'ReservationController@updateDateTime');
+
+	//own location routes
+	Route::get('parking-detail', 'ParkingController@parkingDetail');
+	Route::get('parking', 'ParkingController@parkingSummary');
+	Route::post('confirm-booking', 'ParkingController@confirmReservation');
+	Route::get('update-datetime', 'ParkingController@updateDateTime');
 });
 
-//reservation route
+//bundle reservation route
 Route::name('bundle.')->prefix('bundle')->group(function () {
 	Route::get('/', 'BundleController@reservation')->name('index');
 	Route::get('detail', 'BundleController@reservationDetails');

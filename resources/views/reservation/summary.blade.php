@@ -98,6 +98,7 @@
 								</div> --}}
 							</div>
 						</div>
+						
 						<div class="login-box">
 							<h3>
 								@if(!Auth::check() && Session::get('guest')==null) Sign In
@@ -187,54 +188,9 @@
 										@endfor
 									</div>
 									@endif
+								</div>
 
-									</div>
-
-									<div class="add-new-card">
-										<div class="col-md-12"><h4><b>Add Card</b></h4></div>
-										<div class="col-md-6 ol-sm-6">
-											<label>Card Number</label>
-											<input type="text" placeholder="xxxxxxxxxxxxxxxx" value="{{ old('card_number') }}" id="card_number" name="card_number" required class="form-control">
-										</div>
-										<div class="col-md-6 ol-sm-6">
-											<label>CVC Number</label>
-											<input type="text" id="cvc" required placeholder="xxx" value="{{ old('cvc') }}" name="cvc" class="form-control">
-										</div>
-										<div class="col-md-6 ol-sm-6">
-											<label>Card Expiry Month</label>
-											<select class="form-control" name="expiry_month">
-												@foreach(Helpers::getNumber(1,12) as $opt)
-												<option value="{{ $opt }}">{{ $opt }}</option>
-												@endforeach
-											</select>
-										</div>
-										<div class="col-md-6 ol-sm-6">
-											<label>Card Expiry Year</label>
-											<select class="form-control" name="expiry_year">
-												@foreach(Helpers::getNumber(date('y'), date('y')+8) as $opt)
-												<option value="{{ $opt }}">{{ '20'.$opt }}</option>
-												@endforeach
-											</select>
-										</div>
-
-										<div class="col-md-6 ol-sm-6">
-											<label>Do you have coupon code?</label>
-											<input type="text" id="coupon" placeholder="Enter valid coupon code here" value="{{ old('coupon') }}" name="coupon" class="form-control">
-											<a href="javascript:void(0)" id="btn-coupon" class="btn btn-sm btn-success" style="max-width: 100px;" max="10" onclick="verifyCoupon()">Verify Coupon</a>
-											<div id="coupon_msg"></div>
-										</div>
-										{{-- <div class="col-md-12">
-											<label><input type="checkbox" name="alert"> Save this card for future</label>
-										</div> --}}
-										<div class="col-md-12">
-											@if($sold_out==1)
-											<button id="sold_out" disabled="true" style="opacity: 0.6;">SOLD OUT</button>
-											@else
-											<button id="confirm_booking" type="submit">CONFIRM BOOKING <i class="fa fa-chevron-right"></i></button>
-											<p id="confirm_text"></p>
-											@endif
-										</div>
-									</div>
+									@include('payment.add-card', ['sold_out'=> $sold_out])
 
 									{{-- <div class="payment-seperator clearfix"></div>
 									<div class="paypal-pay">
@@ -251,7 +207,9 @@
 								@endif
 							</div>
 						</div>
+
 					</div>
+					
 					@php
 						$currency=Helpers::getCurrency($location->currency->code);
 					@endphp
@@ -427,55 +385,7 @@
 								 ?>
 								<div class="time">
 									<select id="from_time" class="form-control">
-										<option value=""> -- Select Time -- </option>
-										<option value="01:00"> 01:00 am </option>
-										<option value="01:30"> 01:30 am </option>
-										<option value="02:00"> 02:00 am </option>
-										<option value="02:30"> 02:30 am </option>
-										<option value="03:00"> 03:00 am </option>
-										<option value="03:30"> 03:30 am </option>
-										<option value="04:00"> 04:00 am </option>
-										<option value="04:30"> 04:30 am </option>
-										<option value="05:00"> 05:00 am </option>
-										<option value="05:30"> 05:30 am </option>
-										<option value="06:00"> 06:00 am </option>
-										<option value="06:30"> 06:30 am </option>
-										<option value="07:00"> 07:00 am </option>
-										<option value="07:30"> 07:30 am </option>
-										<option value="08:00"> 08:00 am </option>
-										<option value="08:30"> 08:30 am </option>
-										<option value="09:00"> 09:00 am </option>
-										<option value="09:30"> 09:30 am </option>
-										<option value="10:00"> 10:00 am </option>
-										<option value="10:30"> 10:30 am </option>
-										<option value="11:00"> 11:00 am </option>
-										<option value="11:30"> 11:30 am </option>
-										<option value="12:00"> 12:00 pm </option>
-										<option value="12:30"> 12:30 pm </option>
-										<option value="13:00"> 01:00 pm </option>
-										<option value="13:30"> 01:30 pm </option>
-										<option value="14:00"> 02:00 pm </option>
-										<option value="14:30"> 02:30 pm </option>
-										<option value="15:00"> 03:00 pm </option>
-										<option value="15:30"> 03:30 pm </option>
-										<option value="16:00"> 04:00 pm </option>
-										<option value="16:30"> 04:30 pm </option>
-										<option value="17:00"> 05:00 pm </option>
-										<option value="17:30"> 05:30 pm </option>
-										<option value="18:00"> 06:00 pm </option>
-										<option value="18:30"> 06:30 pm </option>
-										<option value="19:00"> 07:00 pm </option>
-										<option value="19:30"> 07:30 pm </option>
-										<option value="20:00"> 08:00 pm </option>
-										<option value="20:30"> 08:30 pm </option>
-										<option value="21:00"> 09:00 pm </option>
-										<option value="21:30"> 09:30 pm </option>
-										<option value="22:00"> 10:00 pm </option>
-										<option value="22:30"> 10:30 pm </option>
-										<option value="23:00"> 11:00 pm </option>
-										<option value="23:30"> 11:30 pm </option>
-										<option value="00:00"> 12:00 am </option>
-										<option value="00:30"> 12:30 am </option>
+										@include('dropdown.time')
 									</select>
 								</div>
 							</div>
@@ -489,55 +399,7 @@
 								<input style="border-radius: 0px !important;" type="text" required name="modal_check_out" id="modal_check_out" autocomplete="off" value="{{ Helpers::getStringDate($res['to'], 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control date hasDatepicker check_out" placeholder="DD/MM/YYYY">
 								<div class="time">
 									<select id="to_time" class="form-control">
-										<option value=""> -- Select Time -- </option>
-										<option value="01:00"> 01:00 am </option>
-										<option value="01:30"> 01:30 am </option>
-										<option value="02:00"> 02:00 am </option>
-										<option value="02:30"> 02:30 am </option>
-										<option value="03:00"> 03:00 am </option>
-										<option value="03:30"> 03:30 am </option>
-										<option value="04:00"> 04:00 am </option>
-										<option value="04:30"> 04:30 am </option>
-										<option value="05:00"> 05:00 am </option>
-										<option value="05:30"> 05:30 am </option>
-										<option value="06:00"> 06:00 am </option>
-										<option value="06:30"> 06:30 am </option>
-										<option value="07:00"> 07:00 am </option>
-										<option value="07:30"> 07:30 am </option>
-										<option value="08:00"> 08:00 am </option>
-										<option value="08:30"> 08:30 am </option>
-										<option value="09:00"> 09:00 am </option>
-										<option value="09:30"> 09:30 am </option>
-										<option value="10:00"> 10:00 am </option>
-										<option value="10:30"> 10:30 am </option>
-										<option value="11:00"> 11:00 am </option>
-										<option value="11:30"> 11:30 am </option>
-										<option value="12:00"> 12:00 pm </option>
-										<option value="12:30"> 12:30 pm </option>
-										<option value="13:00"> 01:00 pm </option>
-										<option value="13:30"> 01:30 pm </option>
-										<option value="14:00"> 02:00 pm </option>
-										<option value="14:30"> 02:30 pm </option>
-										<option value="15:00"> 03:00 pm </option>
-										<option value="15:30"> 03:30 pm </option>
-										<option value="16:00"> 04:00 pm </option>
-										<option value="16:30"> 04:30 pm </option>
-										<option value="17:00"> 05:00 pm </option>
-										<option value="17:30"> 05:30 pm </option>
-										<option value="18:00"> 06:00 pm </option>
-										<option value="18:30"> 06:30 pm </option>
-										<option value="19:00"> 07:00 pm </option>
-										<option value="19:30"> 07:30 pm </option>
-										<option value="20:00"> 08:00 pm </option>
-										<option value="20:30"> 08:30 pm </option>
-										<option value="21:00"> 09:00 pm </option>
-										<option value="21:30"> 09:30 pm </option>
-										<option value="22:00"> 10:00 pm </option>
-										<option value="22:30"> 10:30 pm </option>
-										<option value="23:00"> 11:00 pm </option>
-										<option value="23:30"> 11:30 pm </option>
-										<option value="00:00"> 12:00 am </option>
-										<option value="00:30"> 12:30 am </option>
+										@include('dropdown.time')
 									</select>
 								</div>
 							</div>
