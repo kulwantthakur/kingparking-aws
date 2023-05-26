@@ -58,7 +58,7 @@
 @if(!empty($data))
 <script>
   gtag('event', 'conversion', {
-      'send_to': 'AW-11185624415/U8_SCK3Mi6MYEN-q3NUp',
+      'send_to': 'AW-10845400454/jdHQCLumxbADEIbbvrMo',
       'value': 1.0,
       'currency': 'USD',
       'transaction_id': '{{ $data->reservation_number }}'

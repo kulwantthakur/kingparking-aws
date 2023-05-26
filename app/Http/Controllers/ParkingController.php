@@ -64,7 +64,7 @@ class ParkingController extends Controller
                 $email=Auth::user()->email;
                 $phone=Auth::user()->phone;
                 $user_id=Auth::user()->id;
-            }elseif(Session::get('guest')==1){
+            }else{
                 $validator = Validator::make($request->all(), [
                     'name'=>'required',
                     'email'=>'email:rfc,dns',
@@ -89,9 +89,6 @@ class ParkingController extends Controller
                     'role'=>"guest"
                 ]);
                 $user_id=$user->id;
-            }else{
-                Session::flash('msg', ['error', 'Customer data not found!']);
-                return back()->withInput();
             }
 
             //save reservation in database

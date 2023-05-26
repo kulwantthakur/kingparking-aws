@@ -22,22 +22,13 @@
     }
  </script>
 
- {{-- Eco pixel code --}}
-<script type="text/javascript">
-  var _pxDataLayer = {};  _pxDataLayer.cdmn = 'aa.trkn.us'; _pxDataLayer.lm = 'e'; _pxDataLayer.cid = 'c013'; _pxDataLayer.tt = 'cs.js'; _pxDataLayer.evid = 'bd77d0d6-cc65-4502-8d83-8e52a9f295da'; _pxDataLayer.suu = '1'; function __pxDataTag(p, d, w, l) { function q(n, v) { return p[n] ? ((v ? '' : '&')+ n + '=' + p[n]) : ''; } p.dmn = p.dmn || (w.top[l] === w[l] ? w[l].toString() : d.referrer).split('/')[2]; var a = '//' + p.cdmn + '/1/' + p.lm + '/' + p.tt, t = p.tt.split('.').pop(); p.evid = p.evid || (Date.now() || newdate.getTime()) + '-' + Math.floor(Math.random() * 9999);
-    delete p.cdmn; delete p.lm; delete p.tt; var b = t == 'dhj' ? q('cid', 1) + q('cls') + q('dmn') + q('evid') : Object.keys(p).map(function (k)
-            { return q(k, 1); }).join('&'); s = d.createElement(t == 'gif' ? 'img' : 'script'); s.id = 'pxscrpt'; s.async = s.defer = !0; s.src = a + '?' +
-            b; d.body.appendChild(s); }; var pxcelData = _pxDataLayer; if(document.readyState === "complete" || document.readyState === "interactive") {__pxDataTag(_pxDataLayer, document, window, 'location'); } else {document.addEventListener('DOMContentLoaded', function () { __pxDataTag(_pxDataLayer, document, window, 'location');});}
-</script>
-{{-- Eco pixel code end --}}
-
     <!-- Global site tag (gtag.js) - Google Ads: 10829904137 -->
-    <script async rel="preload" src="https://www.googletagmanager.com/gtag/js?id=AW-11185624415"></script>
+    <script async rel="preload" src="https://www.googletagmanager.com/gtag/js?id=AW-10829904137"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'AW-11185624415');
+      gtag('config', 'AW-10829904137');
       gtag('config', 'AW-11012097706');
       gtag('config', 'G-LC563RVXJS');
     </script>
@@ -61,24 +52,6 @@
       }(window, document, 'ttq');
   </script>
   <!-- tiktok pixel code end -->
-
-  <!-- Meta Pixel Code -->
-<script>
-  !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '261674376288053');
-    fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=261674376288053&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
 
     @include('partials.stylesheet')
 
