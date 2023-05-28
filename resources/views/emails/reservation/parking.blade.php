@@ -85,7 +85,7 @@ if($data['action']=="create"){
 <p>{!! $location->shuttle_info_details !!}</p>
 <h4>Cancellation Policy</h4>
 <p>-Free cancellation {{ $res['number_of_days'] }} day before the reservation starts.</p>
-<p>FULL REFUND if you cancel any time up to your scheduled arrival date and time. We will not accept any cancelation after the scheduled arrival date and time. please be sure to cancel in advance to qualify for a FULL REFUND. All cancelation must be made to <a href="{{ url('') }}">KingParking.us</a>. Not the parking facility.
+<p>FULL REFUND if you cancel any time up to your scheduled arrival date and time. We will not accept any cancelation after the scheduled arrival date and time. please be sure to cancel in advance to qualify for a FULL REFUND. For cancelation email us at <a href="mailto:Park@kingparking.us">KingPar king</a>
 </p>
 <hr>
 <p>{!! $location->description !!}</p>
