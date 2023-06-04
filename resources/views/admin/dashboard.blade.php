@@ -110,7 +110,28 @@
                                     <td><a href="#">{{ $r->reservation_number }}</a></td>
                                     <td>{{ $r->type }}</td>
                                     <td>{{ $r->transaction_id }}</td>
-                                    <td><span class="badge {{ $r->status==true? "badge-success":"badge-danger" }}">{{ $r->status==true ? "Confirmed":"Cancelled" }}</span></td>
+                                    @php 
+                                    $status="";
+                                    $badge="";
+
+                                    if(empty($r->transaction_id)){ 
+                                        $status="Failed";
+                                        $badge="badge-danger";
+                                    }
+                                    elseif($r->status==true && !is_null($r->transaction_id)) {
+                                        $status="Confirmed";
+                                        $badge="badge-success";
+                                    }
+                                    else{
+                                        $status="Cancelled";
+                                        $badge="badge-warning";
+                                    }
+                                        
+                                    @endphp
+
+                                    <td><span class="badge {{ $badge }}">
+                                        {{ $status }}
+                                    </span></td>
                                     <td> {{ \Carbon\Carbon::parse($r->created_at)->format('M d Y') }}</td>
                                     
                                     {{-- <td>

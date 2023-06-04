@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="">
     <meta name="author" content="">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/logo/site_logo.webp') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/logo/logo_blue_bg.PNG') }}">
     <title>Admin King Parking</title>
 
     <!-- Bootstrap Core CSS -->
