@@ -237,4 +237,44 @@ class ParkingController extends Controller
         return redirect(url('reservation/parking')."?".request()->getQueryString());
     }
 
+    public function cancelReservation($id){
+        $id=base64_decode($id);
+        $data['res']=Reservation::with('location')->where('reservation_number', $id)->first();
+        return view('reservation.parking.cancel', $data);
+    }
+
+
+    public function cancel(Request $request, $id){
+        $array=[];
+        $reservation=Reservation::with('location', 'user')->where('reservation_number', $id)->first();
+        $location=$reservation->location;
+
+        $refund_amount=$reservation->paid;
+        $return_amount_usd=$reservation->paid_usd;    
+    
+        $reservation->update(['canceled_at'=>Carbon::now(), 'status'=>false]);
+
+        $response=$this->authorizeTransactionByID($reservation->transaction_id);
+        $res=json_decode(json_encode($response->getTransaction()));
+        $card_number=$res->payment->creditCard->cardNumber;
+        $response=$this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number, $res->payment->creditCard->expirationDate);
+        $res=json_decode(json_encode($response));
+
+        $data = [
+            'refund_amount'=>$refund_amount,
+            'reservation'=>$reservation,
+            // 'res_data'=>$res_data,
+            'card_number'=>$card_number
+        ];
+        
+        Mail::to(env('KP_EMAIL'))
+        ->cc($reservation->user->email)
+        ->send(new \App\Mail\CancelParking($data, $location));
+
+
+        $array=['status_code'=>$res->messages->message[0]->code, 'text'=>$res->messages->message[0]->text];
+
+        return collect($array);
+    }
+
 }

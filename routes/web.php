@@ -45,6 +45,8 @@ Route::get('get-reviews', 'cronJobController@getReviews');
 Route::get('generate-airport-slug', 'cronJobController@generateAirportSlug');
 Route::get('update-airport-slug', 'cronJobController@updateAirportSlug');
 
+Route::post('cancel-parking/{id}', 'ParkingController@cancel');
+
 Route::get('test', 'HomeController@test');
 
 //admin route
@@ -95,6 +97,7 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 	Route::get('parking', 'ParkingController@parkingSummary');
 	Route::post('confirm-booking', 'ParkingController@confirmReservation');
 	Route::get('update-datetime', 'ParkingController@updateDateTime');
+	Route::get('cancel-parking/{id}', 'ParkingController@cancelReservation')->name('cancel-parking');
 });
 
 //bundle reservation route

@@ -437,7 +437,7 @@ class ReservationController extends Controller
 
     
 
-     public function cancel(Request $request, $id){
+    public function cancel(Request $request, $id){
         $array=[];
         $reservation=Reservation::where('reservation_number', $id)->first();
         $location=ApiHelper::locationById($reservation->location_id);
