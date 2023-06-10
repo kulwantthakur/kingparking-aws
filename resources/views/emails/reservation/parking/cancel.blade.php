@@ -9,9 +9,6 @@
 $res=$data['reservation'];
  @endphp
 <div style="margin: 0 auto; width: 100%;">
-	<div style="text-align: right;">
-		<img style="overflow: auto; width: 190px;" src="{{ url('assets/images/powered_by.png') }}"/>
-	</div>
 	<h3 style="padding: 15px; background: #ffebeb; color: #ff2e2e;">
 		Reservation Cancelled
 		<span style="float: right;"> Res. No.: #{{ $res->reservation_number }} </span>
