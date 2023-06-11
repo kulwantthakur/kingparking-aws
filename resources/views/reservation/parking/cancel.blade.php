@@ -16,7 +16,7 @@
 								<div class="item-content">
 									<div class="item-body">
 										<div class="col-md-2 col-sm-2 clear-padding text-center">
-											<img src="{{ $res->ownLocation->image }}" alt="image">
+											<img src="{{ asset('assets/images/location')."/".$res->ownLocation->image }}" alt="image">
 										</div>
 										<div class="col-md-4 col-sm-4">
 											<h4>{{ $res->ownLocation->name }}</h4>
