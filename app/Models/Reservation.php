@@ -20,6 +20,10 @@ class Reservation extends Model
     
     public function location(){
         return $this->belongsTo(Location::class, 'location_id', 'location_id');
-    }    
+    }
+
+    public function ownLocation(){
+        return $this->belongsTo(Location::class, 'location_id', 'id');
+    }
 
 }

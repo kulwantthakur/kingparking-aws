@@ -16,10 +16,10 @@
 								<div class="item-content">
 									<div class="item-body">
 										<div class="col-md-2 col-sm-2 clear-padding text-center">
-											<img src="{{ $res->location->image }}" alt="image">
+											<img src="{{ $res->ownLocation->image }}" alt="image">
 										</div>
 										<div class="col-md-4 col-sm-4">
-											<h4>{{ $res->location->name }}</h4>
+											<h4>{{ $res->ownLocation->name }}</h4>
 											<p>Check In: {{ Helpers::getStringDate($res->check_in) }} </p>
 											<p>Check Out: {{ Helpers::getStringDate($res->check_out) }} </p>
 											<p>Booking Type: <i style="text-transform: capitalize;">{{ $res->type }}</i> </p>

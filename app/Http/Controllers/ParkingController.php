@@ -239,15 +239,15 @@ class ParkingController extends Controller
 
     public function cancelReservation($id){
         $id=base64_decode($id);
-        $data['res']=Reservation::with('location')->where('reservation_number', $id)->first();
+        $data['res']=Reservation::with('ownLocation')->where('reservation_number', $id)->first();
         return view('reservation.parking.cancel', $data);
     }
 
 
     public function cancel(Request $request, $id){
         $array=[];
-        $reservation=Reservation::with('location', 'user')->where('reservation_number', $id)->first();
-        $location=$reservation->location;
+        $reservation=Reservation::with('ownLocation', 'user')->where('reservation_number', $id)->first();
+        $location=$reservation->ownLocation;
 
         $refund_amount=$reservation->paid;
         $return_amount_usd=$reservation->paid_usd;    
