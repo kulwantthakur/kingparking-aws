@@ -14,7 +14,7 @@ $res=$data['reservation'];
 		<span style="float: right;"> Res. No.: #{{ $res->reservation_number }} </span>
 	</h3>
 	<p><b>Parking Lot: </b> {{ $location->name  }} </p>
-	<p><b>Location: </b> {{ $location->address.', '.$location->city.', '.$location->zip_code  }} </p>
+	<p><b>Location: </b> {{ $location->address  }} </p>
 	<p><b>Type:</b> Parking</p>
 	<p><b>Number of booking days:</b> {{ \Carbon\Carbon::parse($res->check_in)->diffInDays($res->check_out) + 1 }} days </p>
 	<p><b>Check in: </b> {{ Helpers::getStringDate($res->check_in, 'Y-m-d H:i:s', 'd M Y h:i a') }}</p>
