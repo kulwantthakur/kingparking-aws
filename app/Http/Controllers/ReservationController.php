@@ -58,8 +58,11 @@ class ReservationController extends Controller
             $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out." "."00:30")->format('Y-m-d H:i:s');
         }
 
-        $data['api_locations']=ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
-        $data['locations'] = Location::where('airport_id', $airport->id)->where('api_location', 0)->get();
+        $data['api_locations']=[];
+        if($airport->hide_locations==null){
+            $data['api_locations']=ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
+        }
+        $data['locations'] = Location::where('airport_id', $airport->id)->where('sold_out', 0)->where('api_location', 0)->get();
         $data['check_in_time'] = $check_in_time;
         $data['check_out_time'] = $check_out_time;
         $data['airports'] = $airports;
