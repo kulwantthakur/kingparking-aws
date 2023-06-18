@@ -78,7 +78,7 @@
       <div class="main-footer-nav row">
          <div class="container clear-padding">
             <div class="col-md-6 col-sm-6">
-               <p>Copyright &copy; {{ date('Y') }} KingParking. All Rights Reserved.</p>
+               <p>Copyright &copy; {{ date('Y') }} King Parking. All Rights Reserved.</p>
             </div>
             <div class="col-md-6 col-sm-6">
                <ul>

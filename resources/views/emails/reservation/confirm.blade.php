@@ -136,6 +136,6 @@ if($data['action']=="create"){
 <p>{!! $location->special_conditions !!}</p>
 <h4>Additional Details</h4>
 <p>{!! $location->description !!}</p>
-<p>Thank you for using KingParking Services</p>
+<p>Thank you for using King Parking Services</p>
 </div>
 @endcomponent

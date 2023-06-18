@@ -31,6 +31,6 @@ class ConfirmReservation extends Mailable
      */
     public function build()
     {
-        return $this->subject("KingParking Reservation")->markdown('emails.reservation.confirm');
+        return $this->subject("King Parking Reservation")->markdown('emails.reservation.confirm');
     }
 }

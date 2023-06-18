@@ -469,7 +469,7 @@
                 	if(res.status_code==400){
                 		Swal.fire(res.text, '', 'info')
                 	}else if(res.status_code=="E00027"){
-                		Swal.fire('Reservation Cancelled!', 'The reservation has been cancelled but payment refund failed. Contact with the KingParking support team!', 'error');
+                		Swal.fire('Reservation Cancelled!', 'The reservation has been cancelled but payment refund failed. Contact with the King Parking support team!', 'error');
                 	}else if(res.status_code="I00001"){
                 		Swal.fire('Reservation Cancelled!', 'The reservation has been cancelled successfully and payment refunded to your account!', 'success');
                 	}

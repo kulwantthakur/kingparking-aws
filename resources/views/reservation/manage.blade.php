@@ -265,7 +265,7 @@ if(isset($data['api']->status_code)){
 			        		icon='info';
 			        	}else if(res.status_code=="E00027"){
 			        		text='Reservation Cancelled!';
-			        		desc='The reservation has been cancelled but payment refund failed. Contact with the KingParking support team!';
+			        		desc='The reservation has been cancelled but payment refund failed. Contact with the King Parking support team!';
 			        		icon='error';
 			        	}else if(res.status_code="I00001"){
 			        		text='Reservation Cancelled!';
