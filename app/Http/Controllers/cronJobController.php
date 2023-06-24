@@ -8,6 +8,7 @@ use App\Models\Review;
 use App\Models\Airport;
 use App\Models\Coupon;
 use Illuminate\Support\Str;
+use App\Helper\ApiHelper;
 
 class cronJobController extends Controller
 {
@@ -90,6 +91,39 @@ class cronJobController extends Controller
             $randomString .= $characters[random_int(0, $charactersLength - 1)];
         }
         return $randomString;
+    }
+
+    public function getLatestLocations(){
+        $locations = ApiHelper::getAllLocations(1);
+        $res=json_decode($locations);
+        $lastPage = $res->last_page;
+
+        // Loop over each page
+        for ($page = 1; $page <= $lastPage; $page++) {
+            $data = json_decode(ApiHelper::getAllLocations($page));
+
+            foreach ($data->data as $item) {
+                $photo=url('assets/images/logo/logo_blue.jfif');
+                if($item->photos){
+                    $photo=$item->photos[0]->filename;
+                }
+
+                $location=Location::where('location_id', $item->id)->first();
+                if(!$location){
+                    Location::create([
+                        'location_id'=>$item->id,
+                        'name'=>$item->name,
+                        'address'=>$item->address,
+                        'longitude'=>$item->longitude,
+                        'latitude'=>$item->latitude,
+                        'city'=>$item->city,
+                        'country'=>$item->country->name,
+                        'image'=>$photo
+                    ]);
+                }
+            }
+
+        }
     }
 
 }

@@ -44,6 +44,7 @@ Route::get('thankyou', 'ReservationController@thankyou')->name('thank_you');
 Route::get('get-reviews', 'cronJobController@getReviews');
 Route::get('generate-airport-slug', 'cronJobController@generateAirportSlug');
 Route::get('update-airport-slug', 'cronJobController@updateAirportSlug');
+Route::get('get-latest-locations', 'cronJobController@getLatestLocations');
 
 Route::post('cancel-parking/{id}', 'ParkingController@cancel');
 

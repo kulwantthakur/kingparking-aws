@@ -63,6 +63,11 @@ class ApiHelper{
         return $res->data;
     }
 
+    public static function getAllLocations($page){
+        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations?page='.$page);
+        return $response;
+    }
+
     public static function locationById($id){
         $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations/'.$id);
         return json_decode($response);
