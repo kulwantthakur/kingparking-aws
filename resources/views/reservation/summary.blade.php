@@ -101,43 +101,14 @@
 						
 						<div class="login-box">
 							<h3>
-								@if(!Auth::check() && Session::get('guest')==null) Sign In
-								@elseif(!Auth::check() && Session::get('guest')==1) Guest Mode
-								<small class="pull-right mrg-top-10">
-									<a style="color: #e97451;" href="{{ url('remove_guest_mode') }}"><i class="fa fa-arrow-left"></i>Back</a>
-								</small>
-								@else Confirm Booking @endif
+								Confirm Booking 
 							</h3>
 							<div class="booking-form row">
-								@if(!Auth::check() && Session::get('guest')==null)
-								<div class="col-md-6 col-sm-6">
-									<div class="social-media-login">
-										<a href="{{ url('register') }}" class="button-red"><i class="fa fa-plus"></i>Create Account</a>
-									</div>
-									<h4>Already have an account?</h4>
-									<form method="POST" action="{{ route('login') }}">
-										@csrf
-										<label>Email</label>
-										<input class="form-control" type="email" name="email" placeholder="Enter Your Email" required>
-										<label>Password</label>
-										<input class="form-control" type="password" name="password" placeholder="Enter Password" required>
-										{{-- <a href="#">Forget Password?</a> --}}
-										<label style="display: none;"><input type="checkbox" name="remember"> Remember me</label>
-										<button type="submit" class="">Login</button>
-									</form>
-								</div>
-								<div class="col-md-6 col-sm-6">
-									<div class="social-media-login">
-										<h4>Don't have a time? Do it quickly</h4>
-										<a href="{{ url('guest') }}" class="button-red"><i class="fa fa-user"></i>Continue as guest</a>
-									</div>
-								</div>
-								@else
 								<form method="POST" id="confirm_reservation" action="{{ url('reservation/confirm') }}">
 									@csrf
-								<div class="passenger-detail-body">
+									<div class="passenger-detail-body">
 								   <div class="add-new-card">
-								   	@if(Session::get('guest')==1 && !Auth::check())
+									@if(!Auth::check())
 								   	<div class="mrg-bot-30">
 										<div class="col-md-6 ol-sm-6">
 											<label>Customer Name</label>
@@ -188,7 +159,7 @@
 										@endfor
 									</div>
 									@endif
-								</div>
+									</div>
 
 									@include('payment.add-card', ['sold_out'=> $sold_out])
 
@@ -202,14 +173,38 @@
 											<a href="#">CONFIRM BOOKING</a>
 										</div>
 									</div> --}}
-								</div>
+									</div>
 								</form>
-								@endif
+
+							@if(!Auth::check())
+							<hr>
+							
+							
+							<div class="passenger-detail-body row">
+								<div class="col-md-6 col-sm-6">
+									<h4>Already have an account?</h4>
+									<form method="POST" action="{{ route('login') }}">
+										@csrf
+										<label>Email</label>
+										<input class="form-control" type="email" name="email" placeholder="Enter Your Email" required>
+										<label>Password</label>
+										<input class="form-control" type="password" name="password" placeholder="Enter Password" required>
+										{{-- <a href="#">Forget Password?</a> --}}
+										<label style="display: none;"><input type="checkbox" name="remember"> Remember me</label>
+										<button type="submit" class="">Login</button>
+									</form>
+								</div>
+							</div>
+							@endif
+
 							</div>
 						</div>
 
 					</div>
 					
+
+
+
 					@php
 						$currency=Helpers::getCurrency($location->currency->code);
 					@endphp

@@ -61,8 +61,6 @@ $sold_out=0;
 							Confirm Booking
 						</h3>
 						<div class="booking-form row">
-							
-							
 
 							<form method="POST" id="confirm_reservation" action="{{ url('reservation/confirm-booking') }}">
 								@csrf
