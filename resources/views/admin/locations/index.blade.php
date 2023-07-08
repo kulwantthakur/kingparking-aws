@@ -46,12 +46,14 @@
                         </a>
                     </div>
 					<div class="table-responsive">
-						<table class="table">
+						<table id="myTable" class="table">
 							<thead>
 								<tr>
 									<th>#</th>
 									<th>Name</th>
 									<th>City</th>
+									<th>Api</th>
+									<th>Sold Out</th>
 									<th>Country</th>
 									{{-- <th>Cruise</th>
 									<th>Action</th> --}}
@@ -63,6 +65,13 @@
 									<td>{{ $d->id }}</td>
 									<td>{{ $d->display_name }}</td>
 									<td>{{ $d->city }}</td>
+									<td>{{ $d->api_location == 1 ? "Yes":"No" }}</td>
+									<td>
+										<select onchange="soldOut({{ $d->id }})">
+											<option @if($d->sold_out==0) selected @endif>No</option>
+											<option @if($d->sold_out==1) selected @endif>Yes</option>
+										</select>
+									</td>
 									<td>{{ $d->country }}</td>
 {{-- 									<td>{{ $d->cruise==1? 'Yes':'No' }}</td>
 									<td>
@@ -81,5 +90,15 @@
 		</div>
 		<!-- /.row -->
 	</div>
+	<script>
+		function soldOut(id) {
+			let url="{{ route('admin.updateSoldOut', 0) }}";
+			window.location.href=url.replace("0", id);
+		}
+
+		$(document).ready(function(){ 
+			DataTable('#myTable');
+		 });
+	</script>
 
 	@endsection

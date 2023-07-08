@@ -26,6 +26,8 @@
     <!-- color CSS -->
     <link href="{{ asset('assets/admin/css/colors/default.css') }}" id="theme" rel="stylesheet">
 
+    <link href="https://cdn.datatables.net/1.13.5/css/jquery.dataTables.min.css" id="theme" rel="stylesheet">
+
     @yield("style")
 </head>
 
@@ -118,6 +120,8 @@
 </div>
 </div>
 
+<script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+
 <script src="{{ asset('assets/admin/plugins/bower_components/jquery/dist/jquery.min.js') }}"></script>
 <!-- Bootstrap Core JavaScript -->
 <script src="{{ asset('assets/admin/bootstrap/dist/js/bootstrap.min.js') }}"></script>
@@ -131,10 +135,12 @@
 <script src="{{ asset('assets/admin/plugins/bower_components/waypoints/lib/jquery.waypoints.js') }}"></script>
 <script src="{{ asset('assets/admin/plugins/bower_components/counterup/jquery.counterup.min.js') }}"></script>
 <!-- chartist chart -->
-<script src="{{ asset('assets/admin/plugins/bower_components/chartist-js/dist/chartist.min.js') }}"></script>
-<script src="{{ asset('assets/admin/plugins/bower_components/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.min.js') }}"></script>
+{{-- <script src="{{ asset('assets/admin/plugins/bower_components/chartist-js/dist/chartist.min.js') }}"></script>
+<script src="{{ asset('assets/admin/plugins/bower_components/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.min.js') }}"></script> --}}
 <!-- Sparkline chart JavaScript -->
 <script src="{{ asset('assets/admin/plugins/bower_components/jquery-sparkline/jquery.sparkline.min.js') }}"></script>
+
+
 <!-- Custom Theme JavaScript -->
 <script src="{{ asset('assets/admin/js/custom.min.js') }}"></script>
 <script src="{{ asset('assets/admin/js/dashboard1.js') }}"></script>
