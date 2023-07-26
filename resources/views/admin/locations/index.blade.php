@@ -51,12 +51,13 @@
 								<tr>
 									<th>#</th>
 									<th>Name</th>
+									<th>Price</th>
 									<th>City</th>
 									<th>Api</th>
 									<th>Sold Out</th>
 									<th>Country</th>
-									{{-- <th>Cruise</th>
-									<th>Action</th> --}}
+									{{-- <th>Cruise</th>--}}
+									<th>Action</th> 
 								</tr>
 							</thead>
 							<tbody>
@@ -64,6 +65,7 @@
 								<tr>
 									<td>{{ $d->id }}</td>
 									<td>{{ $d->display_name }}</td>
+									<td>@if($d->price) {{ $d->price }} @else {{ "-" }} @endif</td>
 									<td>{{ $d->city }}</td>
 									<td>{{ $d->api_location == 1 ? "Yes":"No" }}</td>
 									<td>
@@ -73,11 +75,14 @@
 										</select>
 									</td>
 									<td>{{ $d->country }}</td>
-{{-- 									<td>{{ $d->cruise==1? 'Yes':'No' }}</td>
 									<td>
-										<a href="{{ url('admin/location')."/".$d->id }}"><i class="fa fa-edit"></i></a>
-										<a href="#"><i class="fa fa-trash"></i></a>
-									</td> --}}
+										@if($d->api_location==1)
+											<span>-</span>
+										@else
+										<a href="{{ route('admin.locations.edit', ['location'=>$d->id]) }}"><i class="fa fa-edit"></i></a>
+										@endif
+										{{-- <a href="#"><i class="fa fa-trash"></i></a> --}}
+									</td>
 								</tr>
 								@endforeach
 							</tbody>

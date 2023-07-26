@@ -39,6 +39,16 @@ class LocationController extends Controller
 
     }
 
+    public function edit(Location $location){
+        $data['location'] = $location;
+        return view('admin.locations.edit', $data);
+    }
+
+    public function update(Location $location, Request $request){
+        $location->update(['price'=> $request->price]);
+        return redirect()->route('admin.locations.index');
+    }
+
     public function updateSoldOut(Request $request, $id){
         $loc=Location::where('id', $id)->first();
         if($loc){
