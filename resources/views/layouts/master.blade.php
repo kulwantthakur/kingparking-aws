@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>{{ isset($title) ? $title : 'Find Cheap & Affordable Airport Parking 2022 | King Parking'; }}</title>
+    <title>{{ isset($title) ? $title : 'Find Cheap & Affordable Airport Parking '.date('Y').' | King Parking'; }}</title>
     <meta name="description" content="{{ isset($description) ? $description : 'King Parking is the leader in affordable offsite airport parking. We provide an easy way to save time with our alternative to parking at the airport.'; }}">
     <meta name="keywords" content="parking, airport parking, long term parking, cheap airport parking, miami cruise port parking, parking near airport, port everglades parking, cape liberty cruise port parking, tampa cruise port parking, cruise port parking, cheap cruise port parking, sea port parking, atlanta (atl) airport parking, newark (ewr) airport parking">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
