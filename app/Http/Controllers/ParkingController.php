@@ -373,7 +373,7 @@ class ParkingController extends Controller
             'action'=>'update',
             'transaction_id'=>$res->transaction_id,
             'reservation_number'=>$res->reservation_number,
-            'sub_total'=>$res['sub_total'],
+            'sub_total'=>$res_data['sub_total'],
             'paid'=>$paid,
             'email'=>$res->user->email,
             'name'=>$res['reserved_for'],
