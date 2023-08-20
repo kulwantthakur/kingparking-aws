@@ -90,6 +90,7 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 	Route::post('confirm', 'ReservationController@confirmReservation');
 	Route::get('cancel/{id}', 'ReservationController@cancelReservation');
 	Route::get('manage/{id}', 'ReservationController@manageReservation')->name('manage');
+	Route::get('manage-parking/{id}', 'ParkingController@manageReservation')->name('manage-parking');
 	Route::post('availability', 'ReservationController@availability')->name('availability');
 	Route::post('update', 'ReservationController@update')->name('update');
 	Route::get('update-time', 'ReservationController@updateDateTime');
@@ -100,6 +101,8 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 	Route::post('confirm-booking', 'ParkingController@confirmReservation');
 	Route::get('update-datetime', 'ParkingController@updateDateTime');
 	Route::get('cancel-parking/{id}', 'ParkingController@cancelReservation')->name('cancel-parking');
+	Route::post('parking-availability', 'ParkingController@availability')->name('parking.availability');
+	Route::post('parking-update', 'ParkingController@update')->name('parking.update');
 });
 
 //bundle reservation route

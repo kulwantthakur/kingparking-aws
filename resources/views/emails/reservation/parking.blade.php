@@ -88,8 +88,8 @@ if($data['action']=="create"){
 <p>FULL REFUND if you cancel any time up to your scheduled arrival date and time. We will not accept any cancelation after the scheduled arrival date and time. please be sure to cancel in advance to qualify for a FULL REFUND. For cancellation email us at <a href="mailto:Park@kingparking.us">KingParking.us</a>
 </p>
 <hr>
-<p style="margin: 0 auto;"><b>To cancel reservation: </b>
-	<a style="color: red;" href="{{ route('reservation.cancel-parking', ['id'=>base64_encode($data['reservation_number'])]) }}">Click Here</a>
+<p style="margin: 0 auto;"><b>To update/cancel reservation: </b>
+	<a style="color: red;" href="{{ route('reservation.manage-parking', ['id'=>base64_encode($data['reservation_number'])]) }}">Click Here</a>
 </p>
 <hr>
 <p>{!! $location->description !!}</p>

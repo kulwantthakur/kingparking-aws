@@ -3,111 +3,111 @@
 @section('content')
 
 <div class="row user-profile">
-	<div class="container">
-		<div class="col-md-2"></div>
-		<div class="col-md-8 col-sm-12">
-	<div class="user-personal-info">
-		<h3 class="text-center">Update Reservation #: <span class="text-blue">{{ $data['db']->reservation_number }}</span></h3><hr>
-		@if(!empty($error_msg))
-			<h3 class="text-danger text-center">{{ $error_msg }}</h3>
-		@elseif($data['api']->cancelled==1)
-			<h3 class="text-danger text-center">This reservation is already cancelled.</h3>
-		@elseif(\Carbon\Carbon::parse($dates->to_date)->isPast())
-			<h3 class="text-danger text-center">The reservation was in past dates.</h3>
-			<p class="text-center">From: {{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s")  }} <br>To: {{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s")  }}</p>
-		@else
-			<div class="booking-form row">	
-					<div class="col-md-6 ol-sm-6">
-						<form id="form" method="POST">
-							@csrf
-							<input type="hidden" name="id" value="{{ $data['api']->reservation_number }}">
-							<div>
-								<label>Check in</label>
-								<input type="text" required="required" name="check_in" autocomplete="off" value="{{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s", "m-d-Y H:i:s")  }}" class="form-control check_in_update" placeholder="DD/MM/YYYY">
-							</div>
-							<div>
-								<label>Check out</label>
-								<input type="text" required="required" name="check_out" autocomplete="off" value="{{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s", "m-d-Y H:i:s")  }}" class="form-control check_out_update" placeholder="DD/MM/YYYY">
-							</div>
-							<div>
-								<label>Name</label>
-								<input type="text" required="required" name="name" autocomplete="off" value="{{ $data['api']->history[0]->reserved_for }}" class="form-control name" placeholder="Customer name">
-							</div>
-							<div>
-								<button id="btn_aval" class="btn btn-primary">Check Availability</button>
-							</div>
-						</form>
-					</div>
+    <div class="container">
+        <div class="col-md-2"></div>
+        <div class="col-md-8 col-sm-12">
+            <div class="user-personal-info">
+                <h3 class="text-center">Update Reservation #: <span class="text-blue">{{ $res->reservation_number }}</span></h3><hr>
+                @if(!empty($error_msg))
+                    <h3 class="text-danger text-center">{{ $error_msg }}</h3>
+                @elseif(!empty($res->canceled_at))
+                    <h3 class="text-danger text-center">This reservation is already canceled.</h3>
+                @elseif(\Carbon\Carbon::parse($res->check_in)->isPast())
+                    <h3 class="text-danger text-center">The reservation was for past dates.</h3>
+                    <p class="text-center">From: {{ Helpers::getStringDate($res->check_in, "Y-m-d H:i:s") }} <br>To: {{ Helpers::getStringDate($res->check_out, "Y-m-d H:i:s") }}</p>
+                @else
+                    <div class="booking-form row">	
+                        <div class="col-md-6 col-sm-6">
+                            <form id="form" method="POST">
+                                @csrf
+                                <input type="hidden" name="id" value="{{ $res->id }}">
+                                <div>
+                                    <label>Check in</label>
+                                    <input type="text" required="required" name="check_in" autocomplete="off" value="{{ Helpers::getStringDate($res->check_in, "Y-m-d H:i:s", "m-d-Y H:i:s") }}" class="form-control check_in_update" placeholder="DD/MM/YYYY">
+                                </div>
+                                <div>
+                                    <label>Check out</label>
+                                    <input type="text" required="required" name="check_out" autocomplete="off" value="{{ Helpers::getStringDate($res->check_out, "Y-m-d H:i:s", "m-d-Y H:i:s") }}" class="form-control check_out_update" placeholder="DD/MM/YYYY">
+                                </div>
+                                <div>
+                                    <label>Name</label>
+                                    <input type="text" required="required" name="name" autocomplete="off" value="{{ $res->user->full_name }}" class="form-control name" placeholder="Customer name">
+                                </div>
+                                <div>
+                                    <button id="btn_aval" class="btn btn-primary">Check Availability</button>
+                                </div>
+                            </form>
+                        </div>
 
-					<div class="col-lg-6">
-						<div class="mrg-top-30">
-						<h3>Calculations</h3>
-						<div id="msg">Check availability to see calculations</div>
-						<table class="table" id="table">
-						</table>
-						<div id="continue" class="hidden text-right"><hr> <button data-toggle="modal" data-target="#confirm" href="#" class="btn btn-primary">
-							Continue
-							<i aria-hidden="true" class="fa fa-angle-right"></i>
-						</button></div>
-					</div>
-					</div>
-			<div class="clearfix"></div><hr>
-			<div class="col-md-6 col-sm-12">
-				@if(!\Carbon\Carbon::parse($data['api']->history[0]->dates[0]->from_date)->isPast() && $data['api']->cancelled=="0")
-				<a id="btn{{ $data['api']->reservation_number }}" class="btn btn-danger btn-lg" onclick="cancel('{{ $data['api']->reservation_number }}');" href="javascript:void(0);">Cancel Reservation</a><br>
-				@else
-				<p>Note: Reservation can't be cancel after check in time started.</p>
-				@endif
-			</div>
-			<div class="col-md-6 col-sm-12">Free cancellation of your reservation for a FULL REFUND any time up to and including your scheduled arrival date and time.</div>
-		</div>
-		@endif
-	</div>
-</div>
-</div>
-</div>
-
- <!-- Modal -->
-  <div class="modal fade" id="confirm" role="dialog">
-    <div class="modal-dialog">
-      <div class="modal-content">
-   <div class="modal-body">
-      <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true">×</span></button> 
-      <div class="text-center">
-         <h2>Update Reservation # {{ $data['db']->reservation_number }} </h2>
-      </div>
-      <div class="margin-left-8x margin-right-8x">
-         <div>
-          <div id="payment_info" class="text-info"></div>
-          <table class="table table-bordered">
-             <thead>
-                <tr>
-                   <th>TYPE</th>
-                   <th>CARD NUMBER</th>
-                   <th>AMOUNT</th>
-                </tr>
-             </thead>
-             <tbody>
-                <tr>
-                   <td>Credit Card</td>
-                   <td><span id="card"></span></td>
-                   <td><span id="amount"></span></td>
-                </tr>
-             </tbody>
-          </table>
-       </div>
-       <div class="d-flex justify-content-between">
-          <div>
-              <button onclick="confirmUpdate(this);" type="button" class="btn btn-success"><span>
-             Confirm Update
-             </span></button>
-          </div>
-       </div>
-      </div>
-   </div>
-</div>
+                        <div class="col-lg-6">
+                            <div class="mrg-top-30">
+                                <h3>Calculations</h3>
+                                <div id="msg">Check availability to see calculations</div>
+                                <table class="table" id="table">
+                                </table>
+                                <div id="continue" class="hidden text-right"><hr> <button data-toggle="modal" data-target="#confirm" href="#" class="btn btn-primary">
+                                    Continue
+                                    <i aria-hidden="true" class="fa fa-angle-right"></i>
+                                </button></div>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div><hr>
+                        <div class="col-md-6 col-sm-12">
+                            @if(!\Carbon\Carbon::parse($res->check_in)->isPast() && $res->canceled_at==NULL)
+                                <a id="btn{{ $res->reservation_number }}" class="btn btn-danger btn-lg" onclick="cancel('{{ $res->reservation_number }}');" href="javascript:void(0);">Cancel Reservation</a><br>
+                            @else
+                                <p>Note: The reservation cannot be canceled after the check-in time has started.</p>
+                            @endif
+                        </div>
+                        <div class="col-md-6 col-sm-12">Free cancellation of your reservation for a FULL REFUND any time up to and including your scheduled arrival date and time.</div>
+                    </div>
+                @endif
+            </div>
+        </div>
     </div>
-  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="confirm" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true">×</span></button>
+                <div class="text-center">
+                    <h2>Update Reservation # {{ $res->reservation_number }} </h2>
+                </div>
+                <div class="margin-left-8x margin-right-8x">
+                    <div>
+                        <div id="payment_info" class="text-info"></div>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>TYPE</th>
+                                    <th>CARD NUMBER</th>
+                                    <th>AMOUNT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Credit Card</td>
+                                    <td><span id="card"></span></td>
+                                    <td><span id="amount"></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <button onclick="confirmUpdate(this);" type="button" class="btn btn-success"><span>
+                                    Confirm Update
+                                </span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- END: USER PROFILE -->
 @endsection
@@ -129,20 +129,11 @@
 		$.ajax({
 			headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
 			type: "POST",
-			url: "{{ route('reservation.availability') }}",
+			url: "{{ route('reservation.parking.availability') }}",
 			data : formData,
 			success: function(res) {
 				$("#msg").empty();
-				if(res['availability'].hasOwnProperty("errors")){
-					if(res['availability']['errors'].length==0){
-						toastr.error(res['availability']['message']);
-					}else{
-						$.each(res['availability']['errors'], function(key, value){
-						     toastr.error(value);
-						});
-					}
-					$("#continue").addClass('hidden');
-				}else{
+				if(res){
 					confirmModal(res);
 					$("#table").html(makeCalculation(res));
 					$("#continue").removeClass('hidden');
@@ -160,8 +151,8 @@
 				headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
 				type: "POST",
 				async: false,
-				data : { id: '{{ $data['db']->reservation_number }}' },
-				url: "{{ route('reservation.update') }}",
+				data : { id: '{{ $res->id }}' },
+				url: "{{ route('reservation.parking.update') }}",
 				success: function(res) {
 					$("#msg").empty();
 					if(res['status_code']==400){
@@ -197,12 +188,6 @@
 		}
 	}
 	function makeCalculation(res){
-		var fee_details='';
-		res['fees_details'].forEach(function(item) {
-			if(item['id']!=25){
-				fee_details+=`<tr><td>`+item['name']+`</td><td>$`+item['total']+`</td></tr>`;
-			}
-		});
 		var tbl_content=`<tr>
 				<td>Number of days: `+res['number_of_days']+`</td>
 					<td>
@@ -211,14 +196,6 @@
 				<tr>
 					<td>Subtotal(`+res['subtotal_difference']+`)</td> 
 					<td>$`+res['sub_total']+`</td>
-				</tr> 
-				<tr>
-					<td>Service Fee</td> 
-					<td>$`+ {{ Helpers::getServiceFee($data['db']->currency_code) }} +`</td>
-				</tr>`+fee_details+`
-				<tr>
-					<td>Taxes (`+res['tax_difference']+`)</td> 
-					<td>$`+res['taxes']+`</td>
 				</tr>
 				<tr>
 					<th>Grand Total</th> 
@@ -247,7 +224,7 @@
 				$.ajax({
 					headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
 					type: "POST",
-					url: base_url+'/cancel/'+id,
+					url: base_url+'/cancel-parking/'+id,
 					contentType: "application/json",
 					success: function(res) {
 			        	$("#status"+id).html('<p class="failed"><i class="fa fa-times"></i>Cancelled</p>');
@@ -257,7 +234,7 @@
 			        		icon='info';
 			        	}else if(res.status_code=="E00027"){
 			        		text='Reservation Cancelled!';
-			        		desc='The reservation has been cancelled but payment refund failed. Contact with the King Parking support team!';
+			        		desc='The reservation has been cancelled successfully and the refund amount will be transferred to you within 3 to 5 business days.';
 			        		icon='error';
 			        	}else if(res.status_code="I00001"){
 			        		text='Reservation Cancelled!';

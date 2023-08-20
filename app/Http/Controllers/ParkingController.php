@@ -41,11 +41,11 @@ class ParkingController extends Controller
         $data['from']=$from;
         $data['to']=$to;
         $data['number_of_days']=$daysDifference;
+        $data['spots'] = $request->spots;
         $data['sub_total']=$daysDifference * $location->price * $request->spots;
         $data['grand_total']= (float)$data['sub_total'] + Helpers::getServiceFee("USD");
         $data['location']=$location;
         Session::put('booking', $data);
-
         return view('reservation.parking-summary', $data);
     }
 
@@ -98,6 +98,7 @@ class ParkingController extends Controller
                 'type'=>'parking',
                 'reservation_number'=>'RKP',
                 'total_price'=>$res['grand_total'],
+                'spots'=>$res['spots'],
                 'paid'=>'0',
                 'paid_usd'=>'0',
                 'check_in'=>$res['from'],
@@ -275,6 +276,128 @@ class ParkingController extends Controller
         $array=['status_code'=>$res->messages->message[0]->code, 'text'=>$res->messages->message[0]->text];
 
         return collect($array);
+    }
+
+
+    public function manageReservation($id){
+        $id=base64_decode($id);
+        $data['res']=Reservation::with('user' ,'ownLocation')->where('reservation_number', $id)->first();
+        return view('reservation.parking.manage', $data);
+    }
+
+    public function availability(Request $request){
+        $id=$request->id;
+        $res=Reservation::with('user' ,'ownLocation')->where('id', $id)->first();;
+        $location = $res->ownLocation;
+
+        $checkin=$res->check_in;
+        //2022-03-15 21:41:00
+        $new_checkin=Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
+        //03-15-2022 11:33 PM
+        $today=date('Y-m-d H:i:s');
+        //03-15-2022 06:03 PM
+        $refundable=true;
+        if($checkin <= $today){
+            $new_checkin=$checkin;
+            $refundable=false;
+        }
+        $from=$new_checkin;
+        $to=Carbon::createFromFormat('m-d-Y H:i a', $request->check_out)->format('Y-m-d H:i:s');
+
+        $spots= empty($res->spots)==true ? 1:$res->spots;
+        $response=$this->authorizeTransactionByID($res->transaction_id);
+        $auth_res=json_decode(json_encode($response->getTransaction()));
+        $card_number=$auth_res->payment->creditCard->cardNumber;
+
+        $numberOfDays = Carbon::parse($from)->diffInDays(Carbon::parse($to)) + 1;
+        $daysDifference = $numberOfDays-(Carbon::parse($res->check_in)->diffInDays(Carbon::parse($res->check_out)) +1);
+        $sub_total=$numberOfDays * $location->price * $spots;
+        $grand_total= (float)$sub_total + Helpers::getServiceFee("USD");
+        $pay_now=number_format($grand_total-$res->paid, 2);
+
+        if($refundable==false && $pay_now<0){
+            $pay_now=0;
+            $subtotal_difference=0;
+        }
+        
+        $data=[];
+        $data['spots']=$spots;
+        $data['from']=$from;
+        $data['to']=$to;
+        $data['card_number']=$card_number;
+        $data['pay_now']=$pay_now;
+        $data['reserved_for']=$request->name;
+        $data['grand_total']=number_format($grand_total, 2, '.', '');
+        $data['sub_total']=$sub_total;
+        $data['number_of_days']=$numberOfDays;
+        $data['days_difference']=$daysDifference;
+        $data['due_at_location']=0;
+        $data['subtotal_difference']= $pay_now;
+        $data['refundable']=$refundable;
+        Session::put('booking_update', $data);
+        return $data;
+    }
+
+    public function update(Request $request){
+        $res=Reservation::with('user' ,'ownLocation')->where('id', $request->id)->first();
+        $location = $res->ownLocation;
+        
+        $res_data=Session::get('booking_update');
+        $paid=$res->paid+$res_data['pay_now'];
+        $usd_amount=Helpers::convertTo($res->currency_code, (string)$res_data['pay_now']);
+        $array=[];
+
+        if((float)$res_data['pay_now'] > 0){
+            $response=$this->chargeCustomer($res->user, $usd_amount, $res->id);
+            $array=['status_code'=>200, 'text'=>$response];
+        }else if((bool)$res_data["refundable"]==true){
+            $return_amount_usd=Helpers::convertTo($res->currency_code, str_replace("-", "", $res_data['pay_now']));
+            $tresponse=$this->authorizeTransactionByID($res->transaction_id);
+            $t_response=json_decode(json_encode($tresponse->getTransaction()));
+            
+            $refund=$this->authorizeRefundTransaction($res->transaction_id, $return_amount_usd, $t_response->payment->creditCard->cardNumber, $t_response->payment->creditCard->expirationDate);
+            $response=json_decode(json_encode($refund));
+            $array=['status_code'=>$response->messages->message[0]->code, 'text'=>$response->messages->message[0]->text];
+        }
+
+        Reservation::where('id', $request->id)->update([
+            'total_price'=>$paid,
+            'check_in'=>$res_data['from'],
+            'check_out'=>$res_data['to'],
+            'transaction_id'=>$res->transaction_id,
+            'paid'=>$paid,
+            'paid_usd'=>$usd_amount+ $res->paid_usd
+        ]);
+
+        $emailData = [
+            'action'=>'update',
+            'transaction_id'=>$res->transaction_id,
+            'reservation_number'=>$res->reservation_number,
+            'sub_total'=>$res['sub_total'],
+            'paid'=>$paid,
+            'email'=>$res->user->email,
+            'name'=>$res['reserved_for'],
+            'phone'=>$res->user->phone,
+            'pay_now'=>$res_data['pay_now']
+        ];
+
+        if((float)$res_data['pay_now'] >0)
+        $res_data['pay_now']=$paid;
+        Session::put('booking_update', $res_data);
+
+        Mail::to(env('KP_EMAIL'))
+                ->cc($res->user->email)
+                ->send(new \App\Mail\ConfirmParking($emailData, $location));
+
+        $array['status_code']=200;
+        $array['message']='Reservation updated successfully!';
+        Session::forget('booking_update');
+      
+        return $array;
+    }
+
+    public function thankyou(){
+        return view('reservation/thankyou');
     }
 
 }
