@@ -8,7 +8,7 @@
   <div class="row full-width-search">
     <div class="container clear-padding">
       <div class="col-md-10 search-section">
-        <h1 style="color: #FFCE45;"><b>From $2.65 per day Affordable Airport Parking<br>Free Shuttle to the Airport</b></h1>
+        <h1 style="color: #FFCE45;"><b>Affordable Airport Parking Free Shuttle <br>to the Airport</b></h1>
         <p class="hidden visible-lg visible-md" style="color: white; margin-bottom: 40px;">Find the perfect parking spot for your next trip, Whether you are travelling by air or by sea, King Parking is here to help you. Worry less about your parking during your travels. Always An Available Space, with Lowest Price.</p>
         <div role="tabpanel">
           <!-- BEGIN: CATEGORY TAB -->
