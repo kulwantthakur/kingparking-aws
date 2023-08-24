@@ -554,7 +554,7 @@ class ReservationController extends Controller
         $card_number=$auth_res->payment->creditCard->cardNumber;
         
         $result = json_decode(json_encode($availability));
-        if(!array_key_exists("errors", $result)){
+        if(!array_key_exists("errors", (array)$result)){
             $old=$result->old_reservation->history[0];
             $grand_total=$result->reservation->total_after_cancellation_policy;
             $pay_now=$grand_total - $result->reservation->due_at_location;
@@ -665,6 +665,7 @@ class ReservationController extends Controller
                 'reservation_number'=>$db->reservation_number,
                 'sub_total'=>$res['sub_total'],
                 'paid'=>$paid,
+                'pay_now'=>$paid,
                 'email'=>$user->email,
                 'name'=>$res['reserved_for'],
                 'phone'=>$user->phone

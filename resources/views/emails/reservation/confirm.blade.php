@@ -87,7 +87,7 @@ if($data['action']=="create"){
 	<tbody>
 		<tr>
 			<th>Payment (xxxx-{{ substr($res['card_number'],-4) }}):</th>
-			<td>{{ $currency."".$res['grand_total'] }}</td>
+			<td>{{ $currency."".$data['pay_now'] }}</td>
 		</tr>
 		@if( (float)$res['pay_now'] < 0)
 		<tr>
@@ -97,7 +97,7 @@ if($data['action']=="create"){
 		@else
 		<tr>
 			<th>Already Paid:</th>
-			<td>{{ $currency."".$res['grand_total'] }}</td>
+			<td>{{ $currency."".$data['pay_now'] }}</td>
 		</tr>
 		@endif
 		<tr>
