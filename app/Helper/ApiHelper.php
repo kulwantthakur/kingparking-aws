@@ -128,7 +128,7 @@ class ApiHelper{
         if(!array_key_exists('data', $list_arr)){
             //divide guest on rooms
             $guest_array=Helpers::guestsArray($rooms, $guests);
-            $test_locations=[34, 126, 194, 195, 196, 227];
+            $test_locations=[34, 126, 194, 195, 196];
             $own_locations=[97, 117, 189, 102, 115, 45, 242];
             foreach($list as $l){
                 //skip own and testing locations
