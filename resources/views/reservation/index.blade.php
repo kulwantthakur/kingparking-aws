@@ -130,14 +130,14 @@
 				</div>
 				<!-- END: INDIVIDUAL LISTING AREA -->
 				@elseif($errors->any() || Session::has('msg'))
-				<div class="col-md-12">
+					<div class="col-md-12">
 					<div class="hotel-list-view">
 						<h3 class="text-center text-blue"><b>No result found<b></h3>
 							<div class="text-center text-danger">{{ Session::get('msg')[1] }}</div>
 						</div>
 						<br>
 					</div>
-					@else
+				@else
 					<div class="col-md-12">
 						<div class="hotel-list-view">
 							<h3 class="text-center text-blue"><b>SOLD OUT<b></h3>
@@ -145,7 +145,7 @@
 							</div>
 							<br>
 						</div>
-						@endif
+				@endif
 					</div>
 				</div>
 				<!-- END: LISTING AREA -->

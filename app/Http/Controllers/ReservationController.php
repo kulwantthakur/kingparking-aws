@@ -665,7 +665,6 @@ class ReservationController extends Controller
                 'reservation_number'=>$db->reservation_number,
                 'sub_total'=>$res['sub_total'],
                 'paid'=>$paid,
-                'pay_now'=>$paid,
                 'email'=>$user->email,
                 'name'=>$res['reserved_for'],
                 'phone'=>$user->phone
