@@ -82,16 +82,13 @@
 							{{-- <h3 class="tab-heading">Conditions</h3><hr>
 							<p>{!! $location->special_conditions !!}</p> --}}
 
-							<h3 class="tab-heading" id="reviews">Reviews</h3><hr>
+							{{-- <h3 class="tab-heading" id="reviews">Reviews</h3><hr>
 							<div class="guest-review">
 								<?php $dark_review="dark-review"; ?>
 								@foreach(Helpers::getReviews($location->id) as $review)
 								<div class="individual-review {{ $dark_review }}">
 									<h4>{{ $review->author_name }} <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-									{{-- ({{ $review->rating }}) --}}
 									</h4>
-									{{-- <p>({{ $review->review_date }})</p> --}}
-									{{-- $review->time_description --}}
 									<div>{{ \Carbon\Carbon::parse($review->review_date)->diffForHumans() }}</div>
 									<p>{{ $review->review_text }}</p>
 								</div>
@@ -103,7 +100,7 @@
 									$dark_review="";
 								 ?>
 								@endforeach
-							</div>
+							</div> --}}
 						</div>	
 
 						<div id="ammenties" class="tab-pane fade">

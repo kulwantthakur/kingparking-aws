@@ -137,7 +137,6 @@ class ApiHelper{
                 }
                 //get type
                 $types=ApiHelper::getType($l->id, $type);
-
                 if(!empty($types->$type)){
                     $type_id=$types->$type[0]->id;
                     $type_name=$types->$type[0]->name;
