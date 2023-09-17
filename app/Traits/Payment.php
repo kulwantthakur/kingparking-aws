@@ -93,6 +93,26 @@ trait Payment{
         return $response;
     }
 
+    //void
+    public function authorizeVoidTransaction($transactionId)
+    {
+        Log::info('Authorize customer void transaction init');
+        $transactionRequest = new AnetAPI\TransactionRequestType();
+        $transactionRequest->setTransactionType( "voidTransaction");
+        $transactionRequest->setRefTransId($transactionId);
+     
+        $request = new AnetAPI\CreateTransactionRequest();
+        $request->setMerchantAuthentication($this->merchantAuth());
+        $refId = 'ref' . time();
+        $request->setRefId($refId);
+        $request->setTransactionRequest($transactionRequest);
+        $controller = new AnetController\CreateTransactionController($request);
+        $response = $controller->executeWithApiResponse($this->getEnv());
+
+        Log::info('Authorize customer void complete');
+        return $response;
+    }
+
     public function authorizeCreateCustomerProfile(User $user, $card, $expiry, $cvc)
     {
         //Log::info('Authorize customer create init ID:'.$user->id);

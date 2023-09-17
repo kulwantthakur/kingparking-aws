@@ -118,6 +118,15 @@ class ParkingController extends Controller
                 $customer_profile_id=$user->customer_profile_id;
                 $payment_profile_id=$user->payment_profile_id;
                 $response=$this->authorizeUpdateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
+                // if (($response != null) && ($response->getMessages()->getResultCode() == "Ok"))
+                // {
+                //     try{
+                //         $paymentProfiles = $response->getCustomerPaymentProfileIdList();
+                //         $user->customer_profile_id=$response->getCustomerProfileId();
+                //         $user->payment_profile_id=$paymentProfiles[0];
+                //         $user->save();
+                //     }catch(\Exception $e){}
+                // }
             }else{
                 $response=$this->authorizeCreateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
                 if (($response != null) && ($response->getMessages()->getResultCode() == "Ok")) {
@@ -178,7 +187,7 @@ class ParkingController extends Controller
             //charge customer end
             
             $reservation_number="RKP".$reservation->id;
-            if($transaction_id !=0){
+            if($transaction_id !=0 || env('APP_ENV')=="local"){
                 Helpers::generateQRCode($reservation_number);
                 $res_type='parking';
 
@@ -217,7 +226,7 @@ class ParkingController extends Controller
                 return view('reservation/thankyou', collect($data));
                 
             }else{
-                Log::info('user_id: '.$user_id.'location_id: '.$res['location']->id);
+                Log::info('user_id: '.$user_id.', location_id: '.$res['location']->id);
                 Session::flash('msg', ['error', 'Payment cannot be processed!']);
                 return back()->withInput();
             }
@@ -256,10 +265,43 @@ class ParkingController extends Controller
         $reservation->update(['canceled_at'=>Carbon::now(), 'status'=>false]);
 
         $response=$this->authorizeTransactionByID($reservation->transaction_id);
-        $res=json_decode(json_encode($response->getTransaction()));
-        $card_number=$res->payment->creditCard->cardNumber;
-        $response=$this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number, $res->payment->creditCard->expirationDate);
-        $res=json_decode(json_encode($response));
+        $res=$response->getTransaction();
+        //$res=json_decode(json_encode($response->getTransaction()));
+        // $card_number=$res->payment->creditCard->cardNumber;
+        $card_number = $res->getPayment()->getCreditCard()->getCardNumber();
+        
+        
+        $transactionStatus = $res->getTransactionStatus();
+        $array = [];
+        $code = "";
+        $msg_text = "";
+        if($transactionStatus=="settledSuccessfully"){
+            //refund
+            $response=$this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number, $res->payment->creditCard->expirationDate);
+
+            if (($response != null) && ($response->getMessages()->getResultCode() == '1')) {
+                $code = $response->getMessages()->getResultCode();
+                $msg_text = "Refund processed successfully";
+            } else {
+                // Error handling
+                $code = $response->getMessages()->getResultCode();
+                $msg_text = $response->getMessages()->getMessage()[0]->getText();
+            }
+            $array=['status_code'=>$code, 'text'=>$msg_text];
+        }else{
+            //void
+            $response=$this->authorizeVoidTransaction($reservation->transaction_id);
+            if (($response != null) && ($response->getMessages()->getResultCode() == '1')) {
+                $code = $response->getMessages()->getResultCode();
+                $msg_text = "Transaction voided successfully";
+                //return "Transaction voided successfully";
+            } else {
+                // Error handling
+                $code = $response->getMessages()->getResultCode();
+                $msg_text = $response->getMessages()->getMessage()[0]->getText();
+            }
+            $array=['status_code'=>$code, 'text'=>$msg_text];
+        }
 
         $data = [
             'refund_amount'=>$refund_amount,
@@ -273,7 +315,7 @@ class ParkingController extends Controller
         ->send(new \App\Mail\CancelParking($data, $location));
 
 
-        $array=['status_code'=>$res->messages->message[0]->code, 'text'=>$res->messages->message[0]->text];
+        //$array=['status_code'=>$res->messages->message[0]->code, 'text'=>$res->messages->message[0]->text];
 
         return collect($array);
     }
