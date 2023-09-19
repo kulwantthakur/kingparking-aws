@@ -88,7 +88,11 @@ class HomeController extends Controller
         $data['title']=$title;
         $data['description']=$description;
         $data['api_locations']=$api_locations;
-        $data['locations'] = Location::where('airport_id', $airport->id)->where('sold_out', 0)->where('api_location', 0)->get();
+        $data['locations'] = Location::where('airport_id', $airport->id)
+        ->where('sold_out', 0)
+        ->where('api_location', 0)
+        ->get();
+        
         $data['check_in_time'] = $check_in_time;
         $data['check_out_time'] = $check_out_time;
         $data['airports'] = $airports;

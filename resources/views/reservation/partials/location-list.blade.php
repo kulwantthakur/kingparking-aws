@@ -10,7 +10,6 @@
                 <div class="hotel-header">
                     <a class="location_name" href="javascript:void(0);" onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail', 0)" id="{{ $d->id }}">
                         King Parking
-                        {{-- {{ $d->name }} --}}
                     </a>
                     <div>
                         <?php
@@ -95,15 +94,20 @@
     @endforeach
     
     
-    
 @foreach($api_locations as $d)
     <?php
-    
-        $loc=\App\Models\Location::where('location_id', $d->location->id)->first();
-        if(!is_null($loc)){
-            $loc->airport_id = $airport->id;
-            $loc->save();
+        $cruise=0;
+        if(isset($request['cruise'])){
+            $cruise=$request['cruise'];
         }
+        $loc=\App\Models\Location::where('location_id', $d->location->id)->first();
+        if($loc->cruise != $cruise){
+            continue;
+        }
+        // if(!is_null($loc)){
+        //     $loc->airport_id = $airport->id;
+        //     $loc->save();
+        // }
         
         /*$link=url('reservation/detail').'?location='.$d->location->id.'&check_in='.Request::query('check_in').'&check_out='.Request::query('check_out').'&spots='.Request::query('spots').'&room='.Request::query('room').'&guests='.Request::query('guests').'&type='.Request::query('type');
         if((Request::get('type')=="parking" && @$d->cost->reservation->parking_sold_out) || (Request::get('type')=="room" && @$d->cost->reservation->room_sold_out)){
@@ -135,7 +139,7 @@
                         <div class="hotel-header">
                             <a class="location_name" href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail', 1)" id="{{ $d->location->id }}">
                                 King Parking
-                                {{-- {{ $d->location->name }} --}}
+                                <span class="display-none">{{ $d->location->name }}</span>
                             </a>
                             <div>
                                 <?php

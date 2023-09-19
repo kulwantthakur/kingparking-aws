@@ -62,7 +62,13 @@ class ReservationController extends Controller
         if($airport->hide_locations==null){
             $data['api_locations']=ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
         }
-        $data['locations'] = Location::where('airport_id', $airport->id)->where('sold_out', 0)->where('api_location', 0)->get();
+        
+        $data['locations'] = Location::where('airport_id', $airport->id)
+        ->where('cruise', $cruise)
+        ->where('sold_out', 0)
+        ->where('api_location', 0)
+        ->get();
+
         $data['check_in_time'] = $check_in_time;
         $data['check_out_time'] = $check_out_time;
         $data['airports'] = $airports;

@@ -105,7 +105,7 @@
 						<h1 style="margin-top: 50px; margin-left: 20px; font-size: 30px;">Parking at {{ $airport->name }}</h1><hr>
 						@endif
 						
-						@include('reservation.partials.location-list')
+						@include('reservation.partials.location-list', ['request'=>Request::all()])
 						
 					</div>
 					<!-- END: Location LIST VIEW -->
