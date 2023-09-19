@@ -96,14 +96,17 @@
     
 @foreach($api_locations as $d)
     <?php
-        $cruise=0;
+        $cruise=$airport->cruise;
         if(isset($request['cruise'])){
             $cruise=$request['cruise'];
         }
-        $loc=\App\Models\Location::where('location_id', $d->location->id)->first();
+
+        $loc=\App\Models\Location::where('location_id', $d->location->id)
+        ->first();
         if($loc->cruise != $cruise){
             continue;
         }
+
         // if(!is_null($loc)){
         //     $loc->airport_id = $airport->id;
         //     $loc->save();
