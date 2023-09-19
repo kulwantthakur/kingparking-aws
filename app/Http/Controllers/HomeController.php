@@ -90,7 +90,6 @@ class HomeController extends Controller
         $data['api_locations']=$api_locations;
         $data['locations'] = Location::where('airport_id', $airport->id)
         ->where('sold_out', 0)
-        ->where('cruise', $cruise)
         ->where('api_location', 0)
         ->get();
         
