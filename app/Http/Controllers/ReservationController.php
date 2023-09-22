@@ -483,7 +483,8 @@ class ReservationController extends Controller
             $msg_text = "";
             if($transactionStatus=="settledSuccessfully"){
                 //refund
-                $response=$this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number, $res->payment->creditCard->expirationDate);
+                $response=$this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number, 
+                $res->getPayment()->getCreditCard()->getExpirationDate());
 
                 if (($response != null) && ($response->getMessages()->getResultCode() == '1')) {
                     $code = $response->getMessages()->getResultCode();
