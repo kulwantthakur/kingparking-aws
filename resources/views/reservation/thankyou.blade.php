@@ -15,9 +15,9 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'AW-10829904137');
       gtag('config', 'AW-11012097706');
+      gtag('config', 'AW-238-192-0186');
     </script>
     @include('partials.stylesheet')
     <style type="text/css">
