@@ -717,8 +717,9 @@ class ReservationController extends Controller
                     'pay_now' => $res['pay_now']
                 ];
 
-                if((float)$res['pay_now'] >0)
+                if((float)$res['pay_now'] >= 0){
                     $res['pay_now']=$paid;
+                }
                 Session::put('reservation_update', $res);
 
                 Mail::to(env('KP_EMAIL'))

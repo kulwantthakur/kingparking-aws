@@ -423,8 +423,9 @@ class ParkingController extends Controller
             'pay_now'=>$res_data['pay_now']
         ];
 
-        if((float)$res_data['pay_now'] >0)
-        $res_data['pay_now']=$paid;
+        if((float)$res_data['pay_now'] >= 0){
+            $res_data['pay_now']=$paid;
+        }
         Session::put('booking_update', $res_data);
 
         Mail::to(env('KP_EMAIL'))
