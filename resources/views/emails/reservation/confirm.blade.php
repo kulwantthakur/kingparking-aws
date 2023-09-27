@@ -97,7 +97,7 @@ if($data['action']=="create"){
 		@else
 		<tr>
 			<th>Already Paid:</th>
-			<td>{{ $currency."".$data['pay_now'] }}</td>
+			<td>{{ $currency."".$res['pay_now'] }}</td>
 		</tr>
 		@endif
 		<tr>
