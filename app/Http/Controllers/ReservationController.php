@@ -650,82 +650,88 @@ class ReservationController extends Controller
     }
 
     public function update(Request $request){
-        $db=Reservation::where('reservation_number', $request->id)->first();
-        $res_data=json_decode(ApiHelper::getReservationByID($request->id));
-        $user=User::find($db->user_id);
-        $res=Session::get('reservation_update');
-        $paid=$db->paid+$res['pay_now'];
-        $dates=$res_data->history[0]->dates[0];
-        $usd_amount=Helpers::convertTo($res_data->history[0]->location->currency->code, (string)$res['pay_now']);
-        $array=[];
+        try{
+            $db=Reservation::where('reservation_number', $request->id)->first();
+            $res_data=json_decode(ApiHelper::getReservationByID($request->id));
+            $user=User::find($db->user_id);
+            $res=Session::get('reservation_update');
+            $paid=$db->paid+$res['pay_now'];
+            $dates=$res_data->history[0]->dates[0];
+            $usd_amount=Helpers::convertTo($res_data->history[0]->location->currency->code, (string)$res['pay_now']);
+            $array=[];
 
-        if((float)$res['pay_now'] > 0){
-            $response=$this->chargeCustomer($user, $usd_amount, $db->id);
-            $array=['status_code'=>200, 'text'=>$response];
-        }else if((bool)$res["refundable"]==true){
-            $return_amount_usd=Helpers::convertTo($res_data->history[0]->location->currency->code, str_replace("-", "", $res['pay_now']));
-            $tresponse=$this->authorizeTransactionByID($db->transaction_id);
-            $t_response=json_decode(json_encode($tresponse->getTransaction()));
+            Log::info('updating reservation: '.$request->id.' paying: '.$res['pay_now']);
+
+            if((float)$res['pay_now'] > 0){
+                $response=$this->chargeCustomer($user, $usd_amount, $db->id);
+                $array=['status_code'=>200, 'text'=>$response];
+            }else if((bool)$res["refundable"]==true){
+                $return_amount_usd=Helpers::convertTo($res_data->history[0]->location->currency->code, str_replace("-", "", $res['pay_now']));
+                $tresponse=$this->authorizeTransactionByID($db->transaction_id);
+                $t_response=json_decode(json_encode($tresponse->getTransaction()));
+                
+                $refund=$this->authorizeRefundTransaction($db->transaction_id, $return_amount_usd, $t_response->payment->creditCard->cardNumber, $t_response->payment->creditCard->expirationDate);
+                $response=json_decode(json_encode($refund));
+                $array=['status_code'=>$response->messages->message[0]->code, 'text'=>$response->messages->message[0]->text];
+            }
             
-            $refund=$this->authorizeRefundTransaction($db->transaction_id, $return_amount_usd, $t_response->payment->creditCard->cardNumber, $t_response->payment->creditCard->expirationDate);
-            $response=json_decode(json_encode($refund));
-            $array=['status_code'=>$response->messages->message[0]->code, 'text'=>$response->messages->message[0]->text];
+            $data['items'][0]['type']=$dates->type_type;
+            $data['items'][0]['from_date']=$res['from'];
+            $data['items'][0]['to_date']=$res['to'];
+            $data['items'][0]['number_of_spots']=$dates->number_of_units;
+            $data['items'][0]['number_of_rooms']=$res['room'];
+            $data['items'][0]['guests_in_rooms']=$dates->number_of_guests;
+            $data['items'][0]['guest_names']=$dates->guest_names;
+            $data['items'][0]['type_id']=$dates->type_id;
+            $data['location_id']=$db->location_id;
+            $data['reserved_by']=$res_data->reserved_by;
+            $data['reserved_for']=$res['reserved_for'];
+            $data['email']=$user->email;
+            $data['phone']=$user->phone;
+
+            foreach($res_data->history[0]->extra_fields as $e){
+                $data[$e->name]=$e->value;
+            }
+
+            $res_update=ApiHelper::updateReservation($data, $request->id);
+            if(!empty($res_update->updated_at)){
+                $array['reservation']=$res_update;
+                Reservation::where('reservation_number', $request->id)->update([
+                    'total_price'=>$paid,
+                    'check_in'=>$res['from'],
+                    'check_out'=>$res['to'],
+                    'transaction_id'=>$db->transaction_id,
+                    'paid'=>$paid,
+                    'paid_usd'=>$usd_amount+ $db->paid_usd
+                ]);
+
+                $emailData = [
+                    'action'=>'update',
+                    'transaction_id'=>$db->transaction_id,
+                    'reservation_number'=>$db->reservation_number,
+                    'sub_total'=>$res['sub_total'],
+                    'paid'=>$paid,
+                    'email'=>$user->email,
+                    'name'=>$res['reserved_for'],
+                    'phone'=>$user->phone
+                ];
+
+                if((float)$res['pay_now'] >0)
+                    $res['pay_now']=$paid;
+                Session::put('reservation_update', $res);
+
+                Mail::to(env('KP_EMAIL'))
+                ->cc($user->email)
+                ->send(new \App\Mail\ConfirmReservation($emailData, $res_data->history[0]->location));
+
+                $array['status_code']=200;
+                $array['message']='Reservation updated successfully!';
+                Session::forget('reservation_update');
+            }
+            return $array;
+        }catch(\Exception $e){
+            Log::info('Error in updating reservation: '.$request->id.' Error Msg: '.$e->getMessage().' on Line: '.$e->getLine());
         }
-        
-        $data['items'][0]['type']=$dates->type_type;
-        $data['items'][0]['from_date']=$res['from'];
-        $data['items'][0]['to_date']=$res['to'];
-        $data['items'][0]['number_of_spots']=$dates->number_of_units;
-        $data['items'][0]['number_of_rooms']=$res['room'];
-        $data['items'][0]['guests_in_rooms']=$dates->number_of_guests;
-        $data['items'][0]['guest_names']=$dates->guest_names;
-        $data['items'][0]['type_id']=$dates->type_id;
-        $data['location_id']=$db->location_id;
-        $data['reserved_by']=$res_data->reserved_by;
-        $data['reserved_for']=$res['reserved_for'];
-        $data['email']=$user->email;
-        $data['phone']=$user->phone;
-
-        foreach($res_data->history[0]->extra_fields as $e){
-            $data[$e->name]=$e->value;
-        }
-
-        $res_update=ApiHelper::updateReservation($data, $request->id);
-        if(!empty($res_update->updated_at)){
-            $array['reservation']=$res_update;
-            Reservation::where('reservation_number', $request->id)->update([
-                'total_price'=>$paid,
-                'check_in'=>$res['from'],
-                'check_out'=>$res['to'],
-                'transaction_id'=>$db->transaction_id,
-                'paid'=>$paid,
-                'paid_usd'=>$usd_amount+ $db->paid_usd
-            ]);
-
-            $emailData = [
-                'action'=>'update',
-                'transaction_id'=>$db->transaction_id,
-                'reservation_number'=>$db->reservation_number,
-                'sub_total'=>$res['sub_total'],
-                'paid'=>$paid,
-                'email'=>$user->email,
-                'name'=>$res['reserved_for'],
-                'phone'=>$user->phone
-            ];
-
-            if((float)$res['pay_now'] >0)
-                $res['pay_now']=$paid;
-            Session::put('reservation_update', $res);
-
-            Mail::to(env('KP_EMAIL'))
-            ->cc($user->email)
-            ->send(new \App\Mail\ConfirmReservation($emailData, $res_data->history[0]->location));
-
-            $array['status_code']=200;
-            $array['message']='Reservation updated successfully!';
-            Session::forget('reservation_update');
-        }
-        return $array;
     }
     public function thankyou(){
         return view('reservation/thankyou');
