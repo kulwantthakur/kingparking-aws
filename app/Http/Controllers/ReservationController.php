@@ -713,7 +713,8 @@ class ReservationController extends Controller
                     'paid'=>$paid,
                     'email'=>$user->email,
                     'name'=>$res['reserved_for'],
-                    'phone'=>$user->phone
+                    'phone'=>$user->phone,
+                    'pay_now' => $res['pay_now']
                 ];
 
                 if((float)$res['pay_now'] >0)
