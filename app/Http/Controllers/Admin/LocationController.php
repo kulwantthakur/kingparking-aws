@@ -13,7 +13,8 @@ class LocationController extends Controller
 {
 
     public function index(){
-        $data=Location::orderBy('api_location')->paginate(20);
+        $data=Location::orderBy('name')->get();
+        $data=$data->sortBy('api_location');
         return view('admin.locations.index', compact('data'));
     }
 

@@ -87,8 +87,7 @@
 								@endforeach
 							</tbody>
 						</table>
-						
-						{{ $data->render("pagination::default") }}
+					
 					</div>
 				</div>
 			</div>
