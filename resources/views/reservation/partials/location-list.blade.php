@@ -103,7 +103,7 @@
 
         $loc=\App\Models\Location::where('location_id', $d->location->id)
         ->first();
-        if($loc && $loc->cruise != $cruise){
+        if($loc && $loc?->cruise != $cruise){
             continue;
         }
 
@@ -121,7 +121,7 @@
         $type= empty(Request::get('type'))===true ? 'parking': Request::get('type');
         if(($type=="parking" && @$d->cost->reservation->parking_sold_out) 
         || ($type=="room" && @$d->cost->reservation->room_sold_out) 
-        || $d->?location?->id==45
+        || $d?->location?->id==45
         || $loc?->sold_out
         ){
             $sold_out=1;
