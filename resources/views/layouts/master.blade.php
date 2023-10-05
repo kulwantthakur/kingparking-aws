@@ -33,7 +33,8 @@
       gtag('config', 'AW-2381920186');
       gtag('config', 'G-LC563RVXJS');
     </script>
-    <!-- Google Tag Manager sent by Ariel -->
+    <!-- Google Tag Manager -->
+
 
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

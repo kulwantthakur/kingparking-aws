@@ -57,13 +57,24 @@
 <!-- Event snippet for 12/23 sale conversion page -->
 @if(!empty($data))
 <script>
+  // gtag('event', 'conversion', {
+  //     'send_to': 'AW-10845400454/jdHQCLumxbADEIbbvrMo',
+  //     'value': 1.0,
+  //     'currency': 'USD',
+  //     'transaction_id': '{{ $data->reservation_number }}'
+  // });
+</script>
+
+<!-- Event snippet for Confirm Booking conversion page -->
+<script>
   gtag('event', 'conversion', {
-      'send_to': 'AW-10845400454/jdHQCLumxbADEIbbvrMo',
+      'send_to': 'AW-10829904137/Q8HjCJqx_-gYEInyjKwo',
       'value': 1.0,
       'currency': 'USD',
       'transaction_id': '{{ $data->reservation_number }}'
   });
 </script>
+
 @endif
 </body>
 </html>
