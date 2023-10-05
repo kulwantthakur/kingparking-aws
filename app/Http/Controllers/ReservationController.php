@@ -427,7 +427,12 @@ class ReservationController extends Controller
                         Session::forget('reservation');
                         Session::flash('reservation_success', 'Reservation Successful!');
                         //return redirect()->route('thankyou')->with(['data' => $data]);
-                        return view('reservation/thankyou', compact('data'));
+                        $reservation_number = $data->reservation_number;
+                        $data=[];
+                        $data['reservation_number'] = $reservation_number;
+                        $data['email'] = $email;
+                        $data['phone'] = $phone;
+                        return view('reservation/thankyou', $data);
                 }else{
                     Session::flash('msg', ['error', 'Something went wrong, try again!']);
                     return back()->withInput();

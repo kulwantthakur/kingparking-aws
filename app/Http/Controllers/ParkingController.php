@@ -222,8 +222,11 @@ class ParkingController extends Controller
                 Session::forget('booking');
                 Session::flash('reservation_success', 'Reservation Successful!');
                 //return redirect()->route('thankyou')->with(['data' => $data]);
+                $data=[];
+                $data['email'] = $email;
+                $data['phone'] = $phone;
                 $data['reservation_number'] = $reservation_number;
-                return view('reservation/thankyou', collect($data));
+                return view('reservation/thankyou', $data);
                 
             }else{
                 Log::info('user_id: '.$user_id.', location_id: '.$res['location']->id);

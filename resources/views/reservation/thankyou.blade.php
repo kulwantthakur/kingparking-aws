@@ -40,8 +40,8 @@
   <div class="col-md-8 dvinner">
     <img width="200" src="{{ asset('assets/images/logo/logo_blue1.jpeg') }}">
     <h1 style="font-size: 50px; font-weight: bold;"><i style="color: green;" class="fa fa-check-circle"></i> Thank you!</h1>
-    @if(!empty($data))
-      <h3>Reservation Number: {{ $data->reservation_number }}</h3>
+    @if(!empty($reservation_number))
+      <h3>Reservation Number: {{ $reservation_number }}</h3>
       <p style="font-size: 18px; margin-top: 40px;">
       Your reservation is successful! Please <a href="{{ url('') }}">click here</a> to continue to the website.</p>
     @else
@@ -55,13 +55,13 @@
 </div>
 <div class="empty"></div>
 <!-- Event snippet for 12/23 sale conversion page -->
-@if(!empty($data))
+@if(!empty($reservation_number))
 <script>
   // gtag('event', 'conversion', {
   //     'send_to': 'AW-10845400454/jdHQCLumxbADEIbbvrMo',
   //     'value': 1.0,
   //     'currency': 'USD',
-  //     'transaction_id': '{{ $data->reservation_number }}'
+  //     'transaction_id': ''
   // });
 </script>
 
@@ -71,8 +71,15 @@
       'send_to': 'AW-10829904137/Q8HjCJqx_-gYEInyjKwo',
       'value': 1.0,
       'currency': 'USD',
-      'transaction_id': '{{ $data->reservation_number }}'
+      'transaction_id': '{{ $reservation_number }}'
   });
+
+  // Implement
+  gtag('set', 'user_data', {
+  "email": {{ $email }},
+  "phone_number": {{ $phone }}
+  });
+
 </script>
 
 @endif
