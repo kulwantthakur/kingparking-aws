@@ -39,20 +39,7 @@ class getLocations extends Command
      * @return int
      */
     public function handle()
-    {        
-        // // The base URL of the API
-        // $baseUrl = 'http://api.reservationslab.com/api/v1/locations?page=';
-        // // Start with the first page
-        // $page = 1;
-        // do {
-        //     // Make an HTTP request to the API for the current page
-        //     $response = Http::get($baseUrl . $page);
-        //     // Handle the data on the current page
-        //     $data = $response->json();
-        //     $page++;
-        //     // Check if there is a next page
-        // } while ($data['next'] !== null);
-
+    {
         $locations=ApiHelper::allLocations();
         foreach($locations as $loc){
             $photo=url('assets/images/logo/logo_blue.jfif');

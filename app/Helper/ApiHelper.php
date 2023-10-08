@@ -130,9 +130,13 @@ class ApiHelper{
             $guest_array=Helpers::guestsArray($rooms, $guests);
             $test_locations=[34, 126, 194, 195, 196];
             $own_locations=[97, 117, 189, 102, 115, 45, 242];
+            $flat_commission_locations = [218, 50 , 59 , 67 , 214, 203, 201, 200, 199, 149, 147, 239, 276];
+            // Merge arrays into one
+            $hideLocations = array_merge($test_locations, $own_locations, $flat_commission_locations);
+            
             foreach($list as $l){
-                //skip own and testing locations
-                if((in_array($l->id, $test_locations) && env('APP_ENV')=="production") || in_array($l->id, $own_locations)){
+                //skip own, fixed commission and testing locations
+                if((in_array($l->id, $hideLocations) && env('APP_ENV')=="production")){
                     continue;
                 }
                 //get type
