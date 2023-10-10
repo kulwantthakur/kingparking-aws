@@ -21,15 +21,15 @@
                         }*/
                         $review_count=$reviews=Helpers::getReviews($d->id)->count();
                         ?>
-                        @if($review_count)
+                        @if($review_count>0)
                         <a href="javascript:void(0)" onclick="openReviewModal({{ $d->id  }})">
                             <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
                             <span> ({{ $review_count }})</span>
                         </a>
                         @else
                         <a href="javascript:void(0)" onclick="javascript:void(0)">
-                            <i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i>
-                            <span> ({{ $review_count }})</span>
+                            {{-- <i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i>
+                            <span> ({{ $review_count }})</span> --}}
                         </a>
                         @endif
                     </div>
@@ -154,15 +154,15 @@
                                 }*/
                                 $review_count=$reviews=Helpers::getReviews($d->location->id)->count();
                                 ?>
-                                @if($review_count)
+                                @if($review_count>0)
                                 <a href="javascript:void(0)" onclick="openReviewModal({{ $d->location->id  }})">
                                     <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
                                     <span> ({{ $review_count }})</span>
                                 </a>
                                 @else
                                 <a href="javascript:void(0)" onclick="javascript:void(0)">
-                                    <i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i>
-                                    <span> ({{ $review_count }})</span>
+                                    {{-- <i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i>
+                                    <span> ({{ $review_count }})</span> --}}
                                 </a>
                                 @endif
                             </div>
