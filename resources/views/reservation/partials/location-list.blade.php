@@ -175,9 +175,11 @@
                         </div>
                         <div class="hotel-desc padd-l-5">
                             <b>Type:</b> {{ $d->type_name }}<br>
-                            {{-- @if(!empty($d->location->shuttle_info_details))
-                            <b>Shuttle Available</b><br>
-                            @endif --}}
+                            @if($loc->shuttle_available)
+                                <b class="text-success">Free Shuttle</b><br>
+                            @else
+                                <b class="text-danger">No Shuttle</b><br>
+                            @endif
                             <p>
                                 <?php 
                                 /*$loc=App\Models\Location::where('location_id', $d->location->id)->first();
