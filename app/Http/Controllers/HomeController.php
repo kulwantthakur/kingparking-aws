@@ -51,7 +51,7 @@ class HomeController extends Controller
     public function airport($slug){
         try {
             Log::info('Slug Landing Url: '.url()->full());
-            $airport=Airport::where('slug', $slug)->first();
+            $airport=Airport::where('slug', $slug)->firstOrFail();
             $cruise=0; $title=''; $description='';
             if($airport){
                 $cruise=$airport->cruise;
