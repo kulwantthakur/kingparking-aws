@@ -15,7 +15,7 @@
 						<a href="{{ url('reservation/parking')."?".request()->getQueryString(); }}">
 						<div class="select_type_button">
 							<div class="price pull-left">
-									{{ Helpers::getCurrency('USD')."".$location->price }}
+									{{ Helpers::getCurrency($location->currency_code)."".$location->price }}
 									<br>
 									PER DAY
 							</div>
