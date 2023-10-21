@@ -118,8 +118,12 @@ class cronJobController extends Controller
                         'latitude'=>$item->latitude,
                         'city'=>$item->city,
                         'country'=>$item->country->name,
-                        'image'=>$photo
+                        'image'=>$photo,
+                        'currency_code' => $item->currency->code
                     ]);
+                }else{
+                    $location->currency_code = $item->currency->code;
+                    $location->save();
                 }
             }
 

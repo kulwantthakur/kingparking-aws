@@ -77,7 +77,7 @@
                 <div class="room-book-box" onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'summary', 0)" id="{{ $d->id }}">
                     <div class="price">
                         @if(!empty($d->price))
-                        <h5>${{ $d->price }}/Per Day</h5>
+                        <h5>{{ Helpers::getCurrency($d->currency_code).$d->price }}/Per Day</h5>
                         @endif
                     </div>
                     <div class="book">
@@ -239,7 +239,7 @@
                         <div class="room-book-box" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'summary', 1)" id="{{ $d->location->id }}">
                             <div class="price">
                                 @if(!empty($d->cost->rates))
-                                <h5>${{ $d->cost->rates[0]->price }}/Per Day</h5>
+                                <h5>{{ Helpers::getCurrency($loc->currency_code).$d->cost->rates[0]->price }}/Per Day</h5>
                                 @endif
                             </div>
                             <div class="book">

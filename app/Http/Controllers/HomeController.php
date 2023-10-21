@@ -75,7 +75,6 @@ class HomeController extends Controller
             }
             //$data = Location::where('airport_id', $airport->id)->get();
             
-            
             if(isset($api_locations->status_code)){
                 Session::flash('msg', ['error', $api_locations->message]);
                 if(!empty($api_locations->errors)){
@@ -84,7 +83,7 @@ class HomeController extends Controller
                 $api_locations=[];
                 return back();
             }
-        
+
         $data['title']=$title;
         $data['description']=$description;
         $data['api_locations']=$api_locations;
