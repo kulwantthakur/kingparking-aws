@@ -141,6 +141,10 @@ class Helpers{
         ->orderByDesc('review_date')->get();
         return $reviews;
     }
-    
+
+    // Common function to create DateTime
+    public static function createDateTime($date, $time) {
+        return Carbon::createFromFormat('m-d-Y H:i', $date . ' ' . $time)->format('Y-m-d H:i:s');
+    }
     
 }

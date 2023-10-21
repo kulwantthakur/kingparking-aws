@@ -28,12 +28,13 @@ class ReservationController extends Controller
     public function reservation(Request $request)
     {
         Log::info('Index page Url: '.url()->full());
-        $airport_id=$request->location;
-        $spots=$request->spots;
-        $room=$request->room;
-        $guests=$request->guests;
-        $price=$request->price;
-        $reservation_type=$request->type==""? 'parking':$request->type;
+        $airport_id = $request->input('location', 2);
+        $spots = $request->input('spots', 1);
+        $room = $request->input('room', 1);
+        $guests = $request->input('guests', 1);
+        $price = $request->input('price', 0);
+        $reservation_type = $request->filled('type') ? $request->input('type') : 'parking';
+
 
         $cruise=0;
         if($request->has('cruise') && $request->cruise !=""){
@@ -42,20 +43,40 @@ class ReservationController extends Controller
         $airports=Airport::where('cruise', $cruise)->orderBy('name')->get();
         $airport=Airport::where('id', $airport_id)->first();
         
-        //for date picker to select on load
-        $min = (date('i') < 30) ? '30':'00';
-        //api requirement
-        $check_in_time = date('H').':'.$min;
-        $check_out_time = date('H:i', strtotime( '+1 hour', strtotime($check_in_time)));
+        // Need to remove
+        // //for date picker to select on load
+        // $min = (date('i') < 30) ? '30':'00';
+        // //api requirement
+        // $check_in_time = date('H').':'.$min;
+        // $check_out_time = date('H:i', strtotime( '+1 hour', strtotime($check_in_time)));
 
-        if($reservation_type!="room"){
-            $from=$request->check_in.' '.$check_in_time;
-            $to=$request->check_out.' '.$check_out_time;
-            $from=Carbon::createFromFormat('m-d-Y H:i', $from)->format('Y-m-d H:i:s');
-            $to=Carbon::createFromFormat('m-d-Y H:i', $to)->format('Y-m-d H:i:s');
-        }else{
-            $from=Carbon::createFromFormat('m-d-Y H:i', $request->check_in." "."00:00")->format('Y-m-d H:i:s');
-            $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out." "."00:30")->format('Y-m-d H:i:s');
+        // if($reservation_type!="room"){
+        //     $from=$request->check_in.' '.$check_in_time;
+        //     $to=$request->check_out.' '.$check_out_time;
+        //     $from=Carbon::createFromFormat('m-d-Y H:i', $from)->format('Y-m-d H:i:s');
+        //     $to=Carbon::createFromFormat('m-d-Y H:i', $to)->format('Y-m-d H:i:s');
+        // }else{
+        //     $from=Carbon::createFromFormat('m-d-Y H:i', $request->check_in." "."00:00")->format('Y-m-d H:i:s');
+        //     $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out." "."00:30")->format('Y-m-d H:i:s');
+        // }
+
+        // For date picker to select on load
+        $min = (date('i') < 30) ? '30' : '00';
+        $check_in_time = date('H') . ':' . $min;
+
+        // Calculate check-out time
+        $check_out_time = date('H:i', strtotime('+1 hour', strtotime($check_in_time)));
+
+        // Get 'check_in' and 'check_out' from the request with defaults if not provided
+        $check_in = $request->input('check_in', date('m-d-Y'));
+        $check_out = $request->input('check_out', date('m-d-Y'));
+
+        if ($reservation_type !== "room") {
+            $from = Helpers::createDateTime($check_in, $check_in_time);
+            $to = Helpers::createDateTime($check_out, $check_out_time);
+        } else {
+            $from = Helpers::createDateTime($check_in, '00:00');
+            $to = Helpers::createDateTime($check_out, '00:30');
         }
 
         $data['api_locations']=[];
