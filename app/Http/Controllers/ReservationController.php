@@ -345,7 +345,8 @@ class ReservationController extends Controller
                 $charge_response=$this->chargeCustomer($user, $usd_amount, $reservation->id);
                 $transaction_id=Session::get('transaction_id');
                 if($charge_response!=""){
-                    $data=['user'=>$user, 'msg'=>$charge_response];
+                    $location = Location::where('location_id', $location->id)->first();
+                    $data=['user'=>$user, 'msg'=>$charge_response, 'location'=>$location];
                     Mail::to(env('KP_EMAIL'))
                     ->cc($email)
                     ->send(new \App\Mail\PaymentFailed($data));

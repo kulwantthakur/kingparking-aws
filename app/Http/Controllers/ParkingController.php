@@ -43,7 +43,7 @@ class ParkingController extends Controller
         $data['number_of_days']=$daysDifference;
         $data['spots'] = $request->spots;
         $data['sub_total']=$daysDifference * $location->price * $request->spots;
-        $data['grand_total']= (float)$data['sub_total'] + Helpers::getServiceFee("USD");
+        $data['grand_total']= (float)$data['sub_total'] + Helpers::getServiceFee($location->currency_code);
         $data['location']=$location;
         Session::put('booking', $data);
         return view('reservation.parking-summary', $data);
@@ -170,7 +170,7 @@ class ParkingController extends Controller
                 $charge_response=$this->chargeCustomer($user, $usd_amount, $reservation->id);
                 $transaction_id=Session::get('transaction_id');
                 if($charge_response!=""){
-                    $data=['user'=>$user, 'msg'=>$charge_response];
+                    $data=['user'=>$user, 'msg'=>$charge_response, 'location'=>$res['location']];
                     Mail::to(env('KP_EMAIL'))
                     ->cc($email)
                     ->send(new \App\Mail\PaymentFailed($data));
