@@ -70,7 +70,7 @@
 										Minimum booking days: <b>{{ $location->minimum_booking_days }} days</b>
 									</div> --}}
 
-									@if($res['type']=="parking")
+									{{-- @if($res['type']=="parking")
 										<div class="padd-bot-10">
 											<i class="fa fa-map-marker"></i>
 											Spots: <b>{{ $res['spots'] }}</b>
@@ -82,7 +82,7 @@
 											<i class="fa fa-users"></i>
 											Guests in rooms: <b>{{ $res['guests'] }}</b>
 										</div>
-									@endif
+									@endif --}}
 
 									@if($location->directions)
 									<div class="padd-bot-10">

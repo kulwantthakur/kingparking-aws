@@ -43,22 +43,6 @@ class ReservationController extends Controller
         $airports=Airport::where('cruise', $cruise)->orderBy('name')->get();
         $airport=Airport::where('id', $airport_id)->first();
         
-        // Need to remove
-        // //for date picker to select on load
-        // $min = (date('i') < 30) ? '30':'00';
-        // //api requirement
-        // $check_in_time = date('H').':'.$min;
-        // $check_out_time = date('H:i', strtotime( '+1 hour', strtotime($check_in_time)));
-
-        // if($reservation_type!="room"){
-        //     $from=$request->check_in.' '.$check_in_time;
-        //     $to=$request->check_out.' '.$check_out_time;
-        //     $from=Carbon::createFromFormat('m-d-Y H:i', $from)->format('Y-m-d H:i:s');
-        //     $to=Carbon::createFromFormat('m-d-Y H:i', $to)->format('Y-m-d H:i:s');
-        // }else{
-        //     $from=Carbon::createFromFormat('m-d-Y H:i', $request->check_in." "."00:00")->format('Y-m-d H:i:s');
-        //     $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out." "."00:30")->format('Y-m-d H:i:s');
-        // }
 
         // For date picker to select on load
         $min = (date('i') < 30) ? '30' : '00';
@@ -112,7 +96,7 @@ class ReservationController extends Controller
         Log::info('detail page Url: '.url()->full());
         $location_id=$request->location;
         $location=ApiHelper::locationById($location_id);
-        $spots=$request->spots;
+        $spots=1;
         $room=$request->room;
         $guests=$request->guests;
         $reservation_type=$request->type;

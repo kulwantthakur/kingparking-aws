@@ -36,7 +36,7 @@
 				</div>
 			</div>
 			
-			@if(Request::get('type')!="room")
+			{{-- @if(Request::get('type')!="room")
 			<div class="col-md-2 col-sm-6 col-xs-3">
 				<div class="form-gp">
 					<label>Spots</label>
@@ -66,7 +66,7 @@
 					@endfor
 				</select>
 			</div>
-			@endif
+			@endif --}}
 			
 			<input type="hidden" name="cruise" value="{{ Request::get('cruise')=="" ? 0:Request::get('cruise') }}">
 			<input type="hidden" name="type" id="type" value="{{ Request::get('type')==""? "parking" : Request::get('type') }}">

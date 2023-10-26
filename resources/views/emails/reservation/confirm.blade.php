@@ -23,11 +23,6 @@ if($data['action']=="create"){
 	<p><b>Parking Lot: </b> {{ $location->name  }} </p>
 	<p><b>Location: </b> {{ $location->address.', '.$location->city.', '.$location->state->name.', '.$location->zip_code.', '.$location->country->name  }} </p>
 	<p><b><span style="text-transform: capitalize;">{{ $res['type'] }}</span> Type:</b> {{ $res['type_name'] }}</p>
-	@if($res['type']=="parking")
-	<p><b>Number of parking spaces:</b> {{ $res['spots'] }} </p>
-	@else
-	<p><b>Number of rooms:</b> {{ $res['room'] }} </p>
-	@endif
 	<p><b>Number of booking days:</b> {{ $res['number_of_days'] }} days</p>
 	<p><b>Payment Transaction ID: </b> {{ $data['transaction_id'] }}</p>
 	<p><b>Check in: </b> {{ Helpers::getStringDate($res['from'], 'Y-m-d H:i:s', 'd M Y h:i a') }}</p>
