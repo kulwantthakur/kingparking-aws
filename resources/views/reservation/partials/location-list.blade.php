@@ -44,7 +44,7 @@
 
                 <div class="hotel-desc padd-l-5">
                     <b>Type:</b> Parking<br>
-                    <b>Shuttle Available</b><br>
+                    <b class="text-success">Free Shuttle</b><br>
                     <p>
                         <?php 
                         /*$loc=App\Models\Location::where('location_id', $d->id)->first();
