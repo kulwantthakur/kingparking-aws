@@ -41,8 +41,8 @@ class ParkingController extends Controller
         $data['from']=$from;
         $data['to']=$to;
         $data['number_of_days']=$daysDifference;
-        $data['spots'] = $request->spots;
-        $data['sub_total']=$daysDifference * $location->price * $request->spots;
+        $data['spots'] = 1;
+        $data['sub_total']=$daysDifference * $location->price * 1;
         $data['grand_total']= (float)$data['sub_total'] + Helpers::getServiceFee($location->currency_code);
         $data['location']=$location;
         Session::put('booking', $data);
@@ -349,7 +349,7 @@ class ParkingController extends Controller
         $from=$new_checkin;
         $to=Carbon::createFromFormat('m-d-Y H:i a', $request->check_out)->format('Y-m-d H:i:s');
 
-        $spots= empty($res->spots)==true ? 1:$res->spots;
+        $spots= 1;
         $response=$this->authorizeTransactionByID($res->transaction_id);
         $auth_res=json_decode(json_encode($response->getTransaction()));
         $card_number=$auth_res->payment->creditCard->cardNumber;

@@ -74,7 +74,7 @@
                   </select>
                 </div>
 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-md-3 col-sm-12 search-col-padding">
                   <label>Check in</label>
                   <div class="input-group">
                     <input type="text" required="required" name="check_in" autocomplete="off" class="form-control" id="parking_check_in" placeholder="MM/DD/YYYY">
@@ -82,7 +82,7 @@
                   </div>
                 </div>
 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-md-3 col-sm-12 search-col-padding">
                   <label>Check out</label>
                   <div class="input-group">
                     <input type="text" required="required" name="check_out" autocomplete="off" class="form-control" id="parking_check_out" placeholder="MM/DD/YYYY">
@@ -90,7 +90,7 @@
                   </div>
                 </div>
 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                {{-- <div class="col-md-2 col-sm-12 search-col-padding">
                   <label>Spots</label><br>
                   <select class="selectpicker" name="spots">
                     <option value="1">1</option>
@@ -99,7 +99,8 @@
                     <option value="4">4</option>
                     <option value="5">5</option>
                   </select>
-                </div>
+                </div> --}}
+
                 <input type="hidden" name="cruise" value="0">
                 <input type="hidden" name="type" value="parking">
                 
@@ -125,7 +126,7 @@
                   </select>
                 </div>
 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-md-3 col-sm-12 search-col-padding">
                   <label>Check in</label>
                   <div class="input-group">
                     <input type="text" required="required" name="check_in" autocomplete="off" class="form-control" id="cruise_check_in" placeholder="MM/DD/YYYY">
@@ -133,7 +134,7 @@
                   </div>
                 </div>
 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-md-3 col-sm-12 search-col-padding">
                   <label>Check out</label>
                   <div class="input-group">
                     <input type="text" required="required" name="check_out" autocomplete="off" class="form-control" id="cruise_check_out" placeholder="MM/DD/YYYY">
@@ -141,7 +142,7 @@
                   </div>
                 </div>
 
-                <div class="col-md-2 col-sm-3 search-col-padding">
+                {{-- <div class="col-md-2 col-sm-3 search-col-padding">
                   <label>Spots</label><br>
                   <select class="selectpicker" name="spots">
                     <option value="1">1</option>
@@ -150,7 +151,8 @@
                     <option value="4">4</option>
                     <option value="5">5</option>
                   </select>
-                </div>
+                </div> --}}
+
                 <input type="hidden" name="cruise" value="1">
                 <input type="hidden" name="type" value="parking">
                 

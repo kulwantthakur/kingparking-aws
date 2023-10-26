@@ -31,10 +31,10 @@ $sold_out=0;
 								<h4 class="text-blue">KING PARKING - {{ $location->name }}</h4>
 								<p><b><i class="fa fa-map-marker"></i> {{ $location->address }}</b></p>
 								
-								<div class="padd-bot-10">
+								{{-- <div class="padd-bot-10">
 									<i class="fa fa-map-marker"></i>
 									Spots: <b>{{ Request::get('spots') }}</b>
-								</div>
+								</div> --}}
 								
 							</div>
 							<div class="clearfix visible-sm-block"></div>
@@ -333,7 +333,7 @@ $sold_out=0;
 				return false;
 			}
 			$("#continue").attr('disabled', true);
-			var link=base_url+'/reservation/update-datetime?location='+{{ Request::get('location') }}+'&spots='+{{ Request::get('spots') }}+'&check_in='+check_in+'&check_out='+check_out;
+			var link=base_url+'/reservation/update-datetime?location='+{{ Request::get('location') }}+'&check_in='+check_in+'&check_out='+check_out;
 			window.location.href=link;
 		}
 	});
