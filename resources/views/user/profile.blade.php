@@ -46,7 +46,7 @@
 								<div class="field-entry">
 									<div class="col-md-9 col-sm-8 col-xs-12 clear-padding">
 										<p><i class="fa fa-map-marker"></i>
-											{{ @$d->location->name }}
+											{{ @$location->name }}
 										</p>
 									</div>
 									<div class="col-md-3 col-sm-4 col-xs-12">
@@ -139,14 +139,17 @@
 							<h3>All Bookings</h3><hr>
 							@foreach($data[0]->reservation as $d)
 							<div class="item-entry">
-								<span>Reservation #: {{ $d->reservation_number }}</span>
+							<span>Reservation #: {{ $d->reservation_number }}</span>
+							@php
+							$location = \App\Models\Location::where('id', $d->location_id)->first();
+							@endphp
 								<div class="item-content">
 									<div class="item-body">
 										<div class="col-md-2 col-sm-2 clear-padding text-center">
-											<img src="{{ @$d->location->image }}" alt="image">
+											<img src="{{ @$location->image }}" alt="{{ @$location->name }}">
 										</div>
 										<div class="col-md-4 col-sm-4">
-											<h4>{{ @$d->location->name }} 
+											<h4>{{ @$location->name }} 
 												{{-- <i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i> --}}
 											</h4>
 											<p>Check In: {{ Helpers::getStringDate($d->check_in) }} </p>
