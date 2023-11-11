@@ -175,9 +175,9 @@
                         </div>
                         <div class="hotel-desc padd-l-5">
                             <b>Type:</b> {{ $d->type_name }}<br>
-                            @if($loc->shuttle_available===1)
+                            @if($loc->shuttle_available==="1")
                                 <b class="text-success">Free Shuttle</b><br>
-                            @elseif ($loc->shuttle_available===2)
+                            @elseif ($loc->shuttle_available==="2")
                                 <b class="text-success">Shuttle Available</b><br>
                             @else
                                 <b class="text-danger">No Shuttle</b><br>
