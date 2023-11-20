@@ -103,7 +103,7 @@
 
         $loc=\App\Models\Location::where('location_id', $d->location->id)
         ->first();
-        if($loc && $loc->cruise != $cruise){
+        if(($loc && $loc->cruise != $cruise) || is_null($loc)){
             continue;
         }
 
