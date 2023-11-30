@@ -23,7 +23,8 @@ class ApiHelper{
                 $res_lab_key=env('RESERVATION_LAB_KEY');
             $response = Http::post('https://api.reservationslab.com/v1/authenticate', [
                 'key' => $res_lab_key,
-                'domain' => env('RESERVATION_LAB_DOMAIN')
+                'domain' => env('RESERVATION_LAB_DOMAIN'),
+                'send_from' => 'kingparking'
             ]);
             
             $token=$response->object()->token;
