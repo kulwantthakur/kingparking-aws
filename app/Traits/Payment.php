@@ -10,7 +10,7 @@ use net\authorize\api\controller as AnetController;
 trait Payment{
     
     public function merchantAuth(){
-        if(env('APP_ENV')=="local"){
+        if(app()->environment()==="local"){
             $login_id=env('AUTHORIZE_PAYMENT_API_LOGIN_ID_SANDBOX');
             $trans_key=env('AUTHORIZE_PAYMENT_TRANSACTION_KEY_SANDBOX');
         }else{
@@ -23,7 +23,7 @@ trait Payment{
         return $merchantAuthentication;
     }
     public function getEnv(){
-        if(env('APP_ENV')=="local")
+        if(app()->environment()==="local")
             return \net\authorize\api\constants\ANetEnvironment::SANDBOX;
         else
             return \net\authorize\api\constants\ANetEnvironment::PRODUCTION;

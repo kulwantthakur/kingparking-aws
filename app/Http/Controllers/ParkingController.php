@@ -187,7 +187,7 @@ class ParkingController extends Controller
             //charge customer end
             
             $reservation_number="RKP".$reservation->id;
-            if($transaction_id !=0 || env('APP_ENV')=="local"){
+            if($transaction_id !=0 || app()->environment()==="local"){
                 Helpers::generateQRCode($reservation_number);
                 $res_type='parking';
 

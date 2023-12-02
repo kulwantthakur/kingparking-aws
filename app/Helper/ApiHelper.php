@@ -17,7 +17,7 @@ class ApiHelper{
         if(!empty($ss->api_token) && $ss->api_token_expiry > now()->format('Y-m-d H:i')){
             $token=$ss->api_token;
         }else{
-            if(env('APP_ENV')=="local")
+            if(app()->environment()==="local")
                 $res_lab_key=env('RESERVATION_LAB_KEY_TEST');
             else
                 $res_lab_key=env('RESERVATION_LAB_KEY');
@@ -38,7 +38,7 @@ class ApiHelper{
         // if(Cookie::has('api_token')){
         //     $token=Cookie::get('api_token');
         // }else{
-        //     if(env('APP_ENV')=="local")
+        //     if(app()->environment()=="local")
         //         $res_lab_key=env('RESERVATION_LAB_KEY_TEST');
         //     else
         //         $res_lab_key=env('RESERVATION_LAB_KEY');
@@ -140,7 +140,7 @@ class ApiHelper{
             
             foreach($list as $l){
                 //skip own, fixed commission and testing locations
-                if((in_array($l->id, $hideLocations) && env('APP_ENV')=="production")){
+                if((in_array($l->id, $hideLocations) && app()->environment()==="production")){
                     continue;
                 }
                 //get type
