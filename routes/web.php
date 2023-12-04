@@ -13,7 +13,6 @@ Route::get('migrate', function(){
 });
 Route::get('clear', function() {
   	Artisan::call('optimize:clear');
-    Artisan::call('config:cache');
   	return "cleared";
 });
 
