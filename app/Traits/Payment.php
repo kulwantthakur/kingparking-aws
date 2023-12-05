@@ -12,7 +12,7 @@ trait Payment{
     public function merchantAuth(){
         if(app()->environment()==="local"){
             $login_id=env('AUTHORIZE_PAYMENT_API_LOGIN_ID_SANDBOX');
-        $trans_key=env('AUTHORIZE_PAYMENT_TRANSACTION_KEY_SANDBOX');
+            $trans_key=env('AUTHORIZE_PAYMENT_TRANSACTION_KEY_SANDBOX');
         }else{
             $login_id=env('AUTHORIZE_PAYMENT_API_LOGIN_ID');
             $trans_key=env('AUTHORIZE_PAYMENT_TRANSACTION_KEY');

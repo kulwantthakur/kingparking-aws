@@ -58,6 +58,10 @@ class ParkingController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location']->id);
             
+            if(!$request->has('agree')){
+                return redirect()->back()->withErrors(['error'=>"You must agree to the cancellation policy!"])->withInput();
+            }
+
             //customer
             if(Auth::check()){
                 $name=Auth::user()->first_name.' '.Auth::user()->last_name;
