@@ -4276,9 +4276,9 @@ h5 {
 	overflow: hidden;
 }
 .booking-form a {
-	color: #fff !important;
+	/* color: #fff !important;
 	margin-top: 5px;
-	display: block;
+	display: block; */
 }
 .booking-form label {
 	margin-top: 15px;
@@ -7455,7 +7455,7 @@ h5 {
 	}
 }
 .text-blue{
-	color: #1d3baf;
+	color: #1d3baf !important;
 }
 .dropdown-menu>.active>a, .dropdown-menu>.active>a:focus, .dropdown-menu>.active>a:hover{
 	background-color: #1d3baf;

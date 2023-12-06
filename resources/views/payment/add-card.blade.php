@@ -39,7 +39,9 @@
         <button id="sold_out" disabled="true" style="opacity: 0.6;">SOLD OUT</button>
         @else
         <br>
-        <input required name="agree" {{ old('agree') == 'on' ? 'checked' : '' }} type="checkbox"> I agree to reservation cancellation policy<br>
+        <input required name="agree" {{ old('agree') == 'on' ? 'checked' : '' }} type="checkbox">
+        <label for="agree">I agree to reservation <a target="blank" class="text-blue" href="{{ url('terms-conditions') }}">cancellation policy</a></label>
+        <br>
         <button id="confirm_booking" type="submit">CONFIRM BOOKING <i class="fa fa-chevron-right"></i></button>
         <p id="confirm_text"></p>
         @endif
