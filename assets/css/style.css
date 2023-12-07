@@ -4275,10 +4275,10 @@ h5 {
 	padding: 0 15px 20px;
 	overflow: hidden;
 }
-.booking-form a {
-	/* color: #fff !important;
+#btn-coupon{
+	color: #fff !important;
 	margin-top: 5px;
-	display: block; */
+	display: block;
 }
 .booking-form label {
 	margin-top: 15px;

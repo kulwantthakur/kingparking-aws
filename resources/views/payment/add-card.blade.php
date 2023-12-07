@@ -38,7 +38,6 @@
         @if($sold_out==1)
         <button id="sold_out" disabled="true" style="opacity: 0.6;">SOLD OUT</button>
         @else
-        <br>
         <input required name="agree" {{ old('agree') == 'on' ? 'checked' : '' }} type="checkbox">
         <label for="agree">I agree to reservation <a target="blank" class="text-blue" href="{{ url('terms-conditions') }}">cancellation policy</a></label>
         <br>
