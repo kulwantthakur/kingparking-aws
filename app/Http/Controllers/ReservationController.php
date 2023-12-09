@@ -208,6 +208,10 @@ class ReservationController extends Controller
             Session::put('reservation', $res);
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location_id']);
+
+            if (filter_var($ipAddress, FILTER_VALIDATE_IP) === false) {
+                return redirect()->back()->withErrors(['error'=>"You are using invalid IP address"])->withInput(); 
+            }
             
             if(!$request->has('agree')){
                 return redirect()->back()->withErrors(['error'=>"You must agree to the cancellation policy!"])->withInput();
@@ -221,7 +225,7 @@ class ReservationController extends Controller
             }else {
                 $validator = Validator::make($request->all(), [
                     'name'=>'required',
-                    'email'=>'email:rfc,dns',
+                    'email'=> 'email:rfc,dns',
                     'phone'=>['required'],
                     'zip_code'=>'required'
                 ]);
