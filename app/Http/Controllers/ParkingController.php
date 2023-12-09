@@ -52,11 +52,18 @@ class ParkingController extends Controller
 
     public function confirmReservation(Request $request){
         try {
-             $res=Session::get('booking');
+            $res=Session::get('booking');
             $res['card_number']=$request->card_number;
             Session::put('booking', $res);
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location']->id);
+
+            $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
+            $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
+            if (!in_array($ipDetails['country'], ['US', 'CA'])) {
+                Log::info('Invalid IP address '. $ipAddress);
+                return redirect()->back()->withErrors(['error'=>"You are not allowed to process this request!"]);
+            }
             
             if(!$request->has('agree')){
                 return redirect()->back()->withErrors(['error'=>"You must agree to the cancellation policy!"])->withInput();
