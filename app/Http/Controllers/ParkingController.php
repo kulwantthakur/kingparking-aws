@@ -58,8 +58,8 @@ class ParkingController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location']->id);
 
-            return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput(); 
-            
+            //return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput(); 
+
             $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
             $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
             if (!in_array($ipDetails['country'], ['US', 'CA'])) {

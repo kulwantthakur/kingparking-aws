@@ -207,7 +207,7 @@ class ReservationController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location_id']);
 
-            return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput(); 
+            //return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
 
             $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
             $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
@@ -225,12 +225,17 @@ class ReservationController extends Controller
                 $email=Auth::user()->email;
                 $phone=Auth::user()->phone;
                 $user_id=Auth::user()->id;
+
+                $validator = Validator::make($request->all(), [
+                    'g-recaptcha-response' => 'required|captcha',
+                ]);
             }else {
                 $validator = Validator::make($request->all(), [
                     'name'=>'required',
                     'email'=> 'email:rfc,dns',
                     'phone'=>['required'],
-                    'zip_code'=>'required'
+                    'zip_code'=>'required',
+                    'g-recaptcha-response' => 'required|captcha',
                 ]);
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();

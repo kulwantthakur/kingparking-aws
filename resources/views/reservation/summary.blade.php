@@ -412,6 +412,7 @@
 @endsection
 
 @push('script')
+
 <script>
 	var from_time='{{ $from_time  }}';
 	var to_time='{{ $to_time  }}';
@@ -421,8 +422,14 @@
     }, 1000);
     @endif
 
+	function isCaptchaChecked()
+	{
+        return grecaptcha && grecaptcha.getResponse().length !== 0;
+    }
+
 	$('#confirm_booking').click(function(){
-		if($("#card_number").val() !="" && $("#cvc").val() !=""){
+		console.log('--->', isCaptchaChecked());
+		if($("#card_number").val() !="" && $("#cvc").val() !="" && isCaptchaChecked()){
 	    	$("#confirm_booking").css("opacity", "0.5");
 	    	$("#confirm_booking").prop('disabled', true);
 			$("#confirm_booking").text('Processing....');
