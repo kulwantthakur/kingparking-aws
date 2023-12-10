@@ -85,7 +85,7 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 	Route::get('/', 'ReservationController@reservation')->name('index');
 	Route::get('detail', 'ReservationController@reservationDetails');
 	Route::get('summary', 'ReservationController@reservationSummary');
-	Route::post('confirm', 'ReservationController@confirmReservation');
+
 	Route::get('cancel/{id}', 'ReservationController@cancelReservation');
 	Route::get('manage/{id}', 'ReservationController@manageReservation')->name('manage');
 	Route::get('manage-parking/{id}', 'ParkingController@manageReservation')->name('manage-parking');
@@ -96,11 +96,16 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 	//own location routes
 	Route::get('parking-detail', 'ParkingController@parkingDetail');
 	Route::get('parking', 'ParkingController@parkingSummary');
-	Route::post('confirm-booking', 'ParkingController@confirmReservation');
 	Route::get('update-datetime', 'ParkingController@updateDateTime');
 	Route::get('cancel-parking/{id}', 'ParkingController@cancelReservation')->name('cancel-parking');
 	Route::post('parking-availability', 'ParkingController@availability')->name('parking.availability');
 	Route::post('parking-update', 'ParkingController@update')->name('parking.update');
+	
+	//common route
+	Route::middleware('throttle:20,1')->group(function () {
+		Route::post('confirm', 'ReservationController@confirmReservation');
+		Route::post('confirm-booking', 'ParkingController@confirmReservation');
+	});
 });
 
 //bundle reservation route
