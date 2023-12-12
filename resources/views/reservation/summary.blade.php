@@ -427,15 +427,23 @@
         return grecaptcha && grecaptcha.getResponse().length !== 0;
     }
 
+	$('.re-captcha').hide();
 	$('#confirm_booking').click(function(){
-		console.log('--->', isCaptchaChecked());
-		if($("#card_number").val() !="" && $("#cvc").val() !="" && isCaptchaChecked()){
-	    	$("#confirm_booking").css("opacity", "0.5");
-	    	$("#confirm_booking").prop('disabled', true);
-			$("#confirm_booking").text('Processing....');
-			$("#confirm_text").text('Please wait, It will take a while to complete the process.');
-	    	$("#confirm_reservation").submit();
-	    }
+		if(isCaptchaChecked()){
+			if($("#card_number").val() !="" && $("#cvc").val() !=""){
+				$("#confirm_booking").css("opacity", "0.5");
+				$("#confirm_booking").prop('disabled', true);
+				$("#confirm_booking").text('Processing....');
+				$("#confirm_text").text('Please wait, It will take a while to complete the process.');
+				$("#confirm_reservation").submit();
+			}
+		}else{
+			$('.re-captcha').show();
+			setTimeout(() => {
+				$('.re-captcha').hide();
+			}, 5000);
+			return false;
+		}
 	});
 
 	function showModal(){
