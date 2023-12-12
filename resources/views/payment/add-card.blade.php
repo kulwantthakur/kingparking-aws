@@ -42,6 +42,8 @@
         <label for="agree">I agree to reservation <a target="blank" class="text-blue" href="{{ url('terms-conditions') }}">cancellation policy</a></label>
         <div class="g-recaptcha" data-sitekey="6LdMTiwpAAAAADBSLZ3MGk3iMD5ugX3kQyR3knp7"></div>
         <div class="re-captcha text-danger">Please Verify the reCaptcha and then click "Confirm Booking"</div>
+        <br>
+        <input type="hidden" value="" name="ozi_code">
         <button id="confirm_booking" type="submit">CONFIRM BOOKING <i class="fa fa-chevron-right"></i></button>
         <p id="confirm_text"></p>
         @endif

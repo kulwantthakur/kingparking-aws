@@ -70,8 +70,10 @@ class ParkingController extends Controller
             
             $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
             $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
+            
+            Log::info('2: User IP address '. $ipAddress);
+
             if (!in_array($ipDetails['country'], ['US', 'CA'])) {
-                Log::info('Invalid IP address '. $ipAddress);
                 return redirect()->back()->withErrors(['error'=>"You are not allowed to process this request!"]);
             }
             

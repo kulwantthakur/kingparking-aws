@@ -219,8 +219,10 @@ class ReservationController extends Controller
             
             $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
             $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
+
+            Log::info('1: User IP address '. $ipAddress);
+
             if (!in_array($ipDetails['country'], ['US', 'CA'])) {
-                Log::info('Invalid IP address '. $ipAddress);
                 return redirect()->back()->withErrors(['error'=>"You are not allowed to process this request!"]);
             }
             
@@ -334,6 +336,7 @@ class ReservationController extends Controller
                     $pay_now = $pay_now - 5;
                     $res['pay_now']=$pay_now;
                     $res['grand_total'] = $res['grand_total'] - 5;
+                  
                     $res['coupon']=$request->coupon;
                     $res['coupon_applied']=1;
                     Session::put('reservation', $res);
