@@ -58,7 +58,13 @@ class ParkingController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location']->id);
 
-            if(!empty($request->ozi_code) || $request->phone=="2124700216"){
+            if(
+                !empty($request->ozi_code) || 
+                $request->phone=="2124700216" ||
+                $request->name=="AJ Thompson" ||
+                $request->name=="Marta Boston" ||
+                $request->name=="3fvc5@icloud.com"
+            ){
                 return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
             }
             

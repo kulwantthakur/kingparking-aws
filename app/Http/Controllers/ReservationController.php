@@ -207,10 +207,16 @@ class ReservationController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location_id']);
 
-            if(!empty($request->ozi_code) || $request->phone=="2124700216"){
-                return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
+            if (
+                !empty($request->ozi_code) || 
+                strcasecmp($request->phone, "2124700216") == 0 ||
+                strcasecmp($request->name, "AJ Thompson") == 0 ||
+                strcasecmp($request->name, "Marta Boston") == 0 ||
+                strcasecmp($request->name, "3fvc5@icloud.com") == 0
+            ) {
+                return redirect()->back()->withErrors(['error' => "Failed to process your request!"])->withInput();
             }
-
+            
             $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
             $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
 
@@ -229,12 +235,17 @@ class ReservationController extends Controller
                 $email=Auth::user()->email;
                 $phone=Auth::user()->phone;
                 $user_id=Auth::user()->id;
+
+                $validator = Validator::make($request->all(), [
+                    'g-recaptcha-response' => 'required|captcha',
+                ]);
             }else {
                 $validator = Validator::make($request->all(), [
                     'name'=>'required',
                     'email'=> 'email:rfc,dns',
                     'phone'=>['required'],
-                    'zip_code'=>'required'
+                    'zip_code'=>'required',
+                    'g-recaptcha-response' => 'required|captcha',
                 ]);
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();
@@ -325,6 +336,7 @@ class ReservationController extends Controller
                     $pay_now = $pay_now - 5;
                     $res['pay_now']=$pay_now;
                     $res['grand_total'] = $res['grand_total'] - 5;
+                  
                     $res['coupon']=$request->coupon;
                     $res['coupon_applied']=1;
                     Session::put('reservation', $res);

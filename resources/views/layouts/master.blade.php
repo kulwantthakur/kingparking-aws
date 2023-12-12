@@ -65,6 +65,8 @@
     </style>
     {{-- @endif --}}
 
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
 </head>
 <body class="load-full-screen">
 
