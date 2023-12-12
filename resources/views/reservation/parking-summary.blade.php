@@ -306,7 +306,7 @@ $sold_out=0;
 			$('.re-captcha').show();
 			setTimeout(() => {
 				$('.re-captcha').hide();
-			}, 7000);
+			}, 10000);
 			return false;
 		}
 	});
