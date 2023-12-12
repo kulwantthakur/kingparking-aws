@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Str;
 use Helpers;
 use Carbon\Carbon;
 use App\Models\User;
@@ -212,8 +213,8 @@ class ReservationController extends Controller
                 strcasecmp($request->phone, "2124700216") == 0 ||
                 strcasecmp($request->name, "AJ Thompson") == 0 ||
                 strcasecmp($request->name, "Marta Boston") == 0 ||
-                ends_with($request->email, '@icloud.com') ||
-                ends_with($request->email, '@aol.com')
+                Str::endsWith($request->email, '@icloud.com') ||
+                Str::endsWith($request->email, '@aol.com')
             ) {
                 return redirect()->back()->withErrors(['error' => "Failed to process your request!"])->withInput();
             }

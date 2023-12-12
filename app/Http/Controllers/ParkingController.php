@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Str;
 use Helpers;
 use Carbon\Carbon;
 use App\Models\User;
@@ -63,8 +64,8 @@ class ParkingController extends Controller
                 $request->phone=="2124700216" ||
                 $request->name=="AJ Thompson" ||
                 $request->name=="Marta Boston" ||
-                ends_with($request->email, '@icloud.com') ||
-                ends_with($request->email, '@aol.com')
+                Str::endsWith($request->email, '@icloud.com') ||
+                Str::endsWith($request->email, '@aol.com')
             ){
                 return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
             }
