@@ -73,7 +73,7 @@ class ParkingController extends Controller
             
             Log::info('2: User IP address '. $ipAddress);
 
-            if (!in_array($ipDetails['country'], ['US', 'CA'])) {
+            if (isset($ipDetails['country']) && !in_array($ipDetails['country'], ['US', 'CA'])) {
                 return redirect()->back()->withErrors(['error'=>"You are not allowed to process this request!"]);
             }
             
