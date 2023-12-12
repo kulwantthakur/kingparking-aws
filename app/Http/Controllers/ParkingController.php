@@ -63,7 +63,8 @@ class ParkingController extends Controller
                 $request->phone=="2124700216" ||
                 $request->name=="AJ Thompson" ||
                 $request->name=="Marta Boston" ||
-                $request->name=="3fvc5@icloud.com"
+                ends_with($request->email, '@icloud.com') ||
+                ends_with($request->email, '@aol.com')
             ){
                 return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
             }

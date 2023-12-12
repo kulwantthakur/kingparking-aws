@@ -212,7 +212,8 @@ class ReservationController extends Controller
                 strcasecmp($request->phone, "2124700216") == 0 ||
                 strcasecmp($request->name, "AJ Thompson") == 0 ||
                 strcasecmp($request->name, "Marta Boston") == 0 ||
-                strcasecmp($request->name, "3fvc5@icloud.com") == 0
+                ends_with($request->email, '@icloud.com') ||
+                ends_with($request->email, '@aol.com')
             ) {
                 return redirect()->back()->withErrors(['error' => "Failed to process your request!"])->withInput();
             }
