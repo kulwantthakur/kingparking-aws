@@ -235,17 +235,12 @@ class ReservationController extends Controller
                 $email=Auth::user()->email;
                 $phone=Auth::user()->phone;
                 $user_id=Auth::user()->id;
-
-                $validator = Validator::make($request->all(), [
-                    'g-recaptcha-response' => 'required|captcha',
-                ]);
             }else {
                 $validator = Validator::make($request->all(), [
                     'name'=>'required',
                     'email'=> 'email:rfc,dns',
                     'phone'=>['required'],
-                    'zip_code'=>'required',
-                    'g-recaptcha-response' => 'required|captcha',
+                    'zip_code'=>'required'
                 ]);
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();

@@ -9,3 +9,5 @@ Sitemap: https://kingparking.us/sitemap.xml
 User-agent: *
 
 Disallow: https://kingparking.us/reservation/parking
+
+Disallow: https://kingparking.us/reservation/confirm-booking
