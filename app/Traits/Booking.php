@@ -6,6 +6,8 @@ use Session;
 use App\Models\User;
 use net\authorize\api\contract\v1 as AnetAPI;
 use net\authorize\api\controller as AnetController;
+use App\Constants\Constant;
+use Illuminate\Support\Str;
 
 trait Booking{
 
@@ -49,6 +51,16 @@ trait Booking{
             $ErrorMsg='Charge Credit Card Null response returned';
         }
         return $ErrorMsg;
+    }
+
+    public function isBlockedCustomer($payload)
+    {
+        $isBlocked = !empty($payload['ozi_code']) ||
+            in_array($payload['phone'], Constant::BLOCKED_PHONE) ||
+            in_array($payload['name'], Constant::BLOCKED_NAME) ||
+            Str::endsWith($payload['email'], Constant::BLOCKED_EMAIL_DNS);
+
+        return $isBlocked;
     }
 
 }

@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
+use App\Constants\Constant;
 
 class ReservationController extends Controller
 {
@@ -208,15 +209,8 @@ class ReservationController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location_id']);
 
-            if (
-                !empty($request->ozi_code) || 
-                strcasecmp($request->phone, "2124700216") == 0 ||
-                strcasecmp($request->name, "AJ Thompson") == 0 ||
-                strcasecmp($request->name, "Marta Boston") == 0 ||
-                Str::endsWith($request->email, '@icloud.com') ||
-                Str::endsWith($request->email, '@aol.com')
-            ) {
-                return redirect()->back()->withErrors(['error' => "Failed to process your request!"])->withInput();
+            if($this->isBlockedCustomer($request->all())){
+                return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
             }
             
             $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check

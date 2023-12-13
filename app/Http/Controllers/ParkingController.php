@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
+use App\Constants\Constant;
 
 class ParkingController extends Controller
 {
@@ -50,7 +51,6 @@ class ParkingController extends Controller
         return view('reservation.parking-summary', $data);
     }
 
-
     public function confirmReservation(Request $request){
         try {
             $res=Session::get('booking');
@@ -59,14 +59,7 @@ class ParkingController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location']->id);
 
-            if(
-                !empty($request->ozi_code) || 
-                $request->phone=="2124700216" ||
-                $request->name=="AJ Thompson" ||
-                $request->name=="Marta Boston" ||
-                Str::endsWith($request->email, '@icloud.com') ||
-                Str::endsWith($request->email, '@aol.com')
-            ){
+            if($this->isBlockedCustomer($request->all())){
                 return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
             }
             

@@ -232,6 +232,7 @@ return [
         'View' => Illuminate\Support\Facades\View::class,
         'Helpers'   => App\Helper\Helpers::class,
         'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class,
+        'Constant' => App\Constants\Constant::class,
     ],
 
 ];
