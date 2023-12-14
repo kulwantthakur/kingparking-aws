@@ -87,7 +87,10 @@ class ParkingController extends Controller
                     'name'=>'required',
                     'email'=>'email:rfc,dns',
                     'phone'=>['required'],
-                    'zip_code'=>'required'
+                    'zip_code'=>'required',
+                    'plate_number' => 'required',
+                    'vehicle_model' => 'required',
+                    'vehicle_color' => 'required'
                 ]);
                 if ($validator->fails()) {
                     return redirect()->back()->withErrors($validator)->withInput();
@@ -122,7 +125,10 @@ class ParkingController extends Controller
                 'check_in'=>$res['from'],
                 'check_out'=>$res['to'],
                 'transaction_id'=>'',
-                'currency_code'=>'USD'
+                'currency_code'=>'USD',
+                'plate_number' => $request->plate_number,
+                'vehicle_model' => $request->vehicle_model,
+                'vehicle_color' => $request->vehicle_color
             ]);
             //end save
 
@@ -217,7 +223,8 @@ class ParkingController extends Controller
                     'pay_now'=>$pay_now,
                     'email'=>$email,
                     'name'=>$name,
-                    'phone'=>$phone
+                    'phone'=>$phone,
+                    'reservation'=>$reservation->toArray()
                 ];
 
                 Reservation::where('id', $reservation->id)->update(

@@ -78,6 +78,9 @@ if($data['action']=="create"){
 <p><b>Customer name: </b> {{ $data['name'] }}</p>
 <p><b>Customer email: </b> {{ $data['email'] }}</p>
 <p><b>Customer phone: </b> {{ $data['phone'] }}</p>
+<p><b>Plate Number: </b> {{ $data['reservation']['plate_number'] }}</p>
+<p><b>Vehicle Model: </b> {{ $data['reservation']['vehicle_model'] }}</p>
+<p><b>Vehicle Color: </b> {{ $data['reservation']['vehicle_color'] }}</p>
 <hr>
 <img style="overflow: auto; display: block; margin: 0 auto;" src="{{ url('public/images/qr-codes/'.$data['reservation_number'].'.png') }}"/>
 

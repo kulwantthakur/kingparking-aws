@@ -84,6 +84,23 @@ $sold_out=0;
 												<label>Zipcode</label>
 												<input class="form-control" value="{{ old('zip_code') }}" required type="text" name="zip_code">
 											</div>
+
+											<div class="col-md-6 ol-sm-6">
+												<label>Plate number</label>
+												<input class="form-control" value="{{ old('plate_number') }}" required type="text" name="plate_number">
+											</div>
+
+											<div class="col-md-6 ol-sm-6">
+												<label>Vehicle Model</label>
+												<input class="form-control" value="{{ old('vehicle_model') }}" required type="text" name="vehicle_model">
+											</div>
+
+											<div class="col-md-6 ol-sm-6">
+												<label>Vehicle Color</label>
+												<input class="form-control" value="{{ old('vehicle_color') }}" required type="text" name="vehicle_color">
+											</div>
+
+											
 										</div>
 										@else
 										<div class="mrg-bot-30">
