@@ -6,7 +6,8 @@ class Constant {
     const BLOCKED_EMAILS = 
     [
         'williammilitello1@gmail.com', 
-        'militello@militellocapital.com'
+        'militello@militellocapital.com',
+        'marianosky011@gmail.com'
     ];
     const BLOCKED_PHONE =
     [
