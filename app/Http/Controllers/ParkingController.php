@@ -59,7 +59,7 @@ class ParkingController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location']->id);
 
-            if($this->isBlockedCustomer($request->all())){
+            if($request->has('phone') && $this->isBlockedCustomer($request->all())){
                 return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
             }
             
