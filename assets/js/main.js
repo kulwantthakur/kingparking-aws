@@ -36,3 +36,11 @@ function activeTab(id){
   }
   $(window).scrollTop(0);
 }
+
+function openModal(id){
+  console.log(id);
+  $('#'+id).modal("show");
+}
+function closeModal(id){
+  $('#'+id).modal("hide");
+}

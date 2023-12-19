@@ -1,11 +1,5 @@
 @push('script')
 <script>
-    function openModal(id){
-        $('#'+id).modal("show");
-    }
-    function closeModal(id){
-        $('#'+id).modal("hide");
-    }
     /* Price Range Slider */
     $(function() {
         var price=$("#price_range").val();
