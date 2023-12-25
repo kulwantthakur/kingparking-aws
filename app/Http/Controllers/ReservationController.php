@@ -21,11 +21,19 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use App\Constants\Constant;
+use App\Interfaces\ReservationRepositoryInterface;
 
 class ReservationController extends Controller
 {
     use Payment;
     use Booking;
+
+    protected $repo;
+
+    public function __construct(ReservationRepositoryInterface $reservationRepository)
+    {
+        $this->repo = $reservationRepository;
+    }
 
     public function reservation(Request $request)
     {
