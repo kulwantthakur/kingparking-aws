@@ -72,9 +72,29 @@ class AdminController extends Controller
         return redirect('admin/airports');
     }
 
-    public function reservations(){
-        $data=Reservation::with('user')->orderByDesc('reservations.id')->get();
-        return view('admin.reservations', compact('data'));
+    public function reservations(Request $request){
+        $reservations = Reservation::with('user', 'location')
+        ->when($request->location_id, function ($query) use ($request) {
+            return $query->where('location_id', $request->location_id);
+        })
+        ->when($request->filled('check_in'), function ($query) use ($request) {
+            $checkInDate = Carbon::createFromFormat('Y-m-d', $request->check_in)->startOfDay();
+            return $query->where('check_in', '>=', $checkInDate);
+        })
+        ->when($request->filled('check_out'), function ($query) use ($request) {
+            $checkOutDate = Carbon::createFromFormat('Y-m-d', $request->check_out)->endOfDay();
+            return $query->where('check_out', '<=', $checkOutDate);
+        })
+        ->when($request->filled('status'), function ($query) use ($request) {
+            $status = $request->status === "confirmed" ? 1:0;
+            return $query->where('status', $status);
+        })
+        ->orderByDesc('reservations.id')
+        ->paginate(50);
+
+        $data['reservations'] = $reservations;
+        $data['locations'] = Location::orderBy('name')->get();
+        return view('admin.reservations', $data);
     }
 
     public function customers(){

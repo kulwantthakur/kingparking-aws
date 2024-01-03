@@ -82,7 +82,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="white-box">
-                    <h3 class="box-title">Recent Reservation</h3>
+                    <h3 class="box-title">Recent Reservation <a href="{{ url('admin/reservations') }}" class="btn btn-sm btn-primary">View All</a></h3>
                     <div class="table-responsive">
                         <table class="table">
                             <thead>

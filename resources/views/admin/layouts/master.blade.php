@@ -122,6 +122,11 @@
 
 <script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
 
+<!-- DataTables CSS and JS -->
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap.min.css">
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap.min.js"></script>
+
 <script src="{{ asset('assets/admin/plugins/bower_components/jquery/dist/jquery.min.js') }}"></script>
 <!-- Bootstrap Core JavaScript -->
 <script src="{{ asset('assets/admin/bootstrap/dist/js/bootstrap.min.js') }}"></script>
