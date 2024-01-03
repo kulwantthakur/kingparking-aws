@@ -33,7 +33,7 @@
                                 <select name="location_id" class="form-control select2">
                                     <option value="">All</option>
                                     @foreach ($locations as $loc)
-                                    <option @if(Request::get('location_id')==$loc->id) {{ 'selected' }} @endif value="{{ $loc->location_id }}">{{ $loc->name }}</option>
+                                    <option @if(Request::get('location_id')==$loc->id) {{ 'selected' }} @endif value="{{ $loc->id }}">{{ $loc->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
