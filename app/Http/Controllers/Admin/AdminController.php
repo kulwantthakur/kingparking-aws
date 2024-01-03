@@ -75,7 +75,7 @@ class AdminController extends Controller
     public function reservations(Request $request){
         $reservations = Reservation::with('user', 'location')
         ->when($request->location_id, function ($query) use ($request) {
-            return $query->where('location_id', $request->location_id);
+            return $query->where('id', $request->location_id);
         })
         ->when($request->filled('check_in'), function ($query) use ($request) {
             $checkInDate = Carbon::createFromFormat('Y-m-d', $request->check_in)->startOfDay();
