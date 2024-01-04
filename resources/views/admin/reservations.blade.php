@@ -87,7 +87,7 @@
                                         Guest
                                         @endif
                                     </td>
-                                    <td>{{ is_null($r->own_location) ? $r->location->name : $r->own_location->name }}</td>
+                                    <td>{{ $r->location?->name }}</td>
                                     <td><a href="#">{{ $r->reservation_number }}</a></td>
                                     {{-- <td>{{ $r->type }}</td> --}}
                                     {{-- <td>{{ $r->transaction_id }}</td> --}}
