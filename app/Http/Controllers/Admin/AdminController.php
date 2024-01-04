@@ -87,6 +87,9 @@ class AdminController extends Controller
         })
         ->when($request->filled('status'), function ($query) use ($request) {
             $status = $request->status === "confirmed" ? 1:0;
+            $query->when($status===1, function($inQuery) use($request, $status){
+                return $inQuery->where('status', $status)->where('transaction_id', '!=',  "");
+            });
             return $query->where('status', $status);
         })
         ->orderByDesc('reservations.id')
