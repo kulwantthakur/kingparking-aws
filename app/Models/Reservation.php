@@ -19,7 +19,9 @@ class Reservation extends Model
     }
     
     public function location(){
-        return $this->belongsTo(Location::class, 'location_id', 'location_id');
+        //return $this->belongsTo(Location::class, 'location_id', 'location_id');
+        $foreign_key = $this->api_location == "1" ? 'location_id' : 'id';
+        return $this->belongsTo(Location::class, 'location_id', $foreign_key);
     }
 
     public function ownLocation(){
