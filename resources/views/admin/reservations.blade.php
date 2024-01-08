@@ -28,6 +28,15 @@
 					<h3 class="box-title">All Reservations</h3>    
                     <form>
                         <div class="row">
+                            {{-- <div class="col-md-3">
+                                <label class="label-control">Select Airport</label>
+                                <select name="location_id" class="form-control select2">
+                                    <option value="">All</option>
+                                    @foreach ($airports as $airport)
+                                    <option @if(Request::get('airport_id')==$airport->id) {{ 'selected' }} @endif value="{{ $airport->id }}">{{ $airport->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div> --}}
                             <div class="col-md-3">
                                 <label class="label-control">Select Location</label>
                                 <select name="location_id" class="form-control select2">
@@ -78,7 +87,7 @@
                             </thead>
                             <tbody>
                                 @foreach($reservations as $r)
-                               <tr>
+                                <tr>
                                     <td>{{ $r->id }}</td>
                                     <td>
                                         @if(!empty($r->user))
@@ -131,6 +140,24 @@
                                     </td> --}}
                                 </tr>
                                 @endforeach
+                                <tfoot>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th>{{ 
+                                        "Total: $".$reservations
+                                        ->where('status', '==', '1')
+                                        ->where('paid_usd', '>', 0)
+                                        ->sum('total_price') 
+                                        }}</th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </tfoot>
                             </tbody>
                     </table>
                     {{ $reservations->render("pagination::default") }}

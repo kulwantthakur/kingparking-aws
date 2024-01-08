@@ -74,7 +74,10 @@ class AdminController extends Controller
 
     public function reservations(Request $request){
         $reservations = Reservation::with('user', 'location', 'ownLocation')
-        ->when($request->location_id, function ($query) use ($request) {
+        ->when($request->filled('airport_id'), function ($query) use ($request) {
+            return $query->where('reservations.location.airport_id', $request->airport_id);
+        })
+        ->when($request->filled('location_id'), function ($query) use ($request) {
             return $query->where('reservations.location_id', $request->location_id);
         })
         ->when($request->filled('check_in'), function ($query) use ($request) {
@@ -95,8 +98,10 @@ class AdminController extends Controller
         ->orderByDesc('reservations.id')
         ->paginate(50);
 
+        $data['airports'] = Airport::all();
         $data['reservations'] = $reservations;
-        $data['locations'] = Location::orderBy('name')->get();
+        $data['locations'] = Location::where('api_location', 0)->orderBy('name')->get();
+
         return view('admin.reservations', $data);
     }
 
