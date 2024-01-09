@@ -220,6 +220,12 @@ $sold_out=0;
 									{{ $currency."".Helpers::getServiceFee("USD") }}
 								</span>
 							</div>
+
+							@if(!is_null($location->minimum_booking_days))
+								<div class="text text-danger">
+									<b>Note: Minimum {{ $location->minimum_booking_days }} Booking days</b>
+								</div>
+							@endif
 							
 							<hr>
 							<div class="padd-bot-10 text-blue font-20">Pay Now
