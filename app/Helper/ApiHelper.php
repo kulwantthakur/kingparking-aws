@@ -132,7 +132,7 @@ class ApiHelper{
             $test_locations=[34, 126, 194, 195, 196];
             $own_locations=[97, 117, 189, 102, 115, 45, 242];
             //fixed commission locations
-            $flat_commission_locations = [218, 50 , 59 , 214, 203, 201, 200, 199, 147, 239, 276];
+            $flat_commission_locations = [218, 50 , 59 , 203, 201, 200, 199, 147, 239, 276];
             //hide locations
             $hide_locations = [77, 279];
             // Merge arrays into one
