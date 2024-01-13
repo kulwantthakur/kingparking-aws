@@ -67,7 +67,12 @@ class AdminController extends Controller
         if($request->has('cruise')){
             $cruise=true;
         }
-        $data=Airport::where('id', $id)->update(['cruise'=>$cruise]);
+        
+        $data=Airport::where('id', $id)->update([
+            'cruise'=>$cruise,
+            'title' => $request->title,
+            'description' => $request->description
+        ]);
         Session::flash('msg', "Airport updated successfully!");
         return redirect('admin/airports');
     }
@@ -91,10 +96,11 @@ class AdminController extends Controller
         ->when($request->filled('status'), function ($query) use ($request) {
             $status = $request->status === "confirmed" ? 1:0;
             $query->when($status===1, function($inQuery) use($request, $status){
-                return $inQuery->where('status', $status)->where('transaction_id', '!=',  "");
+                return $inQuery->where('status', $status);
             });
             return $query->where('status', $status);
         })
+        ->where('transaction_id', '!=',  "")
         ->orderByDesc('reservations.id')
         ->paginate(50);
 

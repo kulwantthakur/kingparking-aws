@@ -10,4 +10,6 @@ use App\Models\Airport;
 class Airport extends Model
 {
     use HasFactory;
+
+    protected $guarded=[];
 }

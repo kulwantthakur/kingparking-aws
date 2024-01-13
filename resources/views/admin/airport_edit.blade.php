@@ -25,8 +25,25 @@
                     <div class="form-group">
                         <label class="col-md-12">Name</label>
                         <div class="col-md-12">
-                            <input type="text" required name="name" value="{{ $data->name }}" placeholder="Airport Name" autofocus readonly="readonly" class="form-control form-control-line"> </div>
+                            <input type="text" required name="name" value="{{ $data->name }}" placeholder="Airport Name" readonly="readonly" class="form-control form-control-line"> 
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Page Title</label>
+                        <div class="col-md-12">
+                            <input type="text" required name="title" value="{{ $data->title }}" autofocus placeholder="Airport title" class="form-control form-control-line"> 
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Meta Description</label>
+                        <div class="col-md-12">
+                            <input type="text" required name="description" value="{{ $data->description }}" placeholder="Airport title" class="form-control form-control-line"> 
+                        </div>
+                    </div>
+
+
                         <div class="form-group">
                             <label for="example-email" class="col-md-12">Cruise</label>
                             <div class="col-md-12">
@@ -41,7 +58,7 @@
                         <div class="col-sm-12">
                             <button class="btn btn-success">Update</button>
                         </div>
-                    </div>
+                       </div>
                 </form>
 
             </div>
