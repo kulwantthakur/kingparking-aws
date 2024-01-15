@@ -43,6 +43,20 @@
                         </div>
                     </div>
 
+                    <div class="form-group">
+                        <label class="col-md-12">H2 Text</label>
+                        <div class="col-md-12">
+                            <input type="text" required name="h2" value="{{ $data->h2 }}" placeholder="Airport H2" class="form-control form-control-line"> 
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Airport Description</label>
+                        <div class="col-md-12">
+                            <textarea rows="10" name="blog" placeholder="Airport Description" class="form-control form-control-line">{{ $data->blog }}</textarea>
+                        </div>
+                    </div>
+
 
                         <div class="form-group">
                             <label for="example-email" class="col-md-12">Cruise</label>

@@ -73,24 +73,40 @@
 		</div>
 		<!-- END: INDIVIDUAL LISTING AREA -->
 		@elseif($errors->any() || Session::has('msg'))
-			<div class="col-md-12">
+		<div class="col-md-12">
 			<div class="hotel-list-view">
 				<h3 class="text-center text-blue"><b>No result found<b></h3>
 					<div class="text-center text-danger">{{ Session::get('msg')[1] }}</div>
 				</div>
 				<br>
 			</div>
-		@else
+			@else
 			<div class="col-md-12">
 				<div class="hotel-list-view">
 					<h3 class="text-center text-blue"><b>No result found<b></h3>
 						<p class="text-center">Please change the dates to see the different results</p>
 					</div>
-				<br>
-			</div>
+					<br>
+				</div>
 		@endif
+				
+
+		<div class="col-md-10">
+			<h2>{{ $airport->h2 }}</h2>
+			<hr>
+			<p>
+				{!! nl2br(e($airport->blog)) !!}
+			</p>
+		</div>
+
+
 			</div>
 		</div>
+
+
+
+
+
 		<!-- END: LISTING AREA -->
 		@include('modals.date-modal')
 		@include('modals.review-modal')

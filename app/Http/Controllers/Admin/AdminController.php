@@ -71,7 +71,9 @@ class AdminController extends Controller
         $data=Airport::where('id', $id)->update([
             'cruise'=>$cruise,
             'title' => $request->title,
-            'description' => $request->description
+            'description' => $request->description,
+            'h2'=>$request->h2,
+            'blog'=> $request->blog
         ]);
         Session::flash('msg', "Airport updated successfully!");
         return redirect('admin/airports');
