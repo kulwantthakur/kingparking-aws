@@ -54,10 +54,12 @@ class HomeController extends Controller
             Log::info('Slug Landing Url: '.url()->full());
             $airport=Airport::where('slug', $slug)->firstOrFail();
             $cruise=0; $title=''; $description='';
+            $metaTitle = "";
             if($airport){
                 $cruise=$airport->cruise;
                 $title=$airport->title;
                 $description=$airport->description;
+                $metaTitle=$airport->meta_title;
             }
             $airports=Airport::where('cruise', $cruise)->orderBy('name')->get();
 
@@ -87,6 +89,7 @@ class HomeController extends Controller
 
         $data['title']=$title;
         $data['description']=$description;
+        $data['meta_title'] = $metaTitle;
         $data['api_locations']=$api_locations;
         $data['locations'] = Location::where('airport_id', $airport->id)
         ->where('sold_out', 0)

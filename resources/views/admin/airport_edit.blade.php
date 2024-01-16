@@ -37,6 +37,13 @@
                     </div>
 
                     <div class="form-group">
+                        <label class="col-md-12">Meta Title</label>
+                        <div class="col-md-12">
+                            <input type="text" required name="meta_title" value="{{ $data->meta_title }}" placeholder="Meta Title" class="form-control form-control-line"> 
+                        </div>
+                    </div>
+
+                    <div class="form-group">
                         <label class="col-md-12">Meta Description</label>
                         <div class="col-md-12">
                             <input type="text" required name="description" value="{{ $data->description }}" placeholder="Airport title" class="form-control form-control-line"> 

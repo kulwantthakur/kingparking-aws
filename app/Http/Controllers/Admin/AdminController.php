@@ -73,7 +73,8 @@ class AdminController extends Controller
             'title' => $request->title,
             'description' => $request->description,
             'h2'=>$request->h2,
-            'blog'=> $request->blog
+            'blog'=> $request->blog,
+            'meta_title'=> $request->meta_title
         ]);
         Session::flash('msg', "Airport updated successfully!");
         return redirect('admin/airports');
