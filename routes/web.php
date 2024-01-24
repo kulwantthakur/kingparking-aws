@@ -41,6 +41,8 @@ Route::post('cancel/{id}', 'ReservationController@cancel');
 Route::get('thankyou', 'ReservationController@thankyou')->name('thank_you');
 Route::get('get-reviews', 'cronJobController@getReviews');
 Route::get('generate-airport-slug', 'cronJobController@generateAirportSlug');
+Route::get('generate-location-slug', 'cronJobController@generateLocationSlug');
+
 Route::get('update-airport-slug', 'cronJobController@updateAirportSlug');
 Route::get('get-latest-locations', 'cronJobController@getLatestLocations');
 
@@ -94,7 +96,7 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 	Route::get('update-time', 'ReservationController@updateDateTime');
 
 	//own location routes
-	Route::get('parking-detail', 'ParkingController@parkingDetail');
+	Route::get('parking-detail', 'ParkingController@parkingDetail')->name('parking-detail');
 	Route::get('parking', 'ParkingController@parkingSummary');
 	Route::get('update-datetime', 'ParkingController@updateDateTime');
 	Route::get('cancel-parking/{id}', 'ParkingController@cancelReservation')->name('cancel-parking');
@@ -124,4 +126,4 @@ Route::get('location-reviews/{id}', 'ReviewController@reviewByLocationID');
 Route::get('generate-coupon/{limit}', 'cronJobController@coupon');
 Route::get('verify-coupon/{coupon}', 'AjaxController@verifyCoupon');
 
-Route::get('{slug}', 'HomeController@airport');
+Route::get('{slug}', 'HomeController@openLink');

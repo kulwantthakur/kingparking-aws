@@ -49,10 +49,19 @@ class HomeController extends Controller
         $data['airports']=$airports;
         return view('home', $data);
     }
-    public function airport($slug){
+    public function openLink($slug){
         try {
             Log::info('Slug Landing Url: '.url()->full());
-            $airport=Airport::where('slug', $slug)->firstOrFail();
+            $airport=Airport::where('slug', $slug)->first();
+
+            if (is_null($airport)){
+                $location = Location::where('slug', $slug)->firstOrFail();
+                if ($location && $location->api_location==0){
+                    $data['location']=$location;
+                    return view('reservation.parking-detail', $data);
+                }
+            }
+
             $cruise=0; $title=''; $description='';
             $metaTitle = "";
             if($airport){

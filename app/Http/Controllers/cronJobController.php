@@ -54,6 +54,16 @@ class cronJobController extends Controller
         }
     }
 
+    public function generateLocationSlug(){
+        $locations=Location::where('slug', null)->get();
+        foreach($locations as $location){
+            $name=preg_replace("/\([^)]+\)/","", $location->name.' parking');
+            $slug = Str::slug($name);
+            $location->slug=$slug;
+            $location->save();
+        }
+    }
+
     public function updateAirportSlug(){
         $airports=Airport::all();
         foreach($airports as $ap){
