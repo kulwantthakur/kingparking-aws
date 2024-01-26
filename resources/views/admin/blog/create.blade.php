@@ -10,7 +10,7 @@
                 <ol class="breadcrumb">
                     <li><a href="{{ url('admin/dashboard') }}">Dashboard</a></li>
                     <li><a href="{{ url('admin/locations') }}">Blogs</a></li>
-                    <li class="active">Edit Blog</li>
+                    <li class="active">Create Blog</li>
                 </ol>
             </div>
         </div>
@@ -18,7 +18,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="white-box">
-                    <h3 class="box-title text-center">Edit Blog</h3>
+                    <h3 class="box-title text-center">Create Blog</h3>
                     <hr>
 
                     <form class="form-horizontal form-material" method="POST" action="{{ route('admin.blogs.store') }}">
