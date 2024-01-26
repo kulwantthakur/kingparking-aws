@@ -80,7 +80,7 @@
 							<p>{!! $location->shuttle_info_details !!}</p>
 
 							{{-- <h3 class="tab-heading">Conditions</h3><hr>
-							<p>{!! $location->special_conditions !!}</p> --}}
+							<p>{!! $location->special_condition !!}</p> --}}
 
 							{{-- <h3 class="tab-heading" id="reviews">Reviews</h3><hr>
 							<div class="guest-review">
@@ -145,7 +145,7 @@
 					<div class="contact sidebar-item">
 						<h4><i class="fa fa-info"></i> Special Conditions</h4>
 						<div class="sidebar-item-body">
-							<p>{!! $location->special_conditions !!}</p>
+							<p>{!! $location->special_condition !!}</p>
 						</div>
 					</div>
 
