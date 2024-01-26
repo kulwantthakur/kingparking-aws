@@ -85,6 +85,7 @@
                   <li><a href="{{ url('about') }}">About Us</a></li>
                   <li><a href="{{ url('terms-conditions') }}">Terms & Conditions</a></li>
                   <li><a href="{{ url('privacy') }}">Privacy Policy</a></li>
+                  <li><a target="_blank" href="{{ url('blogs') }}">Blog</a></li>
                </ul>
             </div>
             <div class="go-up">

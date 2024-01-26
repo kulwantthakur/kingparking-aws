@@ -77,6 +77,10 @@
                         <a href="{{ url('admin/customers') }}" class="waves-effect"><i class="fa fa-users fa-fw" aria-hidden="true"></i>Mange Customers</a>
                     </li>
 
+                    <li>
+                        <a href="{{ url('admin/blogs') }}" class="waves-effect"><i class="fa fa-table fa-fw" aria-hidden="true"></i>Mange Blogs</a>
+                    </li>
+
                     {{-- 
                     <li>
                         <a href="change-pictures.php" class="waves-effect"><i class="fa fa-image fa-fw" aria-hidden="true"></i>Change Pictures</a>

@@ -4,7 +4,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Session;
-//
 
 //temp route
 Route::get('migrate', function(){
@@ -72,7 +71,13 @@ Route::name('admin.')->prefix('admin')->group(function(){
 		Route::get('reservations', 'Admin\AdminController@reservations');
 		Route::get('customers', 'Admin\AdminController@customers');
 	});
+
+    //blog
+    Route::resource('blogs', BlogController::class);
 });
+
+Route::get('blogs', 'BlogController@all')->name('blogs.all');
+Route::get('blogs/{blog}', 'BlogController@show')->name('blogs.show');
 
 //user route
 Route::middleware(['auth'])->group(function(){
