@@ -97,7 +97,7 @@ class ReservationController extends Controller
             $data=[];
             return back();
         }
-        //compact('airports', 'airport', 'data', 'check_in_time', 'check_out_time')
+
         return view('reservation.index', $data);
     }
 

@@ -42,10 +42,6 @@ KingParking.us arranges parking reservations and Offer sells and complimentary t
 KingParking.us accepts the following methods of payment to accommodate your needs including: American Express,  Visa, MasterCard, and Discover Club. All charges will be in USD.
 Credit Card Billing - Your credit card is charged when you submit your reservation online. Your charge card statement will indicate the purchase was from King Parking 
  <br><br>
-■ Trip Protection:<br>
-
-KingParking.us offer Trip Protection for a small fee that will secure your reservation 24 hours after your booking has started. Please be sure to cancel in advance to qualify for a full refund.Trip Protection must be purchased at the time of your reservation. Customers cannot add Trip Protection to an existing reservation.Trip Protection allows customers to cancel their reservation for any reason, up to 24 hours after the start date and time of the reservation. Customers will receive a full refund minus the Trip Protection Fee of $2.99. Once this time has passed king Parking standard cancellation policy will take effect.
- <br><br>
 ■ Cancellation Policy:<br>
 We understand that plans can change and sometimes you may need to cancel your parking reservation. That's why we offer a hassle-free cancellation policy. 
 

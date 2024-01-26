@@ -458,14 +458,14 @@
         <h4>SEARCH - SELECT - BOOK</h4>
         <div class="space"></div>
         <p>
-          Enter your airport or sea port of departure and trip dates to choose from the most affordable, safe and convenient parking locations on the market,<br> including name brand hotels, Best Price Guaranteed! You may also email us on <a href="mailto:Park@kingparking.us">Park@kingparking.us</a>
+          Enter your airport or sea port of departure and trip dates to choose from the most affordable, safe and convenient parking locations on the market,<br> Best Price Guaranteed! You may also email us on <a href="mailto:Park@kingparking.us">Park@kingparking.us</a>
         </p>
       </div>
       <div class="work-step">
         <div class="col-md-4 col-sm-4 first-step text-center">
           <i class="fa fa-search"></i>
           <h5>SEARCH</h5>
-          <p>Enter your airport or sea port of departure and trip dates to choose from the most affordable, safe and convenient parking locations on the market, including name brand hotels, Best Price Guaranteed! You may also email us on <a href="mailto:Park@kingparking.us">Park@kingparking.us</a> </p>
+          <p>Firstly, start by researching the airport you will be flying from. Different parking facilities options come with varying price and proximity to the terminal more important to you. King Parking have dedicated pages providing information about parking options, rates, and locations.</p>
         </div>
         <div class="col-md-4 col-sm-4 second-step text-center">
           <i class="fa fa-heart-o"></i>
