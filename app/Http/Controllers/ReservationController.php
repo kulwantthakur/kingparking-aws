@@ -35,7 +35,12 @@ class ReservationController extends Controller
         $this->repo = $reservationRepository;
     }
 
-    public function reservation(Request $request)
+    /**
+     * reservation listing page
+     * @param Request $request
+     * @return view
+     */
+    public function reservation(Request $request): view
     {
         Log::info('Index page Url: '.url()->full());
         $airport_id = $request->input('location', 2);
