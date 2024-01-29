@@ -172,63 +172,63 @@
 @endsection
 @push('script')
 	<script>
-		function showModal(id) {
-				if (go_to == 'detail') {
-					let from_date = $('#modal_check_in').val() != "" ? $('#modal_check_in').val() : '<?= date("m-d-Y") ?>';
-					let to_date = $('#modal_check_out').val() != "" ? $('#modal_check_out').val() : '<?= date("m-d-Y") ?>';
+		{{--function showModal(id) {--}}
+		{{--		if (go_to == 'detail') {--}}
+		{{--			let from_date = $('#modal_check_in').val() != "" ? $('#modal_check_in').val() : '<?= date("m-d-Y") ?>';--}}
+		{{--			let to_date = $('#modal_check_out').val() != "" ? $('#modal_check_out').val() : '<?= date("m-d-Y") ?>';--}}
 
-					let from_time = $('#from_time').val() != "" ? $('#from_time').val() : '<?= $check_in_time ?>';
-					let to_time = $('#to_time').val() != "" ? $('#to_time').val() : '<?= $check_out_time ?>';
+		{{--			let from_time = $('#from_time').val() != "" ? $('#from_time').val() : '<?= $check_in_time ?>';--}}
+		{{--			let to_time = $('#to_time').val() != "" ? $('#to_time').val() : '<?= $check_out_time ?>';--}}
 
-					let check_in = from_date + ' ' + from_time;
-					let check_out = to_date + ' ' + to_time;
+		{{--			let check_in = from_date + ' ' + from_time;--}}
+		{{--			let check_out = to_date + ' ' + to_time;--}}
 
-					let queryString = 'location=' + $('#location_id').val() + '&check_in=' + check_in + '&check_out=' + check_out + '&type=parking&go_to=' + $('#go_to').val();
-					let link = base_url + '/reservation/detail?' + queryString;
-					if (api == 0) {
-						link = base_url + '/reservation/parking-detail?' + queryString;
-					}
-					window.location.href = link;
-				} else {
-					openModal('dateModal');
-				}
-		}
+		{{--			let queryString = 'location=' + $('#location_id').val() + '&check_in=' + check_in + '&check_out=' + check_out + '&type=parking&go_to=' + $('#go_to').val();--}}
+		{{--			let link = base_url + '/reservation/detail?' + queryString;--}}
+		{{--			if (api == 0) {--}}
+		{{--				link = base_url + '/reservation/parking-detail?' + queryString;--}}
+		{{--			}--}}
+		{{--			window.location.href = link;--}}
+		{{--		} else {--}}
+		{{--			openModal('dateModal');--}}
+		{{--		}--}}
+		{{--}--}}
 
-		$('#continue').click(function () {
-			if ($('#modal_check_in').val() == '') {
-				$('#modal_check_in').focus();
-				$('#check_in_msg').text('Check in date/time required');
-				return false;
-			} else if ($('#modal_check_out').val() == '') {
-				$('#modal_check_out').focus();
-				$('#check_out_msg').text('Check out date/time required');
-				return false;
-			} else if ($('#from_time').val() == '') {
-				$('#from_time').focus();
-				$('#check_in_msg').text('Check in time required');
-				return false;
-			} else if ($('#to_time').val() == '') {
-				$('#to_time').focus();
-				$('#check_out_msg').text('Check out time required');
-				return false;
-			} else {
-				let check_in = $('#modal_check_in').val() + ' ' + $('#from_time').val();
-				let check_out = $('#modal_check_out').val() + ' ' + $('#to_time').val();
+		{{--$('#continue').click(function () {--}}
+		{{--	if ($('#modal_check_in').val() == '') {--}}
+		{{--		$('#modal_check_in').focus();--}}
+		{{--		$('#check_in_msg').text('Check in date/time required');--}}
+		{{--		return false;--}}
+		{{--	} else if ($('#modal_check_out').val() == '') {--}}
+		{{--		$('#modal_check_out').focus();--}}
+		{{--		$('#check_out_msg').text('Check out date/time required');--}}
+		{{--		return false;--}}
+		{{--	} else if ($('#from_time').val() == '') {--}}
+		{{--		$('#from_time').focus();--}}
+		{{--		$('#check_in_msg').text('Check in time required');--}}
+		{{--		return false;--}}
+		{{--	} else if ($('#to_time').val() == '') {--}}
+		{{--		$('#to_time').focus();--}}
+		{{--		$('#check_out_msg').text('Check out time required');--}}
+		{{--		return false;--}}
+		{{--	} else {--}}
+		{{--		let check_in = $('#modal_check_in').val() + ' ' + $('#from_time').val();--}}
+		{{--		let check_out = $('#modal_check_out').val() + ' ' + $('#to_time').val();--}}
 
-				let now = new Date();
-				if (Date.parse(check_in) - Date.parse(new Date()) < 0) {
-					$('#check_in_msg').text('Please choose date after ' + now.toLocaleString());
-					return false;
-				}
-				$("#continue").attr('disabled', true);
+		{{--		let now = new Date();--}}
+		{{--		if (Date.parse(check_in) - Date.parse(new Date()) < 0) {--}}
+		{{--			$('#check_in_msg').text('Please choose date after ' + now.toLocaleString());--}}
+		{{--			return false;--}}
+		{{--		}--}}
+		{{--		$("#continue").attr('disabled', true);--}}
 
-				let queryString = 'location=' + $('#location_id').val() + '&check_in=' + check_in + '&check_out=' + check_out + '&type=parking&go_to=' + $('#go_to').val();
-				let link = base_url + '/reservation/detail?' + queryString;
-				if ($('#api_location').val() == 0) {
-					link = base_url + '/reservation/parking-detail?' + queryString;
-				}
-				window.location.href = link;
-			}
-		});
+		{{--		let queryString = 'location=' + $('#location_id').val() + '&check_in=' + check_in + '&check_out=' + check_out + '&type=parking&go_to=' + $('#go_to').val();--}}
+		{{--		let link = base_url + '/reservation/detail?' + queryString;--}}
+		{{--		if ($('#api_location').val() == 0) {--}}
+		{{--			link = base_url + '/reservation/parking-detail?' + queryString;--}}
+		{{--		}--}}
+		{{--		window.location.href = link;--}}
+		{{--	}--}}
+		{{--});--}}
 	</script>
 @endpush
