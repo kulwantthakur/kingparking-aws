@@ -50,7 +50,7 @@ class HomeController extends Controller
         return view('home', $data);
     }
     public function openLink($slug){
-//        try {
+        try {
             Log::info('Slug Landing Url: '.url()->full());
             $airport=Airport::where('slug', $slug)->first();
 
@@ -111,11 +111,11 @@ class HomeController extends Controller
         $data['airport'] = $airport;
 
             return view('reservation.index', $data);
-//        } catch (\Exception $e) {
-//            Log::info('slug Exception: '.$e->getMessage().' on Line: '.$e->getLine());
-//            Log::info('IP Address: '.request()->ip());
-//            return redirect('/');
-//        }
+        } catch (\Exception $e) {
+            Log::info('slug Exception: '.$e->getMessage().' on Line: '.$e->getLine());
+            Log::info('IP Address: '.request()->ip());
+            return redirect('/');
+        }
     }
 
     public function test(){
