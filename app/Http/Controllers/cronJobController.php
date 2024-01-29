@@ -57,7 +57,7 @@ class cronJobController extends Controller
     public function generateLocationSlug(){
         $locations=Location::where('slug', null)->get();
         foreach($locations as $location){
-            $name=preg_replace("/\([^)]+\)/","", $location->name.' parking');
+            $name=preg_replace("/\([^)]+\)/","", $location->name.' parking '.$location->city);
             $slug = Str::slug($name);
             $location->slug=$slug;
             $location->save();

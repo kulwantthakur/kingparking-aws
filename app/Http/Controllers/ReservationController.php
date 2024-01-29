@@ -40,7 +40,7 @@ class ReservationController extends Controller
      * @param Request $request
      * @return view
      */
-    public function reservation(Request $request): view
+    public function reservation(Request $request)
     {
         Log::info('Index page Url: '.url()->full());
         $airport_id = $request->input('location', 2);
