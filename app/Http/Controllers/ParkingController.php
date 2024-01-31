@@ -357,7 +357,9 @@ class ParkingController extends Controller
 
     public function availability(Request $request){
         $id=$request->id;
-        $res=Reservation::with('user' ,'ownLocation')->where('id', $id)->first();;
+        $res=Reservation::with('user' ,'ownLocation', 'coupon')
+            ->where('id', $id)
+            ->first();
         $location = $res->ownLocation;
 
         $checkin=$res->check_in;
@@ -382,8 +384,12 @@ class ParkingController extends Controller
         $numberOfDays = Carbon::parse($from)->diffInDays(Carbon::parse($to)) + 1;
         $daysDifference = $numberOfDays-(Carbon::parse($res->check_in)->diffInDays(Carbon::parse($res->check_out)) +1);
         $sub_total=$numberOfDays * $location->price * $spots;
-        $grand_total= (float)$sub_total + Helpers::getServiceFee("USD");
-        $pay_now=number_format($grand_total-$res->paid, 2);
+
+        $grand_total = (float)$sub_total;
+//        if (is_null($res->coupon)){
+//            $grand_total += (float)Helpers::getServiceFee("USD");
+//        }
+        $pay_now=number_format($grand_total - $res->paid, 2);
 
         if($refundable==false && $pay_now<0){
             $pay_now=0;

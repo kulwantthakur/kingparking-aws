@@ -28,4 +28,8 @@ class Reservation extends Model
         return $this->belongsTo(Location::class, 'location_id', 'id');
     }
 
+    public function coupon()
+    {
+        return $this->hasOne(Coupon::class);
+    }
 }
