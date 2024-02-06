@@ -83,7 +83,7 @@
                      onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'summary', 0)" id="{{ $d->id }}">
                     <div class="price">
                         @if(!empty($d->price))
-                            <h5>{{ Helpers::getCurrency($d->currency_code).$d->price }}/Per Day</h5>
+                            <h5>{{ Helpers::getCurrency($d->currency_code).number_format($d->price, 2) }}/Per Day</h5>
                         @endif
                     </div>
                     <div class="book">
@@ -259,7 +259,7 @@
                      id="{{ $d->location->id }}">
                     <div class="price">
                         @if(!empty($d->cost->rates))
-                            <h5>{{ Helpers::getCurrency($loc->currency_code).$d->cost->rates[0]->price }}/Per Day</h5>
+                            <h5>{{ Helpers::getCurrency($loc->currency_code).number_format($d->cost->rates[0]->price, 2) }}/Per Day</h5>
                         @endif
                     </div>
                     <div class="book">
