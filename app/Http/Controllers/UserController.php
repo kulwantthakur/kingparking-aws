@@ -13,7 +13,9 @@ use Illuminate\Http\Request;
 class UserController extends Controller
 {
     public function profile(){
-        $data=User::with('reservation', 'reservation.location', 'reservation.ownLocation')->where('id', Auth::user()->id)->get();
+        $data=User::with('reservation', 'reservation.location')
+            ->where('id', Auth::user()->id)
+            ->get();
         return view('user.profile', compact('data'));
     }
 

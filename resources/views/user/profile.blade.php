@@ -141,7 +141,7 @@
 							<div class="item-entry">
 							<span>Reservation #: {{ $d->reservation_number }}</span>
 							@php
-							$location = \App\Models\Location::where('id', $d->location_id)->first();
+							$location = $d->location; //\App\Models\Location::where('id', $d->location_id)->first();
 							@endphp
 								<div class="item-content">
 									<div class="item-body">

@@ -40,7 +40,8 @@ class User extends Authenticatable
     ];
 
     public function reservation(){
-        return $this->hasMany(Reservation::class)->orderBy('id', 'Desc');
+        return $this->hasMany(Reservation::class)
+            ->orderBy('id', 'Desc');
     }
 
     public function getFullNameAttribute()
