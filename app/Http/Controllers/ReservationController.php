@@ -60,9 +60,10 @@ class ReservationController extends Controller
         
 
         // For date picker to select on load
-        $min = (date('i') < 30) ? '30' : '00';
-        $check_in_time = date('H') . ':' . $min;
+//        $min = (date('i') < 30) ? '30' : '00';
+//        $check_in_time = date('H') . ':' . $min;
 
+        $check_in_time = date('H:i', strtotime('+2 hours'));
         // Calculate check-out time
         $check_out_time = date('H:i', strtotime('+2 hour', strtotime($check_in_time)));
 
