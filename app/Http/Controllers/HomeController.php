@@ -76,17 +76,16 @@ class HomeController extends Controller
             $min = (date('i') < 30) ? '30':'00';
             //api requirement
             $check_in_time = date('H').':'.$min;
-            $check_out_time = date('H:i', strtotime( '+1 hour', strtotime($check_in_time)));
+            $check_out_time = date('H:i', strtotime( '+2 hour', strtotime($check_in_time)));
 
             $from=Carbon::now()->addDays(7)->format('Y-m-d').' '.$check_in_time.':00';
-            $to=Carbon::now()->addDays(9)->format('Y-m-d').' '.$check_out_time.':00';
+            $to=Carbon::now()->addDays(12)->format('Y-m-d').' '.$check_out_time.':00';
 
             $api_locations=[];
             if($airport->hide_locations==null){
                 $api_locations=ApiHelper::availableLocations($airport->id, $from, $to, 'parking');
             }
             //$data = Location::where('airport_id', $airport->id)->get();
-            
             if(isset($api_locations->status_code)){
                 Session::flash('msg', ['error', $api_locations->message]);
                 if(!empty($api_locations->errors)){

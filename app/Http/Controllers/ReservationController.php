@@ -64,25 +64,27 @@ class ReservationController extends Controller
         $check_in_time = date('H') . ':' . $min;
 
         // Calculate check-out time
-        $check_out_time = date('H:i', strtotime('+1 hour', strtotime($check_in_time)));
+        $check_out_time = date('H:i', strtotime('+2 hour', strtotime($check_in_time)));
 
         // Get 'check_in' and 'check_out' from the request with defaults if not provided
         $check_in = $request->input('check_in', date('m-d-Y'));
         $check_out = $request->input('check_out', date('m-d-Y'));
 
-        if ($reservation_type !== "room") {
-            $from = Helpers::createDateTime($check_in, $check_in_time);
-            $to = Helpers::createDateTime($check_out, $check_out_time);
-        } else {
-            $from = Helpers::createDateTime($check_in, '00:00');
-            $to = Helpers::createDateTime($check_out, '00:30');
-        }
+        $from = Helpers::createDateTime($check_in, $check_in_time);
+        $to = Helpers::createDateTime($check_out, $check_out_time);
+//        if ($reservation_type !== "room") {
+//            $from = Helpers::createDateTime($check_in, $check_in_time);
+//            $to = Helpers::createDateTime($check_out, $check_out_time);
+//        } else {
+//            $from = Helpers::createDateTime($check_in, '00:00');
+//            $to = Helpers::createDateTime($check_out, '00:30');
+//        }
 
         $data['api_locations']=[];
         if($airport->hide_locations==null){
             $data['api_locations']=ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
         }
-        
+
         $data['locations'] = Location::where('airport_id', $airport->id)
         ->where('cruise', $cruise)
         ->where('sold_out', 0)
@@ -123,7 +125,7 @@ class ReservationController extends Controller
             $from=Carbon::createFromFormat('m-d-Y H:i', $request->check_in." ".$location->checkin_time)->format('Y-m-d H:i:s');
             $to=Carbon::createFromFormat('m-d-Y H:i', $request->check_out." ".$location->checkout_time)->format('Y-m-d H:i:s');
         }
-        
+
         $res=[];
         $res['location_id']=$location_id;
         $res['from']=$from;
@@ -136,6 +138,7 @@ class ReservationController extends Controller
         //divide guest on rooms
         $guest_array=Helpers::guestsArray($room, $guests);
         $types=ApiHelper::locationTypeAndCost($location_id, $from, $to, $reservation_type, $spots, 0, $room, $guests, $guest_array);
+
         if(isset($types->status_code)){
             Session::flash('msg', ['error', $types->message]);
             if(!empty($types->errors)){

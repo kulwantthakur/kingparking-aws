@@ -46,8 +46,8 @@
                 $('#go_to').val(go_to);
                 $('#api_location').val(api);
                 if(go_to=='detail'){
-                    let from_date=$('#modal_check_in').val()!="" ? $('#modal_check_in').val():'<?= date("m-d-Y") ?>';
-                    let to_date=$('#modal_check_out').val()!="" ? $('#modal_check_out').val():'<?= date("m-d-Y") ?>';
+                    let from_date=$('#modal_check_in').val()!="" ? $('#modal_check_in').val():'<?= \Carbon\Carbon::now()->addDays(7)->format('m-d-Y') ?>';
+                    let to_date=$('#modal_check_out').val()!="" ? $('#modal_check_out').val():'<?= \Carbon\Carbon::now()->addDays(12)->format('m-d-Y') ?>';
                     
                     let from_time=$('#from_time').val()!="" ? $('#from_time').val():'<?= $check_in_time ?>';
                     let to_time=$('#to_time').val()!="" ? $('#to_time').val():'<?= $check_out_time ?>';
