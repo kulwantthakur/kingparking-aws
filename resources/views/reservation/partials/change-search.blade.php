@@ -68,7 +68,7 @@
 			</div>
 			@endif --}}
 			
-			<input type="hidden" name="cruise" value="{{ Request::get('cruise')=="" ? 0:Request::get('cruise') }}">
+			<input type="hidden" name="cruise" value="{{ $airport->cruise }}">
 			<input type="hidden" name="type" id="type" value="{{ Request::get('type')==""? "parking" : Request::get('type') }}">
 			
 			<div class="col-md-2 col-sm-6 col-xs-12">

@@ -52,7 +52,7 @@ class ReservationController extends Controller
 
 
         $cruise=0;
-        if($request->has('cruise') && $request->cruise !=""){
+        if($request->has('cruise') && $request->cruise !==""){
             $cruise=$request->cruise;
         }
         $airports=Airport::where('cruise', $cruise)->orderBy('name')->get();

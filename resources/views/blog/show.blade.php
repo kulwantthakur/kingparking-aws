@@ -5,7 +5,7 @@
     <section>
         <!-- START: PAGE TITLE -->
         <div class="row">
-            <img class="cover_image img-responsive" src="{{ asset('assets/images/terms_condition.jpeg') }}">
+            <img class="cover_image img-responsive" src="{{ asset('assets/images/about_us.jpeg') }}">
         </div>
         <!-- END: PAGE TITLE -->
     </section>
