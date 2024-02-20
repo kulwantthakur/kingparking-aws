@@ -137,6 +137,7 @@ class ReservationController extends Controller
         $res['guests']=$guests;
         Session::put('reservation', $res);
         //divide guest on rooms
+
         $guest_array=Helpers::guestsArray($room, $guests);
         $types=ApiHelper::locationTypeAndCost($location_id, $from, $to, $reservation_type, $spots, 0, $room, $guests, $guest_array);
 

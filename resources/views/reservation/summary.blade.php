@@ -229,7 +229,7 @@
 								</div>
 								<div class="padd-bot-10">Days of parking
 									<span class="pull-right">
-										{{ $types->cost->rates[0]->number_of_days }}
+										{{ $res['number_of_days'] }}
 									</span>
 								</div>
 								@if(isset($types->cost->warning))
