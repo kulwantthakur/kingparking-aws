@@ -72,7 +72,7 @@
                 </div>
             </div>
             <div class="clearfix visible-sm-block"></div>
-            <div class="col-md-2 rating-price-box text-center clear-padding">
+            <div class="col-md-2 col-xs-12 rating-price-box text-center clear-padding">
                 <div class="rating-box">
                     <div class="tripadvisor-rating">
                         <img src="assets/images/tripadvisor.png" alt="cruise"><span>4.5/5.0</span>
@@ -229,7 +229,7 @@
                 </div>
             </div>
             <div class="clearfix visible-sm-block"></div>
-            <div class="col-md-2 rating-price-box text-center clear-padding">
+            <div class="col-md-2 col-xs-12 rating-price-box text-center clear-padding">
                 <div class="rating-box">
                     <div class="tripadvisor-rating">
                         <img src="assets/images/tripadvisor.png" alt="cruise"><span>4.5/5.0</span>
