@@ -1,3 +1,4 @@
+{{--Own locations--}}
 @foreach($locations as $d)
     @php($sold_out=0)
     <div class="hotel-list-view">
@@ -6,7 +7,7 @@
                 <img src="{{ asset('assets/images/location')."/".$d->image }}" alt="parking">
             </div>
             <div class="col-md-6 col-sm-6 hotel-info">
-                <div class="padd-bot-10 padd-top-10">
+                <div class="padd-bot-10">
                     <div class="hotel-header">
                         <a class="location_name" href="javascript:void(0);"
                            onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail', 0)"
@@ -38,7 +39,7 @@
                         </div>
                     </div>
 
-                    <div class="mrg-5">
+                    <div class="mrg-5 font-13">
                         {{ $d->address }}
                         {{-- <a href="javascript:void(0);" onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail')">
 
@@ -62,11 +63,12 @@
                         <div class="amenities"><i class="fa fa-check"></i> Security</div>
                         <div class="amenities"><i class="fa fa-check"></i> 24/7 Front Desk</div>
                         <div class="amenities"><i class="fa fa-check"></i> Free Internet/Wifi</div>
-
-                        <div class="mrg-top-10"><a href="javascript:void(0);"
-                                                   onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail', 0)">More
-                                Details <i class="fa fa-arrow-right"></i></a></div>
                     </div>
+
+                    <div><a href="javascript:void(0);"
+                                               onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail', 0)">
+                            More Details <i class="fa fa-arrow-right"></i></a></div>
+
                 </div>
             </div>
             <div class="clearfix visible-sm-block"></div>
@@ -99,7 +101,7 @@
     </div>
 @endforeach
 
-
+{{--Api Locations--}}
 @foreach($api_locations as $d)
         <?php
         $cruise = $airport->cruise;
@@ -134,7 +136,7 @@
     {{-- api locations --}}
     <div class="hotel-list-view">
         <div class="wrapper">
-            <div class="col-md-4 col-sm-6 switch-img clear-padding">
+            <div class="col-md-4 col-sm-6 col-xs-4 switch-img clear-padding">
                 @if(!empty($d->location->photos))
                     @if($d->location->id==35)
                         <img src="{{ isset($d->location->photos[0]) ? $d->location->photos[0]->filename : "" }}"
@@ -145,8 +147,8 @@
                     @endif
                 @endif
             </div>
-            <div class="col-md-6 col-sm-6 hotel-info">
-                <div class="padd-bot-10 padd-top-10">
+            <div class="col-md-6 col-sm-6 col-xs-8 hotel-info">
+                <div class="padd-top-10">
                     <div class="hotel-header">
                         <a class="location_name" href="javascript:void(0);"
                            onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail', 1)"
@@ -178,14 +180,14 @@
                             @endif
                         </div>
                     </div>
-                    <div class="mrg-5">
+                    <div class="mrg-5 font-13">
                         {{ str_replace($d->location->zip_code, '', $d->location->address) }}
                         - {{ $d->location->zip_code }}
                         {{-- <a href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail')">
 
                         </a> --}}
                     </div>
-                    <div class="hotel-desc padd-l-5">
+                    <div class="hotel-desc padd-l-5 hidden-xs">
                         <b>Type:</b> {{ $d->type_name }}<br>
                         @if($loc->shuttle_available==="1")
                             <b class="text-success">Free Shuttle</b><br>
@@ -218,10 +220,12 @@
                                 <div class="amenities"><i class="fa fa-check"></i> {{ $am->display_name }}</div>
                             @endforeach
                         @endif
-                        <div class="mrg-top-10"><a href="javascript:void(0);"
-                                                   onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail', 1)">More
-                                Details <i class="fa fa-arrow-right"></i></a></div>
+
                     </div>
+
+                    <div><a href="javascript:void(0);"
+                                               onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail', 1)">More
+                            Details <i class="fa fa-arrow-right"></i></a></div>
                 </div>
             </div>
             <div class="clearfix visible-sm-block"></div>
