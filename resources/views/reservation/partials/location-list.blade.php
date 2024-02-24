@@ -46,7 +46,7 @@
                         </a> --}}
                     </div>
 
-                    <div class="hotel-desc padd-l-5">
+                    <div class="hotel-desc padd-l-5 hidden-xs">
                         <b>Type:</b> Parking<br>
                         <b class="text-success">Free Shuttle</b><br>
                         <p>
