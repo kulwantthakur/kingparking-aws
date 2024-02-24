@@ -3,10 +3,10 @@
     @php($sold_out=0)
     <div class="hotel-list-view">
         <div class="wrapper">
-            <div class="col-md-4 col-sm-6 switch-img clear-padding">
+            <div class="col-md-4 col-sm-6 col-xs-4 switch-img clear-padding">
                 <img src="{{ asset('assets/images/location')."/".$d->image }}" alt="parking">
             </div>
-            <div class="col-md-6 col-sm-6 hotel-info">
+            <div class="col-md-6 col-sm-6 col-xs-8 hotel-info">
                 <div class="padd-bot-10">
                     <div class="hotel-header">
                         <a class="location_name" href="javascript:void(0);"
