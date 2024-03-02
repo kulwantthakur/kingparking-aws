@@ -11,14 +11,26 @@
     <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/logo/logo_blue.jpeg') }}">
      <!-- Global site tag (gtag.js) - Google Ads: 10829904137 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10829904137"></script>
+
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'AW-10829904137');
-      gtag('config', 'AW-11012097706');
-      gtag('config', 'AW-2381920186');
+      gtag('config', 'G-LC563RVXJS');
+      gtag('config', 'GTM-PQPBCF66');
+      // gtag('config', 'AW-10829904137');
+      // gtag('config', 'AW-11012097706');
+      // gtag('config', 'AW-2381920186');
+
     </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-PQPBCF66');</script>
+    <!-- End Google Tag Manager -->
     @include('partials.stylesheet')
     <style type="text/css">
       body{
@@ -35,6 +47,13 @@
     </style>
 </head>
 <body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PQPBCF66" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <div class="text-center main">
   <div class="col-md-2"></div>
   <div class="col-md-8 dvinner">
@@ -58,35 +77,35 @@
 @if(!empty($reservation_number))
 <!-- Event snippet for Confirm Booking conversion page -->
 <script>
-  gtag('event', 'conversion', {
-      'send_to': 'AW-10829904137/Q8HjCJqx_-gYEInyjKwo',
-      'value': 1.0,
-      'currency': 'USD',
-      'transaction_id': '{{ $reservation_number }}'
-  });
+  {{--gtag('event', 'conversion', {--}}
+  {{--    'send_to': 'AW-10829904137/Q8HjCJqx_-gYEInyjKwo',--}}
+  {{--    'value': 1.0,--}}
+  {{--    'currency': 'USD',--}}
+  {{--    'transaction_id': '{{ $reservation_number }}'--}}
+  {{--});--}}
 
-  // Implement
-  gtag('set', 'user_data', {
-  "email": {{ $email }},
-  "phone_number": {{ $phone }}
-  });
+  {{--// Implement--}}
+  {{--gtag('set', 'user_data', {--}}
+  {{--"email": {{ $email }},--}}
+  {{--"phone_number": {{ $phone }}--}}
+  {{--});--}}
 </script>
 
 <script>
-  function gtag_report_conversion(url) {
-    var callback = function () {
-      if (typeof(url) != 'undefined') {
-        window.location = url;
-      }
-    };
+  {{--function gtag_report_conversion(url) {--}}
+  {{--  var callback = function () {--}}
+  {{--    if (typeof(url) != 'undefined') {--}}
+  {{--      window.location = url;--}}
+  {{--    }--}}
+  {{--  };--}}
   
-    gtag('event', 'conversion', {
-        'send_to': 'AW-10845400454/A902CMmI8LYDEIbbvrMo',
-        'transaction_id': '{{ $reservation_number }}',
-        'event_callback': callback
-    });
-    return false;
-  }
+  {{--  gtag('event', 'conversion', {--}}
+  {{--      'send_to': 'AW-10845400454/A902CMmI8LYDEIbbvrMo',--}}
+  {{--      'transaction_id': '{{ $reservation_number }}',--}}
+  {{--      'event_callback': callback--}}
+  {{--  });--}}
+  {{--  return false;--}}
+  {{--}--}}
 </script>
 
 @endif

@@ -45,6 +45,7 @@
                 $('#location_id').val(id);
                 $('#go_to').val(go_to);
                 $('#api_location').val(api);
+                go_to='detail';
                 if(go_to=='detail'){
                     let from_date=$('#modal_check_in').val()!="" ? $('#modal_check_in').val():'<?= \Carbon\Carbon::now()->addDays(7)->format('m-d-Y') ?>';
                     let to_date=$('#modal_check_out').val()!="" ? $('#modal_check_out').val():'<?= \Carbon\Carbon::now()->addDays(12)->format('m-d-Y') ?>';
