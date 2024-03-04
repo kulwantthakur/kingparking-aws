@@ -12,7 +12,6 @@ use App\Helper\ApiHelper;
 
 class cronJobController extends Controller
 {
-
     public function getReviews(){
         $locations=Location::all();
         foreach($locations as $location){
@@ -133,6 +132,7 @@ class cronJobController extends Controller
                     ]);
                 }else{
                     $location->currency_code = $item->currency->code;
+                    $location->api_response = json_encode($item);
                     $location->save();
                 }
             }

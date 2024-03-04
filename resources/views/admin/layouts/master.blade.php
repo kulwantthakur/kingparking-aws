@@ -105,18 +105,6 @@
        </div>
        <div id="page-wrapper">
 
-            @if(Session::has('success'))
-                <p class="alert alert-success" style="position:relative; top:20px;margin-bottom:20px">
-                    {{Session::get('success')}}
-                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-                </p>
-            @endif
-            @if(Session::has('error'))
-            <p class="alert alert-error" style="position:relative; top:20px;margin-bottom:20px">
-                {{Session::get('error')}}
-                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-            </p>
-            @endif
             @yield('content')
             
         </div>

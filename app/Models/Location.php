@@ -53,4 +53,8 @@ class Location extends Model
     public function reservation(){
         return $this->hasOne(Reservation::class, 'location_id', 'location_id');
     }
+
+    public function airport(){
+        return $this->belongsTo(Airport::class);
+    }
 }

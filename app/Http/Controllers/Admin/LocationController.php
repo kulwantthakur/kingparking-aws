@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use Auth;
 use Session;
 use Carbon\Carbon;
+use App\Models\Airport;
 use App\Models\Location;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -13,7 +14,7 @@ class LocationController extends Controller
 {
 
     public function index(){
-        $data=Location::orderBy('name')->get();
+        $data=Location::with('airport')->orderBy('name')->get();
         $data=$data->sortBy('api_location');
         return view('admin.locations.index', compact('data'));
     }
@@ -28,7 +29,7 @@ class LocationController extends Controller
             
             Location::create($request->all());
 
-            session()->put("success","Location created successfully.");
+            session()->flash("success","Location created successfully.");
 
         } catch(\Exception $e){
 
@@ -42,11 +43,13 @@ class LocationController extends Controller
 
     public function edit(Location $location){
         $data['location'] = $location;
+        $data['airports'] = Airport::orderBy('name')->get();
         return view('admin.locations.edit', $data);
     }
 
     public function update(Location $location, Request $request){
-        $location->update(['price'=> $request->price]);
+        $location->update($request->all());
+        session()->flash("success","Location updated successfully.");
         return redirect()->route('admin.locations.index');
     }
 

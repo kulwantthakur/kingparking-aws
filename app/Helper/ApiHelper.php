@@ -119,66 +119,120 @@ class ApiHelper{
     }
 
     public static function availableLocations($airport_id, $from, $to, $type, $spots=1, $price_limit=0, $rooms=1, $guests=1){
-        $list=ApiHelper::searchLocations($airport_id);
+        //divide guest on rooms
+        $guest_array=Helpers::guestsArray($rooms, $guests);
+        $test_locations=[34, 126, 194, 195, 196];
+        $own_locations=[97, 117, 189, 102, 115, 45, 242];
+        //fixed commission locations
+        $flat_commission_locations = [218, 50 , 59 , 203, 201, 200, 199, 147, 239, 276];
+        //hide locations
+        $hide_locations = [77, 279];
+        // Merge arrays into one
+        $hideLocations = array_merge($test_locations, $own_locations, $flat_commission_locations, $hide_locations);
+
         $data=[];
-        if($price_limit !=0){
-            $price_limit=explode(",", $price_limit);
-        }
+        $locations = Location::where('airport_id', $airport_id)->orderBy('location_id', 'desc')->get();
+        foreach($locations as $location){
+            $location =  json_decode($location->api_response);
 
-        $list_arr=(array)$list;
-        if(!array_key_exists('data', $list_arr)){
-            //divide guest on rooms
-            $guest_array=Helpers::guestsArray($rooms, $guests);
-            $test_locations=[34, 126, 194, 195, 196];
-            $own_locations=[97, 117, 189, 102, 115, 45, 242];
-            //fixed commission locations
-            $flat_commission_locations = [218, 50 , 59 , 203, 201, 200, 199, 147, 239, 276];
-            //hide locations
-            $hide_locations = [77, 279];
-            // Merge arrays into one
-            $hideLocations = array_merge($test_locations, $own_locations, $flat_commission_locations, $hide_locations);
-            
-            foreach($list as $l){
-                //skip own, fixed commission and testing locations
-                if((in_array($l->id, $hideLocations) && app()->environment()==="production")){
-                    continue;
-                }
-                //get type
-                $types=ApiHelper::getType($l->id, $type);
-                if(!empty($types->$type)){
-                    $type_id=$types->$type[0]->id;
-                    $type_name=$types->$type[0]->name;
-                }
-                
-                //get price
-                if(!empty($type_id)){
-                    $get_cost = array('items' =>[array("type"=>$type, "from_date"=> $from, "to_date"=> $to, "number_of_spots"=> $spots, "number_of_rooms"=> $rooms, 'guests_in_rooms'=>$guest_array, "type_id"=>$type_id)], 'location_id'=>$l->id);
-                    $cost=ApiHelper::getCost($get_cost);
-                    if($cost->successful()){
-                        $cost=json_decode($cost);
-                        $sold_out=(string)$type."_sold_out";
+            //skip own, fixed commission and testing locations
+            if(!$location || (in_array($location->id, $hideLocations) && app()->environment()==="production")){
+                continue;
+            }
+            //get type
+            $types=ApiHelper::getType($location->id, $type);
+            if(!empty($types->$type)){
+                $type_id=$types->$type[0]->id;
+                $type_name=$types->$type[0]->name;
+            }
 
-                        if(!empty($cost->rates) && $cost->reservation->$sold_out==false){
-                            if($price_limit==0 || ($price > $price_limit[0] && $price < $price_limit[1])){
-                                $array=['location'=>$l, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];
-                                array_unshift($data, $array);
-                            }
-                        }else{
-                            $array=['location'=>$l, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];
-                                array_push($data, $array);
-                        }
+            //get price
+            if(!empty($type_id)){
+                $get_cost = array('items' =>[array("type"=>$type, "from_date"=> $from, "to_date"=> $to, "number_of_spots"=> $spots, "number_of_rooms"=> $rooms, 'guests_in_rooms'=>$guest_array, "type_id"=>$type_id)], 'location_id'=>$location->id);
+                $cost=ApiHelper::getCost($get_cost);
+                if($cost->successful()){
+                    $cost=json_decode($cost);
+                    $sold_out=(string)$type."_sold_out";
+
+                    if(!empty($cost->rates) && $cost->reservation->$sold_out==false){
+                        //if($price_limit==0 || ($price > $price_limit[0] && $price < $price_limit[1])){
+                            $array=['location'=>$location, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];
+                            array_unshift($data, $array);
+                        //}
+                    }else{
+                        $array=['location'=>$location, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];
+                        array_push($data, $array);
                     }
-                    // else{
-                    //     return json_decode($cost);
-                    // }
-                }else{
-                    $array=['location'=>$l, 'type_name'=>"Not available", 'type_id'=>0, 'cost'=>[]];
-                    array_push($data, $array);
                 }
-            }//end for loop
+            }else{
+                $array=['location'=>$location, 'type_name'=>"Not available", 'type_id'=>0, 'cost'=>[]];
+                array_push($data, $array);
+            }
         }
         return json_decode(json_encode($data));
     }
+
+//    public static function availableLocations($airport_id, $from, $to, $type, $spots=1, $price_limit=0, $rooms=1, $guests=1){
+//        $list=ApiHelper::searchLocations($airport_id);
+//        $data=[];
+//        if($price_limit !=0){
+//            $price_limit=explode(",", $price_limit);
+//        }
+//
+//        $list_arr=(array)$list;
+//        if(!array_key_exists('data', $list_arr)){
+//            //divide guest on rooms
+//            $guest_array=Helpers::guestsArray($rooms, $guests);
+//            $test_locations=[34, 126, 194, 195, 196];
+//            $own_locations=[97, 117, 189, 102, 115, 45, 242];
+//            //fixed commission locations
+//            $flat_commission_locations = [218, 50 , 59 , 203, 201, 200, 199, 147, 239, 276];
+//            //hide locations
+//            $hide_locations = [77, 279];
+//            // Merge arrays into one
+//            $hideLocations = array_merge($test_locations, $own_locations, $flat_commission_locations, $hide_locations);
+//
+//            foreach($list as $l){
+//                //skip own, fixed commission and testing locations
+//                if((in_array($l->id, $hideLocations) && app()->environment()==="production")){
+//                    continue;
+//                }
+//                //get type
+//                $types=ApiHelper::getType($l->id, $type);
+//                if(!empty($types->$type)){
+//                    $type_id=$types->$type[0]->id;
+//                    $type_name=$types->$type[0]->name;
+//                }
+//
+//                //get price
+//                if(!empty($type_id)){
+//                    $get_cost = array('items' =>[array("type"=>$type, "from_date"=> $from, "to_date"=> $to, "number_of_spots"=> $spots, "number_of_rooms"=> $rooms, 'guests_in_rooms'=>$guest_array, "type_id"=>$type_id)], 'location_id'=>$l->id);
+//                    $cost=ApiHelper::getCost($get_cost);
+//                    if($cost->successful()){
+//                        $cost=json_decode($cost);
+//                        $sold_out=(string)$type."_sold_out";
+//
+//                        if(!empty($cost->rates) && $cost->reservation->$sold_out==false){
+//                            if($price_limit==0 || ($price > $price_limit[0] && $price < $price_limit[1])){
+//                                $array=['location'=>$l, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];
+//                                array_unshift($data, $array);
+//                            }
+//                        }else{
+//                            $array=['location'=>$l, 'type_name'=>$type_name, 'type_id'=>$type_id, 'cost'=>$cost];
+//                                array_push($data, $array);
+//                        }
+//                    }
+//                    // else{
+//                    //     return json_decode($cost);
+//                    // }
+//                }else{
+//                    $array=['location'=>$l, 'type_name'=>"Not available", 'type_id'=>0, 'cost'=>[]];
+//                    array_push($data, $array);
+//                }
+//            }//end for loop
+//        }
+//        return json_decode(json_encode($data));
+//    }
     
     public static function locationTypeAndCost($id, $from, $to, $location_type='both', $spots=1, $type_id=0, $rooms=1, $guests=1, $guest_array=[]){
         $data=[];

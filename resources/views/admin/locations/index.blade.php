@@ -17,8 +17,8 @@
 			<h4 class="page-title">All Locations</h4> </div>
            
 			<div class="col-lg-9 col-sm-8 col-md-8 col-xs-12">
-				<a href="{{ url('admin/getlocations') }}" class="btn btn-danger pull-right m-l-20 hidden-xs hidden-sm waves-effect waves-light"><i class="fa fa-refresh"></i> Sync
-				</a>
+{{--				<a href="{{ url('admin/getlocations') }}" class="btn btn-danger pull-right m-l-20 hidden-xs hidden-sm waves-effect waves-light"><i class="fa fa-refresh"></i> Sync--}}
+{{--				</a>--}}
 				<ol class="breadcrumb">
 					<li><a href="{{ url('admin/dashboard') }}">Dashboard</a></li>
 					<li class="active">All Locations</li>
@@ -26,15 +26,6 @@
 			</div>
 			<!-- /.col-lg-12 -->
 		</div>
-
-		@if(Session::has('msg'))
-		<div class="col-md-12">
-			<p class="alert alert-success">
-				 {{ Session::get('msg') }}
-				<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
-			</p>
-		</div>
-		@endif
 
 		<div class="row">
 			<div class="col-sm-12">
@@ -46,11 +37,20 @@
                         </a>
                     </div>
 					<div class="table-responsive">
+						@if(Session::has('success'))
+							<div class="col-md-12">
+								<p class="alert alert-success">
+									{{ Session::get('success') }}
+									<a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+								</p>
+							</div>
+						@endif
 						<table id="myTable" class="table">
 							<thead>
 								<tr>
 									<th>#</th>
 									<th>Name</th>
+									<th>Airport</th>
 									<th>Price</th>
 									<th>City</th>
 									<th>Api</th>
@@ -65,6 +65,7 @@
 								<tr>
 									<td>{{ $d->id }}</td>
 									<td>{{ $d->display_name }}</td>
+									<td>{{ $d->airport?->name }}</td>
 									<td>@if($d->price) {{ $d->price }} @else {{ "-" }} @endif</td>
 									<td>{{ $d->city }}</td>
 									<td>{{ $d->api_location == 1 ? "Yes":"No" }}</td>
@@ -76,11 +77,11 @@
 									</td>
 									<td>{{ $d->country }}</td>
 									<td>
-										@if($d->api_location==1)
-											<span>-</span>
-										@else
+{{--										@if($d->api_location==1)--}}
+{{--											<span>-</span>--}}
+{{--										@else--}}
 										<a href="{{ route('admin.locations.edit', ['location'=>$d->id]) }}"><i class="fa fa-edit"></i></a>
-										@endif
+{{--										@endif--}}
 										{{-- <a href="#"><i class="fa fa-trash"></i></a> --}}
 									</td>
 								</tr>
