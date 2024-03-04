@@ -65,7 +65,7 @@
 								<tr>
 									<td>{{ $d->id }}</td>
 									<td>{{ $d->display_name }}</td>
-									<td>{{ $d->airport?->name }}</td>
+									<td>{{ isset($d->airport) ? $d->airport->name : '' }}</td>
 									<td>@if($d->price) {{ $d->price }} @else {{ "-" }} @endif</td>
 									<td>{{ $d->city }}</td>
 									<td>{{ $d->api_location == 1 ? "Yes":"No" }}</td>
