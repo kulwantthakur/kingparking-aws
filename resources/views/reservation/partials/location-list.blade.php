@@ -59,11 +59,11 @@
                                 ?>
                         </p>
                         <p style="color: green;"><b>Available spots:</b> Available</p>
-    <span class="hidden-xs">
-                        <div class="amenities"><i class="fa fa-check"></i> Security</div>
-                        <div class="amenities"><i class="fa fa-check"></i> 24/7 Front Desk</div>
-                        <div class="amenities"><i class="fa fa-check"></i> Free Internet/Wifi</div>
-        </span>
+                        <span class="hidden-xs">
+                            <div class="amenities"><i class="fa fa-check"></i> Security</div>
+                            <div class="amenities"><i class="fa fa-check"></i> 24/7 Front Desk</div>
+                            <div class="amenities"><i class="fa fa-check"></i> Free Internet/Wifi</div>
+                        </span>
                     </div>
 
                     <div><a href="javascript:void(0);"

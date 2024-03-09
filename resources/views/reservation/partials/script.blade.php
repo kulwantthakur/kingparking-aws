@@ -2,6 +2,7 @@
 <script>
     /* Price Range Slider */
     $(function() {
+        $("#continue").attr('disabled', false);
         var price=$("#price_range").val();
         if(price!=""){
             price=JSON.parse("["+price.toString()+"]");
