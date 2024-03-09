@@ -64,25 +64,10 @@
 										Room Type: <b>{{ $types->type_name }}</b>
 										@endif
 									</div>
-
 									{{-- <div class="padd-bot-10">
 										<i class="fa fa-clock-o"></i>
 										Minimum booking days: <b>{{ $location->minimum_booking_days }} days</b>
 									</div> --}}
-
-									{{-- @if($res['type']=="parking")
-										<div class="padd-bot-10">
-											<i class="fa fa-map-marker"></i>
-											Spots: <b>{{ $res['spots'] }}</b>
-										</div>
-									@else
-										<div class="padd-bot-10">
-											<i class="fa fa-home"></i>
-											Number of rooms: <b>{{ $res['room'] }}</b><br>
-											<i class="fa fa-users"></i>
-											Guests in rooms: <b>{{ $res['guests'] }}</b>
-										</div>
-									@endif --}}
 
 									@if($location->directions)
 									<div class="padd-bot-10">
@@ -90,7 +75,6 @@
 										Directions: <b>{{ $location->directions }}</b>
 									</div>
 									@endif
-
 								</div>
 								<div class="clearfix visible-sm-block"></div>
 								{{-- <div class="col-md-1 text-center">

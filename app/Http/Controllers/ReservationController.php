@@ -189,9 +189,9 @@ class ReservationController extends Controller
         $location=ApiHelper::locationById($res['location_id']);
         //divide guest on rooms
         $guest_array=Helpers::guestsArray($res['room'], $res['guests']);
-        $types=ApiHelper::locationTypeAndCost($res['location_id'], $res['from'], $res['to'], $booking_type, $res['spots'], $type_id, $res['room'], $res['guests'], $guest_array);
-        $types=$types[0];
-    
+        $allTypes=ApiHelper::locationTypeAndCost($res['location_id'], $res['from'], $res['to'], $booking_type, $res['spots'], $type_id, $res['room'], $res['guests'], $guest_array);
+        $types=$allTypes[0];
+
         $service_fee=Helpers::getServiceFee($location->currency->code);
         $grand_total=$types->cost->reservation->grand_total + $service_fee;
         $pay_now=$grand_total - $types->cost->reservation->due_at_location;
@@ -206,7 +206,7 @@ class ReservationController extends Controller
         $res['number_of_days']=$types->cost->reservation->totals->$booking_type->number_of_days;
 
         Session::put('reservation', $res);
-        return view('reservation.summary', compact('location', 'types'));
+        return view('reservation.summary', compact('location', 'types', 'allTypes'));
     }
 
     public function updateDateTime(Request $request){

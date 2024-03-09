@@ -46,7 +46,7 @@
                         </a> --}}
                     </div>
 
-                    <div class="hotel-desc padd-l-5 hidden-xs">
+                    <div class="hotel-desc padd-l-5">
                         <b>Type:</b> Parking<br>
                         <b class="text-success">Free Shuttle</b><br>
                         <p>
@@ -187,7 +187,7 @@
 
                         </a> --}}
                     </div>
-                    <div class="hotel-desc padd-l-5 hidden-xs">
+                    <div class="hotel-desc padd-l-5">
                         <b>Type:</b> {{ $d->type_name }}<br>
                         @if($loc->shuttle_available==="1")
                             <b class="text-success">Free Shuttle</b><br>
@@ -217,7 +217,7 @@
 
                         @if($d->location->amenities)
                             @foreach($d->location->amenities as $am)
-                                <div class="amenities"><i class="fa fa-check"></i> {{ $am->display_name }}</div>
+                                <div class="amenities hidden-xs"><i class="fa fa-check"></i> {{ $am->display_name }}</div>
                             @endforeach
                         @endif
 
