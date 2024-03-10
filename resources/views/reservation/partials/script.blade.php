@@ -148,7 +148,8 @@
                     $('#check_in_msg').text('Please choose date after '+  now.toLocaleString());
                     return false;
                 }
-                $("#continue").attr('disabled', true);
+                // $("#continue").attr('disabled', true);
+                // $("#continue").text('Loading...');
 
                 let queryString='location='+$('#location_id').val()+'&check_in='+check_in+'&check_out='+check_out+'&type=parking&go_to='+$('#go_to').val();
                 let link=base_url+'/reservation/detail?'+queryString;
@@ -158,6 +159,13 @@
                 window.location.href=link;
             }
         });
+
+        // function enableContinueBtn(){
+        //     setTimeout(function () {
+        //         $("#continue").text('Continue');
+        //         $("#continue").attr('disabled', false);
+        //     }, 1500);
+        // }
         
         var interval;
         function reloadPage(){

@@ -1,5 +1,13 @@
 @extends('layouts.master')
 
+@push('style')
+<style>
+	.price-box{
+		padding: 10px !important;
+	}
+</style>
+@endpush
+
 @section('content')
 	<!-- START: PAGE TITLE -->
 	{{-- <div class="row page-title">
@@ -80,6 +88,36 @@
 								{{-- <div class="col-md-1 text-center">
 									<a href="{{ url()->previous() }}">BACK</a>
 								</div> --}}
+							</div>
+						</div>
+
+
+						<div class="location-box mrg-top-15">
+							<h4 class="header-box">Parking Type</h4>
+							<div class="row">
+								@foreach($allTypes as $t)
+								<div class="col-md-6">
+									<a href="{{ url('reservation/summary').'?type_id='.$t->type_id }}">
+										<div class="select_type_button">
+											<div class="price-box price pull-left" @if($t->type_id==Request::query('type_id')) style="background: black;" @endif>
+												{{ Helpers::getCurrency($location->currency->code)."".$t->price }}
+												<br>
+												PER DAY
+											</div>
+											<div class="pull-right">
+												<div class="font-15 mrg-top-10">
+													@if($t->type_id==Request::query('type_id'))
+														<i class="fa fa-check-circle"></i>
+														Selected >
+													@else
+														Select >
+													@endif
+													<small>{{ $t->type_name }}</small></div>
+											</div>
+										</div>
+									</a>
+								</div>
+								@endforeach
 							</div>
 						</div>
 						

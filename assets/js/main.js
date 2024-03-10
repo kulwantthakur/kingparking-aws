@@ -43,5 +43,4 @@ function openModal(id){
 }
 function closeModal(id){
   $('#'+id).modal("hide");
-  $("#continue").attr('disabled', true);
 }

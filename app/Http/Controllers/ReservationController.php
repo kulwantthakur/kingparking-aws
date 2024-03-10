@@ -189,8 +189,16 @@ class ReservationController extends Controller
         $location=ApiHelper::locationById($res['location_id']);
         //divide guest on rooms
         $guest_array=Helpers::guestsArray($res['room'], $res['guests']);
-        $allTypes=ApiHelper::locationTypeAndCost($res['location_id'], $res['from'], $res['to'], $booking_type, $res['spots'], $type_id, $res['room'], $res['guests'], $guest_array);
-        $types=$allTypes[0];
+        $allTypes=ApiHelper::locationTypeAndCost($res['location_id'], $res['from'], $res['to'], $booking_type, $res['spots'], 0, $res['room'], $res['guests'], $guest_array);
+
+        //get currently selected type details
+        $types=collect($allTypes)->filter(function($value, $key) use ($type_id){
+            if($value->type_id==$type_id){
+                return $value;
+            }
+        })->values()->toArray();
+        $types=$types[0];
+
 
         $service_fee=Helpers::getServiceFee($location->currency->code);
         $grand_total=$types->cost->reservation->grand_total + $service_fee;

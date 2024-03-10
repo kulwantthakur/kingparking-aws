@@ -245,11 +245,12 @@ class ApiHelper{
                 $cost=json_decode($cost);
                 $price=$cost->rates[0]->price;
                 $array=['type_id'=>$type->id, 'type_name'=>$type->name, 'price'=>$price, 'cost'=>$cost];
-                if($type_id==0){
-                    array_push($data, $array);
-                }else if($type_id==$type->id){
-                    array_push($data, $array);
-                }
+                $data[] = $array;
+//                if($type_id==0){
+//                    array_push($data, $array);
+//                }else if($type_id==$type->id){
+//                    array_push($data, $array);
+//                }
             }else{
                 return json_decode($cost);
             }
