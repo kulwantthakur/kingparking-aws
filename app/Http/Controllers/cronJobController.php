@@ -131,8 +131,12 @@ class cronJobController extends Controller
                         'currency_code' => $item->currency->code
                     ]);
                 }else{
-                    $location->currency_code = $item->currency->code;
                     $location->api_response = json_encode($item);
+                    $location->address = $item->address;
+                    $location->longitude = $item->longitude;
+                    $location->latitude = $item->latitude;
+                    $location->city = $item->city;
+                    $location->currency_code = $item->currency->code;
                     $location->save();
                 }
             }

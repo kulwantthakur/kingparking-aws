@@ -3,7 +3,7 @@
 @section('content')
 @php
 $sold_out=0;
-
+$res=Session::get('booking');
 @endphp
 <!-- START: BOOKING TAB -->
 <div class="row booking-tab">
@@ -180,7 +180,7 @@ $sold_out=0;
 
 
 				@php
-				$currency=Helpers::getCurrency($location->currency);
+				$currency=Helpers::getCurrency($location->currency_code);
 				@endphp
 				<div class="col-md-4 col-sm-4 booking-sidebar">
 					<div class="sidebar-item">
@@ -217,7 +217,7 @@ $sold_out=0;
 							<div class="padd-bot-10">
 								Service Fee
 								<span class="pull-right">
-									{{ $currency."".Helpers::getServiceFee("USD") }}
+									{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}
 								</span>
 							</div>
 

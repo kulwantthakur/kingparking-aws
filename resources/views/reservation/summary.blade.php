@@ -280,11 +280,7 @@
 
 								<div class="padd-bot-10">Service Fee
 									<span class="pull-right">
-										@if($location->currency->code=="CAD")
-										{{ $currency."".Helpers::convertTo("USD", Helpers::getServiceFee($location->currency->code), "CAD") }}
-										@else
-										{{ $currency."".Helpers::convertTo("USD", Helpers::getServiceFee($location->currency->code)) }}
-										@endif
+										{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}
 									</span>
 								</div>
 								@if($types->cost->reservation->tax_total!=0)

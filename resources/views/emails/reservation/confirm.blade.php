@@ -42,7 +42,7 @@ if($data['action']=="create"){
 			<th style="color: red;">
 				Coupon Code: {{ $res['coupon'] }}
 			</th>
-			<td style="color: red;">-$5.00</td>
+			<td style="color: red;">-{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}</td>
 		</tr>
 		@endif
 		@foreach($res['fees_details'] as $fee)
@@ -61,7 +61,7 @@ if($data['action']=="create"){
 			<th>
 				Service Fee
 			</th>
-			<td>{{ $currency.Helpers::getServiceFee($location->currency->code) }}</td>
+			<td>{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}</td>
 		</tr>
 		@if($res["taxes"]!=0)
 		<tr>

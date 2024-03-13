@@ -56,12 +56,12 @@ class Helpers{
     
     public static function convertTo($from, $amount, $to="USD"){
         if($from=="USD" && $to=="USD"){
-            return round($amount, 2);
+            return sprintf("%.2f", $amount);
         }else{
             $url="https://api.exchangeratesapi.io/v1/convert?access_key=2ed4e282240f53a61426fca770c32ad3&from=".$from."&to=".$to."&amount=".$amount;
             $response=Http::GET($url);
             $response=json_decode($response);
-            return round($response->result, 2);
+            return sprintf("%.2f", $response->result);
         }
     }
     

@@ -25,7 +25,7 @@ if($data['action']=="create"){
 	<p><b>Check out: </b> {{ Helpers::getStringDate($res['to'], 'Y-m-d H:i:s', 'd M Y h:i a') }}</p>
 	<p><b>Location phone: </b> {{ $location->phone_number }}</p>
 	@php
-	$currency="$"; @endphp
+	$currency= Helpers::getCurrency($location->currency_code); @endphp
 	<table width="100%">
 		<tbody><tr>
 			<th>
@@ -38,14 +38,14 @@ if($data['action']=="create"){
 			<th style="color: red;">
 				Coupon Code: {{ $res['coupon'] }}
 			</th>
-			<td style="color: red;">-$5.00</td>
+			<td style="color: red;">-{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}</td>
 		</tr>
 		@endif
 		<tr>
 			<th>
 				Service Fee
 			</th>
-			<td>{{ $currency."5" }}</td>
+			<td>{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}</td>
 		</tr>
 	</tbody>
 </table>

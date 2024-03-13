@@ -45,7 +45,9 @@ class ParkingController extends Controller
         $data['number_of_days']=$daysDifference;
         $data['spots'] = 1;
         $data['sub_total']=$daysDifference * $location->price * 1;
-        $data['grand_total']= (float)$data['sub_total'] + Helpers::getServiceFee($location->currency_code);
+        $serviceFee = Helpers::getServiceFee($location->currency_code);
+        $data['grand_total']= (float)$data['sub_total'] + (float)$serviceFee;
+        $data['service_fee'] = $serviceFee;
         $data['location']=$location;
         Session::put('booking', $data);
         return view('reservation.parking-summary', $data);
@@ -59,17 +61,21 @@ class ParkingController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location']->id);
 
-            if($request->has('phone') && $this->isBlockedCustomer($request->all())){
-                return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
-            }
-            
-            $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
-            $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
-            
-            Log::info('2: User IP address '. $ipAddress);
+            if (app()->isProduction()) {
 
-            if (isset($ipDetails['country']) && !in_array($ipDetails['country'], ['US', 'CA'])) {
-                return redirect()->back()->withErrors(['error'=>"You are not allowed to process this request!"]);
+                if ($request->has('phone') && $this->isBlockedCustomer($request->all())) {
+                    return redirect()->back()->withErrors(['error' => "Failed to process your request!"])->withInput();
+                }
+
+                $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
+                $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
+
+                Log::info('2: User IP address ' . $ipAddress);
+
+                if (isset($ipDetails['country']) && !in_array($ipDetails['country'], ['US', 'CA'])) {
+                    return redirect()->back()->withErrors(['error' => "You are not allowed to process this request!"]);
+                }
+
             }
             
             if(!$request->has('agree')){
@@ -175,9 +181,9 @@ class ParkingController extends Controller
             if($request->has('coupon')){
                 $coupon=Coupon::where('coupon', $request->coupon)->where('status', false)->first();
                 if($coupon && $coupon->status==0){
-                    $pay_now = $pay_now - 5;
+                    $pay_now = (float)$pay_now - (float)$res['service_fee'];
                     $res['pay_now']=$pay_now;
-                    $res['grand_total'] = $res['grand_total'] - 5;
+                    $res['grand_total'] = (float)$res['grand_total'] - (float)$res['service_fee'];
                     $res['coupon']=$request->coupon;
                     $res['coupon_applied']=1;
                     Session::put('booking', $res);
@@ -185,13 +191,13 @@ class ParkingController extends Controller
                 }
             }
             
-            $usd_amount=Helpers::convertTo('USD', (string)$pay_now);
-           
+            $convertedAmount=Helpers::convertTo($res['location']->currency_code, (string)$pay_now);
+
             $transaction_id=0;
             if(Session::has('transaction_id')){
                 $transaction_id=Session::get('transaction_id');
             }{
-                $charge_response=$this->chargeCustomer($user, $usd_amount, $reservation->id);
+                $charge_response=$this->chargeCustomer($user, $convertedAmount, $reservation->id);
                 $transaction_id=Session::get('transaction_id');
                 if($charge_response!=""){
                     $data=['user'=>$user, 'msg'=>$charge_response, 'location'=>$res['location']];
@@ -232,7 +238,7 @@ class ParkingController extends Controller
                             'reservation_number' => $reservation_number,
                             'total_price'=> $res['grand_total'],
                             'paid' => $pay_now,
-                            'paid_usd' => $usd_amount,
+                            'paid_usd' => $convertedAmount,
                             'transaction_id' => $transaction_id,
                             'email_data' => json_encode($emailData),
                             'reservation_data' => json_encode($res)
@@ -420,11 +426,11 @@ class ParkingController extends Controller
         
         $res_data=Session::get('booking_update');
         $paid=$res->paid+$res_data['pay_now'];
-        $usd_amount=Helpers::convertTo($res->currency_code, (string)$res_data['pay_now']);
+        $convertedAmount=Helpers::convertTo($res->currency_code, (string)$res_data['pay_now']);
         $array=[];
 
         if((float)$res_data['pay_now'] > 0){
-            $response=$this->chargeCustomer($res->user, $usd_amount, $res->id);
+            $response=$this->chargeCustomer($res->user, $convertedAmount, $res->id);
             $array=['status_code'=>200, 'text'=>$response];
         }else if((bool)$res_data["refundable"]==true){
             $return_amount_usd=Helpers::convertTo($res->currency_code, str_replace("-", "", $res_data['pay_now']));
@@ -442,7 +448,7 @@ class ParkingController extends Controller
             'check_out'=>$res_data['to'],
             'transaction_id'=>$res->transaction_id,
             'paid'=>$paid,
-            'paid_usd'=>$usd_amount+ $res->paid_usd
+            'paid_usd'=>$convertedAmount+ $res->paid_usd
         ]);
 
         $emailData = [

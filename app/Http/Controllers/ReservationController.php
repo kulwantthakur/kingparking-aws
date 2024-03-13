@@ -150,13 +150,14 @@ class ReservationController extends Controller
             return back();
         }else if($request->has('go_to') && $request->go_to=="summary"){
             $types=$types[0];
-            $service_fee=Helpers::getServiceFee($location->currency->code);
-            $grand_total=$types->cost->reservation->grand_total + $service_fee;
+            $serviceFee = Helpers::getServiceFee($location->currency->code);
+            $grand_total=$types->cost->reservation->grand_total + $serviceFee;
             $pay_now=$grand_total - $types->cost->reservation->due_at_location;
             
             $res['type_name']=$types->type_name;
             $res['pay_now']=$pay_now;
             $res['grand_total']=$grand_total;
+            $res['service_fee'] = $serviceFee;
             $res['taxes']=$types->cost->reservation->tax_total;
             $res['fees']=$types->cost->reservation->fees_total;
             $res['fees_details']=$types->cost->reservation->fees;
@@ -191,7 +192,7 @@ class ReservationController extends Controller
         $guest_array=Helpers::guestsArray($res['room'], $res['guests']);
         $allTypes=ApiHelper::locationTypeAndCost($res['location_id'], $res['from'], $res['to'], $booking_type, $res['spots'], 0, $res['room'], $res['guests'], $guest_array);
 
-        //get currently selected type details
+        //get currently selected location type details
         $types=collect($allTypes)->filter(function($value, $key) use ($type_id){
             if($value->type_id==$type_id){
                 return $value;
@@ -200,13 +201,14 @@ class ReservationController extends Controller
         $types=$types[0];
 
 
-        $service_fee=Helpers::getServiceFee($location->currency->code);
-        $grand_total=$types->cost->reservation->grand_total + $service_fee;
+        $serviceFee = Helpers::getServiceFee($location->currency->code);
+        $grand_total=$types->cost->reservation->grand_total + $serviceFee;
         $pay_now=$grand_total - $types->cost->reservation->due_at_location;
 
         $res['type_name']=$types->type_name;
         $res['pay_now']=$pay_now;
         $res['grand_total']=$grand_total;
+        $res['service_fee'] = $serviceFee;
         $res['taxes']=$types->cost->reservation->tax_total;
         $res['fees']=$types->cost->reservation->fees_total;
         $res['fees_details']=$types->cost->reservation->fees;
@@ -235,19 +237,21 @@ class ReservationController extends Controller
 
             Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location_id']);
 
-            if($request->has('phone') && $this->isBlockedCustomer($request->all())){
-                return redirect()->back()->withErrors(['error'=>"Failed to process your request!"])->withInput();
-            }
-            
-            $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
-            $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
+            if (app()->isProduction()) {
+                if ($request->has('phone') && $this->isBlockedCustomer($request->all())) {
+                    return redirect()->back()->withErrors(['error' => "Failed to process your request!"])->withInput();
+                }
 
-            Log::info('1: User IP address '. $ipAddress);
+                $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
+                $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
 
-            if (!in_array($ipDetails['country'], ['US', 'CA'])) {
-                return redirect()->back()->withErrors(['error'=>"You are not allowed to process this request!"]);
+                Log::info('1: User IP address ' . $ipAddress);
+
+                if (!in_array($ipDetails['country'], ['US', 'CA'])) {
+                    return redirect()->back()->withErrors(['error' => "You are not allowed to process this request!"]);
+                }
             }
-            
+
             if(!$request->has('agree')){
                 return redirect()->back()->withErrors(['error'=>"You must agree to the cancellation policy!"])->withInput();
             }
@@ -350,9 +354,9 @@ class ReservationController extends Controller
             if($request->has('coupon')){
                 $coupon=Coupon::where('coupon', $request->coupon)->where('status', false)->first();
                 if($coupon && $coupon->status==0){
-                    $pay_now = $pay_now - 5;
+                    $pay_now = (float)$pay_now - (float)$res['service_fee'];
                     $res['pay_now']=$pay_now;
-                    $res['grand_total'] = $res['grand_total'] - 5;
+                    $res['grand_total'] = (float)$res['grand_total'] - (float)$res['service_fee'];
                   
                     $res['coupon']=$request->coupon;
                     $res['coupon_applied']=1;
@@ -361,7 +365,7 @@ class ReservationController extends Controller
                 }
             }
             
-            $usd_amount=Helpers::convertTo($location->currency->code, (string)$pay_now);
+            $convertedAmount=Helpers::convertTo($location->currency->code, (string)$pay_now);
            
             $transaction_id=0;
             if(Session::has('transaction_id') && Session::get('transaction_id') !="0"){
@@ -369,7 +373,7 @@ class ReservationController extends Controller
             }{
                 // $statement = \DB::select("SHOW TABLE STATUS LIKE 'reservations'");
                 // $nextId = $statement[0]->Auto_increment; 
-                $charge_response=$this->chargeCustomer($user, $usd_amount, $reservation->id);
+                $charge_response=$this->chargeCustomer($user, $convertedAmount, $reservation->id);
                 $transaction_id=Session::get('transaction_id');
                 if($charge_response!=""){
                     $location = Location::where('location_id', $location->id)->first();
@@ -460,7 +464,7 @@ class ReservationController extends Controller
                                     'reservation_number' => $data->reservation_number,
                                     'total_price'=> $res['grand_total'],
                                     'paid' => $pay_now,
-                                    'paid_usd' => $usd_amount,
+                                    'paid_usd' => $convertedAmount,
                                     'transaction_id' => $transaction_id,
                                     'api_data' =>  json_encode($data),
                                     'email_data' => json_encode($emailData),
@@ -711,13 +715,13 @@ class ReservationController extends Controller
             $res=Session::get('reservation_update');
             $paid=$db->paid+$res['pay_now'];
             $dates=$res_data->history[0]->dates[0];
-            $usd_amount=Helpers::convertTo($res_data->history[0]->location->currency->code, (string)$res['pay_now']);
+            $convertedAmount=Helpers::convertTo($res_data->history[0]->location->currency->code, (string)$res['pay_now']);
             $array=[];
 
             Log::info('updating reservation: '.$request->id.' paying: '.$res['pay_now']);
 
             if((float)$res['pay_now'] > 0){
-                $response=$this->chargeCustomer($user, $usd_amount, $db->id);
+                $response=$this->chargeCustomer($user, $convertedAmount, $db->id);
                 $array=['status_code'=>200, 'text'=>$response];
             }else if((bool)$res["refundable"]==true){
                 $return_amount_usd=Helpers::convertTo($res_data->history[0]->location->currency->code, str_replace("-", "", $res['pay_now']));
@@ -756,7 +760,7 @@ class ReservationController extends Controller
                     'check_out'=>$res['to'],
                     'transaction_id'=>$db->transaction_id,
                     'paid'=>$paid,
-                    'paid_usd'=>$usd_amount+ $db->paid_usd
+                    'paid_usd'=>$convertedAmount+ $db->paid_usd
                 ]);
 
                 $emailData = [
