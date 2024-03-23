@@ -17,6 +17,7 @@ trait Payment{
             $login_id=env('AUTHORIZE_PAYMENT_API_LOGIN_ID');
             $trans_key=env('AUTHORIZE_PAYMENT_TRANSACTION_KEY');
         }
+
         $merchantAuthentication = new AnetAPI\MerchantAuthenticationType();
         $merchantAuthentication->setName($login_id);
         $merchantAuthentication->setTransactionKey($trans_key);

@@ -22,7 +22,7 @@ class Constant {
     ];
     const BLOCKED_EMAIL_DNS =
     [
-        '@aol.com'
+//        '@aol.com'
     ];
  }
 

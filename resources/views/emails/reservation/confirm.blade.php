@@ -37,7 +37,7 @@ if($data['action']=="create"){
 			</th>
 			<td>{{ $currency."".$data['sub_total'] }}</td>
 		</tr>
-		@if(isset($res['coupon_applied']) && $res['coupon_applied']==1)
+		@if(isset($res['coupon']))
 		<tr>
 			<th style="color: red;">
 				Coupon Code: {{ $res['coupon'] }}

@@ -52,7 +52,7 @@
 						<i class="fa fa-ship"></i>
 						<div class="service-desc">
 							<h5>CRUISE BOOKING</h5>
-							<p>KingParking.us provides travelers the most affordable and convenient Cruise Booking</p>
+							<p>KingParking.us provides travelers the most affordable and convenient Cruise Port Booking</p>
 						</div>
 					</div>
 					<div class="clearfix"></div>

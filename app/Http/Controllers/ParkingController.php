@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use DB;
 use Illuminate\Support\Str;
 use Helpers;
 use Carbon\Carbon;
@@ -21,6 +22,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use App\Constants\Constant;
+use Mockery\Exception;
 
 class ParkingController extends Controller
 {
@@ -44,7 +46,7 @@ class ParkingController extends Controller
         $data['to']=$to;
         $data['number_of_days']=$daysDifference;
         $data['spots'] = 1;
-        $data['sub_total']=$daysDifference * $location->price * 1;
+        $data['sub_total']=$daysDifference * $location->price * 1;//1 spot always
         $serviceFee = Helpers::getServiceFee($location->currency_code);
         $data['grand_total']= (float)$data['sub_total'] + (float)$serviceFee;
         $data['service_fee'] = $serviceFee;
@@ -134,7 +136,10 @@ class ParkingController extends Controller
                 'currency_code'=>'USD',
                 'plate_number' => $request->plate_number,
                 'vehicle_model' => $request->vehicle_model,
-                'vehicle_color' => $request->vehicle_color
+                'vehicle_color' => $request->vehicle_color,
+                'service_fee'=>$res['service_fee'],
+                'sub_total'=>$res['sub_total'],
+                'number_of_days'=>$res['number_of_days']
             ]);
             //end save
 
@@ -185,7 +190,6 @@ class ParkingController extends Controller
                     $res['pay_now']=$pay_now;
                     $res['grand_total'] = (float)$res['grand_total'] - (float)$res['service_fee'];
                     $res['coupon']=$request->coupon;
-                    $res['coupon_applied']=1;
                     Session::put('booking', $res);
                     $coupon_applied=1;
                 }
@@ -219,19 +223,6 @@ class ParkingController extends Controller
             $reservation_number="RKP".$reservation->id;
             if($transaction_id !=0 || app()->environment()==="local"){
                 Helpers::generateQRCode($reservation_number);
-                $res_type='parking';
-
-                $emailData = [
-                    'action'=>'create',
-                    'transaction_id'=>$transaction_id,
-                    'reservation_number'=>$reservation_number,
-                    'sub_total'=>$res['sub_total'],
-                    'pay_now'=>$pay_now,
-                    'email'=>$email,
-                    'name'=>$name,
-                    'phone'=>$phone,
-                    'reservation'=>$reservation->toArray()
-                ];
 
                 Reservation::where('id', $reservation->id)->update(
                         [
@@ -240,14 +231,16 @@ class ParkingController extends Controller
                             'paid' => $pay_now,
                             'paid_usd' => $convertedAmount,
                             'transaction_id' => $transaction_id,
-                            'email_data' => json_encode($emailData),
+                            'email_data' => '',
                             'reservation_data' => json_encode($res)
                         ]
                 );
 
+                $emailData = $this->transformConfirmParkingEmailData($reservation->refresh(), $pay_now, $res['sub_total']);
+
                 Mail::to(env('KP_EMAIL'))
                 ->cc($email)
-                ->send(new \App\Mail\ConfirmParking($emailData, $res['location']));
+                ->send(new \App\Mail\ConfirmParking($emailData));
 
                 Session::forget('transaction_id');
                 Session::forget('booking');
@@ -389,17 +382,17 @@ class ParkingController extends Controller
 
         $numberOfDays = Carbon::parse($from)->diffInDays(Carbon::parse($to)) + 1;
         $daysDifference = $numberOfDays-(Carbon::parse($res->check_in)->diffInDays(Carbon::parse($res->check_out)) +1);
-        $sub_total=$numberOfDays * $location->price * $spots;
+        $sub_total= number_format($numberOfDays * $location->price * $spots, 2);
 
         $grand_total = (float)$sub_total;
-//        if (is_null($res->coupon)){
-//            $grand_total += (float)Helpers::getServiceFee("USD");
-//        }
-        $pay_now=number_format($grand_total - $res->paid, 2);
+        if (is_null($res->coupon)){
+            $grand_total += (float)Helpers::getServiceFee($location->currency_code);
+        }
+
+        $pay_now=number_format($grand_total - (float)$res->paid, 2);
 
         if($refundable==false && $pay_now<0){
             $pay_now=0;
-            $subtotal_difference=0;
         }
         
         $data=[];
@@ -421,62 +414,68 @@ class ParkingController extends Controller
     }
 
     public function update(Request $request){
-        $res=Reservation::with('user' ,'ownLocation')->where('id', $request->id)->first();
-        $location = $res->ownLocation;
-        
-        $res_data=Session::get('booking_update');
-        $paid=$res->paid+$res_data['pay_now'];
-        $convertedAmount=Helpers::convertTo($res->currency_code, (string)$res_data['pay_now']);
-        $array=[];
 
-        if((float)$res_data['pay_now'] > 0){
-            $response=$this->chargeCustomer($res->user, $convertedAmount, $res->id);
-            $array=['status_code'=>200, 'text'=>$response];
-        }else if((bool)$res_data["refundable"]==true){
-            $return_amount_usd=Helpers::convertTo($res->currency_code, str_replace("-", "", $res_data['pay_now']));
-            $tresponse=$this->authorizeTransactionByID($res->transaction_id);
-            $t_response=json_decode(json_encode($tresponse->getTransaction()));
-            
-            $refund=$this->authorizeRefundTransaction($res->transaction_id, $return_amount_usd, $t_response->payment->creditCard->cardNumber, $t_response->payment->creditCard->expirationDate);
-            $response=json_decode(json_encode($refund));
-            $array=['status_code'=>$response->messages->message[0]->code, 'text'=>$response->messages->message[0]->text];
+        try {
+            DB::beginTransaction();
+            $reservation = Reservation::with('user', 'ownLocation')
+                ->where('id', $request->id)->first();
+            $location = $reservation->ownLocation;
+
+            $res_data = Session::get('booking_update');
+            $paid = $reservation->paid + $res_data['pay_now'];
+            $convertedAmount = Helpers::convertTo($reservation->currency_code, (string)$res_data['pay_now']);
+
+            $array = [];
+
+            if ((float)$res_data['pay_now'] > 0) {
+                $response = $this->chargeCustomer($reservation->user, $convertedAmount, $reservation->id);
+                $array = ['status_code' => 200, 'text' => $response];
+            } else if ((bool)$res_data["refundable"] == true) {
+                $return_amount_usd = Helpers::convertTo($reservation->currency_code, str_replace("-", "", $res_data['pay_now']));
+                $tresponse = $this->authorizeTransactionByID($reservation->transaction_id);
+                $t_response = json_decode(json_encode($tresponse->getTransaction()));
+
+                $refund = $this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $t_response->payment->creditCard->cardNumber, $t_response->payment->creditCard->expirationDate);
+                $response = json_decode(json_encode($refund));
+                $array = ['status_code' => $response->messages->message[0]->code, 'text' => $response->messages->message[0]->text];
+            }
+
+            Reservation::where('id', $request->id)->update([
+                'total_price' => $paid,
+                'check_in' => $res_data['from'],
+                'check_out' => $res_data['to'],
+                'transaction_id' => $reservation->transaction_id,
+                'paid' => $paid,
+                'paid_usd' => $convertedAmount + $reservation->paid_usd,
+                'number_of_days' => $res_data['number_of_days'],
+                'sub_total' => $res_data['sub_total'],
+            ]);
+
+            DB::commit();
+
+            $emailData = $this->transformConfirmParkingEmailData($reservation->refresh(), $res_data['sub_total'], $res_data['pay_now'], 'update');
+
+            if ((float)$res_data['pay_now'] >= 0) {
+                $res_data['pay_now'] = $paid;
+            }
+            Session::put('booking_update', $res_data);
+
+            Mail::to(env('KP_EMAIL'))
+                ->cc($reservation->user->email)
+                ->send(new \App\Mail\ConfirmParking($emailData));
+
+            $array['status_code'] = 200;
+            $array['message'] = 'Reservation updated successfully!';
+
+            Session::forget('booking_update');
+            return $array;
+        }catch (Exception $e){
+            DB::rollBack();
+            $array['status_code'] = 500;
+            $array['message'] = $e->getMessage();
+            retport($e);
+            return $array;
         }
-
-        Reservation::where('id', $request->id)->update([
-            'total_price'=>$paid,
-            'check_in'=>$res_data['from'],
-            'check_out'=>$res_data['to'],
-            'transaction_id'=>$res->transaction_id,
-            'paid'=>$paid,
-            'paid_usd'=>$convertedAmount+ $res->paid_usd
-        ]);
-
-        $emailData = [
-            'action'=>'update',
-            'transaction_id'=>$res->transaction_id,
-            'reservation_number'=>$res->reservation_number,
-            'sub_total'=>$res_data['sub_total'],
-            'paid'=>$paid,
-            'email'=>$res->user->email,
-            'name'=>$res['reserved_for'],
-            'phone'=>$res->user->phone,
-            'pay_now'=>$res_data['pay_now']
-        ];
-
-        if((float)$res_data['pay_now'] >= 0){
-            $res_data['pay_now']=$paid;
-        }
-        Session::put('booking_update', $res_data);
-
-        Mail::to(env('KP_EMAIL'))
-                ->cc($res->user->email)
-                ->send(new \App\Mail\ConfirmParking($emailData, $location));
-
-        $array['status_code']=200;
-        $array['message']='Reservation updated successfully!';
-        Session::forget('booking_update');
-      
-        return $array;
     }
 
     public function thankyou(){

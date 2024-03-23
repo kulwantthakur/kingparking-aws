@@ -18,10 +18,9 @@ class ConfirmParking extends Mailable
      *
      * @return void
      */
-    public function __construct($data, $location)
+    public function __construct($data)
     {
         $this->data=$data;
-        $this->location=$location;
     }
 
     /**

@@ -7,7 +7,7 @@
                 <img src="{{ asset('assets/images/location')."/".$d->image }}" alt="parking">
             </div>
             <div class="col-md-6 col-sm-6 col-xs-8 hotel-info">
-                <div class="padd-bot-10">
+                <div>
                     <div class="hotel-header">
                         <a class="location_name" href="javascript:void(0);"
                            onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail', 0)"
@@ -43,7 +43,7 @@
                         </div>
                     </div>
 
-                    <div class="mrg-5 font-13">
+                    <div class="mrg-5 font-13 hidden-xs">
                         {{ $d->address }}
                         {{-- <a href="javascript:void(0);" onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail')">
 
@@ -51,9 +51,9 @@
                     </div>
 
                     <div class="hotel-desc padd-l-5">
-                        <b>Type:</b> Parking<br>
+                        <span class="hidden-xs"><b>Type:</b> Parking<br></span>
                         <b class="text-success">Free Shuttle</b><br>
-                        <p>
+                        <p class="mrg-0">
                                 <?php
                                 /*$loc=App\Models\Location::where('location_id', $d->id)->first();
                                 if(!empty($loc->distance)){
@@ -62,7 +62,7 @@
                                 echo Helpers::calculate_distance($airport->lat, $airport->lng, $d->latitude, $d->longitude, $unit = 'M') . ' mi from airport';
                                 ?>
                         </p>
-                        <p style="color: green;"><b>Available spots:</b> Available</p>
+{{--                        <p style="color: green;"><b>Available spots:</b> Available</p>--}}
                         <span class="hidden-xs">
                             <div class="amenities"><i class="fa fa-check"></i> Security</div>
                             <div class="amenities"><i class="fa fa-check"></i> 24/7 Front Desk</div>
@@ -188,7 +188,7 @@
                             @endif
                         </div>
                     </div>
-                    <div class="mrg-5 font-13">
+                    <div class="mrg-5 font-13 hidden-xs">
                         {{ str_replace($d->location->zip_code, '', $d->location->address) }}
                         - {{ $d->location->zip_code }}
                         {{-- <a href="javascript:void(0);" onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail')">
@@ -196,7 +196,7 @@
                         </a> --}}
                     </div>
                     <div class="hotel-desc padd-l-5">
-                        <b>Type:</b> {{ $d->type_name }}<br>
+                        <span class="hidden-xs"><b>Type:</b> {{ $d->type_name }}<br></span>
                         @if($loc->shuttle_available==="1")
                             <b class="text-success">Free Shuttle</b><br>
                         @elseif ($loc->shuttle_available==="2")
@@ -204,7 +204,7 @@
                         @else
                             <b class="text-danger">No Shuttle</b><br>
                         @endif
-                        <p>
+                        <p class="mrg-0">
                                 <?php
                                 /*$loc=App\Models\Location::where('location_id', $d->location->id)->first();
                                 if(!empty($loc->distance)){
@@ -214,13 +214,13 @@
                                 ?>
                         </p>
                         @if(!empty($d->cost))
-                            @if($type=="room" && $sold_out==0)
-                                <p style="color: green;"><b>Available
-                                        rooms:</b> {{ $d->cost->reservation->available_rooms }}</p>
-                            @elseif($type=="parking" && $sold_out==0)
-                                <p style="color: green;"><b>Available
-                                        spots:</b> {{ $d->cost->reservation->available_spots }}</p>
-                            @endif
+                            <p class="mrg-0" style="color: green;">
+                                @if($type=="room" && $sold_out==0)
+                                    <b>Available rooms:</b> {{ $d->cost->reservation->available_rooms }}
+                                @elseif($type=="parking" && $sold_out==0)
+                                    <b>Available spots:</b> {{ $d->cost->reservation->available_spots }}
+                                @endif
+                            </p>
                         @endif
 
                         @if($d->location->amenities)

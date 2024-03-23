@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use DB;
 use Illuminate\Support\Str;
 use Helpers;
 use Carbon\Carbon;
@@ -302,7 +303,8 @@ class ReservationController extends Controller
                 'check_in'=>$res['from'],
                 'check_out'=>$res['to'],
                 'transaction_id'=>'',
-                'currency_code'=>$location->currency->code
+                'currency_code'=>$location->currency->code,
+                'service_fee'=>$res['service_fee'],
             ]);
             //end save
 
@@ -359,7 +361,6 @@ class ReservationController extends Controller
                     $res['grand_total'] = (float)$res['grand_total'] - (float)$res['service_fee'];
                   
                     $res['coupon']=$request->coupon;
-                    $res['coupon_applied']=1;
                     Session::put('reservation', $res);
                     $coupon_applied=1;
                 }
@@ -497,7 +498,7 @@ class ReservationController extends Controller
             }
         } catch (\Exception $e) {
             //Session::flash('msg', ['error', $e->getMessage()]);
-            Log::info('Reservation Exception error: '.$e->getMessage().' on Line: '.$e->getLine());
+                Log::info('Reservation Exception error: '.$e->getMessage().' on Line: '.$e->getLine());
             return back()->withInput();
         }
         return back()->withInput();
@@ -530,15 +531,11 @@ class ReservationController extends Controller
 
             $response=$this->authorizeTransactionByID($reservation->transaction_id);
             $res=$response->getTransaction();
-            //$res=json_decode(json_encode($response->getTransaction()));
-            // $card_number=$res->payment->creditCard->cardNumber;
             $card_number = $res->getPayment()->getCreditCard()->getCardNumber();
             
             
             $transactionStatus = $res->getTransactionStatus();
             $array = [];
-            $code = "";
-            $msg_text = "";
             if($transactionStatus=="settledSuccessfully"){
                 //refund
                 $response=$this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number, 
@@ -662,7 +659,12 @@ class ReservationController extends Controller
             if($location->parking_due_at_location==0){
                 $pay_now=$grand_total;
             }
-            $paid=$res->paid - Helpers::getServiceFee($location->currency->code);
+
+            $paid=$res->paid;
+            if (is_null($res->coupon)){
+                $paid=$res->paid - Helpers::getServiceFee($location->currency->code);
+            }
+
             //$paid=$res->paid;
             $pay_now=number_format($pay_now-$paid, 2);
             $tax_total=$result->reservation->tax_total;
@@ -703,13 +705,15 @@ class ReservationController extends Controller
         $data['subtotal_difference']=$subtotal_difference;
         $data['fees_details']=$result->reservation->fees;
         $data['refundable']=$refundable;
+        $data['service_fee'] = $res->service_fee;
         Session::put('reservation_update', $data);
         return $data;
     }
 
     public function update(Request $request){
         try{
-            $db=Reservation::where('reservation_number', $request->id)->first();
+            DB::beginTransaction();
+            $db=Reservation::with('coupon')->where('reservation_number', $request->id)->first();
             $res_data=json_decode(ApiHelper::getReservationByID($request->id));
             $user=User::find($db->user_id);
             $res=Session::get('reservation_update');
@@ -725,13 +729,17 @@ class ReservationController extends Controller
                 $array=['status_code'=>200, 'text'=>$response];
             }else if((bool)$res["refundable"]==true){
                 $return_amount_usd=Helpers::convertTo($res_data->history[0]->location->currency->code, str_replace("-", "", $res['pay_now']));
-                $tresponse=$this->authorizeTransactionByID($db->transaction_id);
-                $t_response=json_decode(json_encode($tresponse->getTransaction()));
-                
-                $refund=$this->authorizeRefundTransaction($db->transaction_id, $return_amount_usd, $t_response->payment->creditCard->cardNumber, $t_response->payment->creditCard->expirationDate);
+                $tresponse = $this->authorizeTransactionByID($db->transaction_id);
+                $tResponse = $tresponse->getTransaction();
+                $cardNumber = $tResponse->getPayment()->getCreditCard()->getCardNumber();
+                //
+                $refund=$this->authorizeRefundTransaction($db->transaction_id, $return_amount_usd, $cardNumber, $tResponse->getPayment()->getCreditCard()->getExpirationDate());
+
                 $response=json_decode(json_encode($refund));
+
                 $array=['status_code'=>$response->messages->message[0]->code, 'text'=>$response->messages->message[0]->text];
             }
+
             
             $data['items'][0]['type']=$dates->type_type;
             $data['items'][0]['from_date']=$res['from'];
@@ -778,6 +786,9 @@ class ReservationController extends Controller
                 if((float)$res['pay_now'] >= 0){
                     $res['pay_now']=$paid;
                 }
+                if($db->coupon) {
+                    $res['coupon'] = $db->coupon->coupon;
+                }
                 Session::put('reservation_update', $res);
 
                 Mail::to(env('KP_EMAIL'))
@@ -786,10 +797,13 @@ class ReservationController extends Controller
 
                 $array['status_code']=200;
                 $array['message']='Reservation updated successfully!';
+                DB::commit();
                 Session::forget('reservation_update');
             }
             return $array;
         }catch(\Exception $e){
+            DB::rollback();
+            report($e);
             Log::info('Error in updating reservation: '.$request->id.' Error Msg: '.$e->getMessage().' on Line: '.$e->getLine());
         }
     }

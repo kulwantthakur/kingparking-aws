@@ -1,6 +1,7 @@
 <?php
 namespace App\Traits;
 
+use App\Models\Reservation;
 use Log;
 use Session;
 use App\Models\User;
@@ -61,6 +62,21 @@ trait Booking{
             Str::endsWith($payload['email'], Constant::BLOCKED_EMAIL_DNS);
 
         return $isBlocked;
+    }
+
+    public function transformConfirmParkingEmailData(Reservation $reservation, $subTotal, $pay_now, $action='create'): array
+    {
+        return [
+            'action' => $action,
+            'pay_now' => $pay_now,
+            'name' => $reservation->user->full_name,
+            'email' => $reservation->user->email,
+            'phone' => $reservation->user->phone,
+            'reservation' => $reservation,
+            'location' => $reservation->ownLocation,
+            'sub_total' => $subTotal,
+            'coupon' => $reservation->coupon ?? null
+        ];
     }
 
 }

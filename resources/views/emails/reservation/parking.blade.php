@@ -15,17 +15,17 @@ if($data['action']=="create"){
 <div style="margin: 0 auto; width: 100%;">
 	<h3 style="padding: 15px; background: #07253F; color: white;">
 		King Parking Reservation @if($data['action']=="create") Detail @else Update @endif
-		<span style="float: right;"> Res. No.: #{{ $data['reservation_number'] }} </span>
+		<span style="float: right;"> Res. No.: #{{ $data['reservation']['reservation_number'] }} </span>
 	</h3>
-	<p><b>Parking Lot: </b> {{ $location->name  }} </p>
-	<p><b>Location: </b> {{ $location->address  }} </p>
+	<p><b>Parking Lot: </b> {{ $data['location']['name']  }} </p>
+	<p><b>Location: </b> {{ $data['location']['address']  }} </p>
 	<p><b>Number of booking days:</b> {{ $res['number_of_days'] }} days</p>
-	<p><b>Payment Transaction ID: </b> {{ $data['transaction_id'] }}</p>
+	<p><b>Payment Transaction ID: </b> {{ $data['reservation']['transaction_id'] }}</p>
 	<p><b>Check in: </b> {{ Helpers::getStringDate($res['from'], 'Y-m-d H:i:s', 'd M Y h:i a') }}</p>
 	<p><b>Check out: </b> {{ Helpers::getStringDate($res['to'], 'Y-m-d H:i:s', 'd M Y h:i a') }}</p>
-	<p><b>Location phone: </b> {{ $location->phone_number }}</p>
+	<p><b>Location phone: </b> {{ $data['location']['phone_number'] }}</p>
 	@php
-	$currency= Helpers::getCurrency($location->currency_code); @endphp
+	$currency= Helpers::getCurrency($data['location']['currency_code']); @endphp
 	<table width="100%">
 		<tbody><tr>
 			<th>
@@ -33,19 +33,19 @@ if($data['action']=="create"){
 			</th>
 			<td>{{ $currency."".$data['sub_total'] }}</td>
 		</tr>
-		@if(isset($res['coupon_applied']) && $res['coupon_applied']==1)
+		@if(isset($data['coupon']))
 		<tr>
 			<th style="color: red;">
-				Coupon Code: {{ $res['coupon'] }}
+				Coupon Code: {{ $data['coupon']['coupon'] }}
 			</th>
-			<td style="color: red;">-{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}</td>
+			<td style="color: red;">-{{ $currency . number_format($data['reservation']['service_fee'] ?? 0, 2) }}</td>
 		</tr>
 		@endif
 		<tr>
 			<th>
 				Service Fee
 			</th>
-			<td>{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}</td>
+			<td>{{ $currency . number_format($data['reservation']['service_fee'] ?? 0, 2) }}</td>
 		</tr>
 	</tbody>
 </table>
@@ -56,7 +56,7 @@ if($data['action']=="create"){
 			<th>Payment (xxxx-{{ substr($res['card_number'],-4) }}):</th>
 			<td>{{ $currency."".$res['grand_total'] }}</td>
 		</tr>
-		@if( (float)$data['pay_now'] < 0)
+		@if((float)$data['pay_now'] < 0)
 		<tr>
 			<th style="color: red;">Refund Amount:</th>
 			<td style="color: red;">{{ "-".$currency."".str_replace("-", "", $data['pay_now']) }}</td>
@@ -82,20 +82,20 @@ if($data['action']=="create"){
 <p><b>Vehicle Model: </b> {{ $data['reservation']['vehicle_model'] }}</p>
 <p><b>Vehicle Color: </b> {{ $data['reservation']['vehicle_color'] }}</p>
 <hr>
-<img style="overflow: auto; display: block; margin: 0 auto;" src="{{ url('public/images/qr-codes/'.$data['reservation_number'].'.png') }}"/>
+<img style="overflow: auto; display: block; margin: 0 auto;" src="{{ url('public/images/qr-codes/'.$data['reservation']['reservation_number'].'.png') }}"/>
 
 <h4>Shuttle Information</h4>
-<p>{!! $location->shuttle_info_details !!}</p>
+<p>{!! $data['location']['shuttle_info_details'] !!}</p>
 <h4>Cancellation Policy</h4>
 <p>-Free cancellation 0 day before the reservation starts.</p>
 <p>FULL REFUND if you cancel any time up to your scheduled arrival date and time. We will not accept any cancelation after the scheduled arrival date and time. please be sure to cancel in advance to qualify for a FULL REFUND. For cancellation email us at <a href="mailto:Park@kingparking.us">KingParking.us</a>
 </p>
 <hr>
 <p style="margin: 0 auto;"><b>To update/cancel reservation: </b>
-	<a style="color: red;" href="{{ route('reservation.manage-parking', ['id'=>base64_encode($data['reservation_number'])]) }}">Click Here</a>
+	<a style="color: red;" href="{{ route('reservation.manage-parking', ['id'=>base64_encode($data['reservation']['reservation_number'])]) }}">Click Here</a>
 </p>
 <hr>
-<p>{!! $location->description !!}</p>
+<p>{!! $data['location']['description'] !!}</p>
 <p>Thank you for using King Parking Services</p>
 </div>
 @endcomponent
