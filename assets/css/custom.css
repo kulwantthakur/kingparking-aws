@@ -823,3 +823,6 @@ html body .display-none{
 html body .overflow-auto{
 	overflow: auto;
 }
+.text-red{
+	color: #ed0b06;
+}

@@ -8,9 +8,9 @@ $res=Session::get('booking');
 <!-- START: BOOKING TAB -->
 <div class="row booking-tab">
 	<div class="container clear-padding">
-		<ul class="nav nav-tabs">	
+		<ul class="nav nav-tabs">
 			<li class="col-md-12 col-sm-12 col-xs-12"><a class="text-center"><i class="fa fa-calendar"></i> <span style="text-transform: capitalize;"> Booking Summary</span></a></li>
-		</ul> 
+		</ul>
 	</div>
 </div>
 
@@ -58,7 +58,7 @@ $res=Session::get('booking');
 
 					<div class="login-box">
 						<h3>
-							Confirm Booking
+							Guest Information
 						</h3>
 						<div class="booking-form row">
 
@@ -184,12 +184,12 @@ $res=Session::get('booking');
 				@endphp
 				<div class="col-md-4 col-sm-4 booking-sidebar">
 					<div class="sidebar-item">
-						<h4><i class="fa fa-bookmark"></i>Booking Details 
+						<h4><i class="fa fa-bookmark"></i>Price Summary
 							<a class="pull-right btn btn-sm btn-success" onclick="showModal();">Edit</a>
 						</h4>
 						<div class="sidebar-body">
 							@if($sold_out==1)
-							<div class="text-center text-danger">
+							<div class="text-center text-red">
 								<p><b style="font-size: 18px;">Sold Out in selected dates</b></p>
 							</div>
 							@endif
@@ -222,20 +222,20 @@ $res=Session::get('booking');
 							</div>
 
 							@if(!is_null($location->minimum_booking_days))
-								<div class="text text-danger">
+								<div class="text text-red">
 									<b>Note: Minimum {{ $location->minimum_booking_days }} Booking days</b>
 								</div>
 							@endif
 							
 							<hr>
-							<div class="padd-bot-10 text-blue font-20">Pay Now
+							<div class="padd-bot-10 font-20 text-red">Due Now
 								<span class="pull-right">
 									{{ $currency."".$grand_total }}
 								</span>
 							</div>
 							<hr>
 							
-							<div class="total text-blue">Grand Total
+							<div class="total text-red">Grand Total
 								<span class="pull-right">
 									{{ $currency."".$grand_total }}
 								</span>

@@ -32,7 +32,7 @@
 		<div class="container clear-padding">
 			<ul class="nav nav-tabs">
 				{{-- data-toggle="tab" href="#review-booking" --}}
-				<li class="col-md-12 col-sm-12 col-xs-12"><a class="text-center"><i class="fa fa-calendar"></i> <span style="text-transform: capitalize;">{{  $res['type']; }} Booking Summary</span></a></li>
+				<li class="col-md-12 col-sm-12 col-xs-12"><a class="text-center"><i class="fa fa-calendar"></i> <span style="text-transform: capitalize;">{{  $res['type']; }} Price Summary</span></a></li>
 				{{-- <li class="col-md-4 col-sm-4 col-xs-4"><a data-toggle="tab" href="#passenger-info" class="text-center"><i class="fa fa-male"></i> <span>Passenger Info</span></a></li>	 --}}
 				{{-- <li class="col-md-6 col-sm-6 col-xs-6"><a data-toggle="tab" href="#billing-info" class="text-center"><i class="fa fa-check-square"></i> <span>Billing Info</span></a></li> --}}
 			</ul> 
@@ -123,7 +123,7 @@
 						
 						<div class="login-box">
 							<h3>
-								Confirm Booking 
+								Guest Information
 							</h3>
 							<div class="booking-form row">
 								<form method="POST" id="confirm_reservation" action="{{ url('reservation/confirm') }}">
@@ -232,10 +232,10 @@
 					@endphp
 					<div class="col-md-4 col-sm-4 booking-sidebar">
 						<div class="sidebar-item">
-							<h4><i class="fa fa-bookmark"></i>Booking Details <a class="pull-right btn btn-sm btn-success" onclick="showModal();">Edit</a></h4>
+							<h4><i class="fa fa-bookmark"></i>Price Summary <a class="pull-right btn btn-sm btn-success" onclick="showModal();">Edit</a></h4>
 							<div class="sidebar-body">
 								@if($sold_out==1)
-								<div class="text-center text-danger">
+								<div class="text-center text-red">
 									<p><b style="font-size: 18px;">Sold Out in selected dates</b></p>
 								</div>
 								@endif
@@ -255,7 +255,7 @@
 									</span>
 								</div>
 								@if(isset($types->cost->warning))
-								<div class="text text-danger">
+								<div class="text text-red">
 									<b>Note: {{ $types->cost->warning }}</b>
 								</div>
 								@endif
@@ -296,14 +296,14 @@
 									 {{ $currency."".$types->cost->reservation->due_at_location }}
 									</span>
 								</div>
-								<div class="padd-bot-10 text-blue font-20">Pay Now
+								<div class="padd-bot-10 font-20 text-red">Due Now
 									<span class="pull-right">
 										{{ $currency."".$res['pay_now'] }}
 									</span>
 								</div>
 								<hr>
 								
-								<div class="total text-blue">Total
+								<div class="total text-red">Grand Total
 									<span class="pull-right">
 										{{ $currency."".$res['grand_total'] }}
 									</span>
