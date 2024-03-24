@@ -41,8 +41,8 @@ class RegisterController extends Controller
             if(isset(Session::get('reservation')['type_id'])){
                 $type_id=Session::get('reservation')['type_id'];
                 $redirect=url('reservation/summary?type_id='.$type_id);
-                return $redirect;
             }
+            return $redirect;
         } catch (\Exception $e) {
             return $redirect;   
         }
