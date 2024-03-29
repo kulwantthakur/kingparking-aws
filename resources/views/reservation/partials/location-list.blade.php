@@ -12,11 +12,7 @@
                         <a class="location_name" href="javascript:void(0);"
                            onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail', 0)"
                            id="{{ $d->id }}">
-                            @if(app()->isProduction())
-                                <span>King Parking</span>
-                            @else
-                                <span>{{ $d->name }}</span>
-                            @endif
+                            <span>{{ $d->name }}</span>
                         </a>
                         <div>
                                 <?php
@@ -158,11 +154,7 @@
                         <a class="location_name" href="javascript:void(0);"
                            onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail', 1)"
                            id="{{ $d->location->id }}">
-                            @if(app()->isProduction())
-                                <span>King Parking</span>
-                            @else
-                                <span>{{ $d->location->name }}</span>
-                            @endif
+                            <span>{{ $d->location->name }}</span>
                         </a>
                         <div>
                                 <?php
