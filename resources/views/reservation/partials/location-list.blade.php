@@ -6,9 +6,9 @@
             <div class="col-md-4 col-sm-6 col-xs-4 switch-img clear-padding">
                 <img src="{{ asset('assets/images/location')."/".$d->image }}" alt="parking">
             </div>
-            <div class="col-md-6 col-sm-6 col-xs-8 hotel-info">
+            <div class="col-md-6 col-sm-6 col-xs-8 hotel-info clear-padding">
                 <div>
-                    <div class="hotel-header">
+                    <div class="hotel-header mrg-top-5">
                         <a class="location_name" href="javascript:void(0);"
                            onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'detail', 0)"
                            id="{{ $d->id }}">
@@ -78,7 +78,7 @@
                     <div class="tripadvisor-rating">
                         <img src="assets/images/tripadvisor.png" alt="cruise"><span>4.5/5.0</span>
                     </div>
-                    <div class="user-rating">
+                    <div class="user-rating padd-5">
                         <img src="{{ url('assets/images/logo/logo_blue_bg.png') }}" alt="parking">
                     </div>
                 </div>
@@ -86,10 +86,10 @@
                      onclick="showModal(<?php echo $d->id ?>, <?php echo $sold_out ?>, 'summary', 0)" id="{{ $d->id }}">
                     <div class="price">
                         @if(!empty($d->price))
-                            <h5>{{ Helpers::getCurrency($d->currency_code).number_format($d->price, 2) }}/Per Day</h5>
+                            <h5 class="mrg-bot-5">{{ Helpers::getCurrency($d->currency_code).number_format($d->price, 2) }}/Per Day</h5>
                         @endif
                     </div>
-                    <div class="book">
+                    <div class="book mrg-bot-5">
                         @if($sold_out)
                             <a style="opacity: 0.5;" href="javascript:void(0)" disabled="disabled">Sold Out</a>
                         @else
@@ -148,9 +148,9 @@
                     @endif
                 @endif
             </div>
-            <div class="col-md-6 col-sm-6 col-xs-8 hotel-info">
+            <div class="col-md-6 col-sm-6 col-xs-8 hotel-info clear-padding">
                 <div class="padd-top-10">
-                    <div class="hotel-header">
+                    <div class="hotel-header mrg-top-5">
                         <a class="location_name" href="javascript:void(0);"
                            onclick="showModal(<?php echo $d->location->id ?>, <?php echo $sold_out ?>, 'detail', 1)"
                            id="{{ $d->location->id }}">
@@ -234,7 +234,7 @@
                     <div class="tripadvisor-rating">
                         <img src="assets/images/tripadvisor.png" alt="cruise"><span>4.5/5.0</span>
                     </div>
-                    <div class="user-rating">
+                    <div class="user-rating padd-5">
                             <?php
                             /* if(!isset($_GET['type'])){
                                 $detail_url='javascript:void(0)';
@@ -255,7 +255,7 @@
                                 <span>Reviews ({{ $review_count }})</span>
                             </a>
                             @endif --}}
-                        <img src="{{ url('assets/images/logo/logo_blue_bg.png') }}" alt="parking">
+                        <img class="clear-padding" src="{{ url('assets/images/logo/logo_blue_bg.png') }}" alt="parking">
                     </div>
                 </div>
                 <div class="room-book-box"
@@ -263,10 +263,10 @@
                      id="{{ $d->location->id }}">
                     <div class="price">
                         @if(!empty($d->cost->rates))
-                            <h5>{{ Helpers::getCurrency($loc->currency_code).number_format($d->cost->rates[0]->price, 2) }}/Per Day</h5>
+                            <h5 class="mrg-bot-5">{{ Helpers::getCurrency($loc->currency_code).number_format($d->cost->rates[0]->price, 2) }}/Per Day</h5>
                         @endif
                     </div>
-                    <div class="book">
+                    <div class="book mrg-bot-5">
                         @if(empty($d->cost) || $sold_out==1)
                             <a style="opacity: 0.5;" href="javascript:void(0)" disabled="disabled">Sold Out</a>
                         @else

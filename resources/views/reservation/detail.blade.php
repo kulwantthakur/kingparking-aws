@@ -22,7 +22,7 @@
 									PER DAY
 							</div>
 							<div class="pull-right">
-							<div class="font-15 mrg-top-15">BOOK NOW > <small>{{ $t->type_name }}</small></div>	
+								<div class="font-15 mrg-top-15">BOOK NOW > <small>{{ $t->type_name }}</small></div>
 							</div>
 						</div>
 						</a>

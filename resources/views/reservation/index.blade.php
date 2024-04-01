@@ -68,27 +68,29 @@
                 <!-- END: FILTER AREA -->
 
                 <!-- START: INDIVIDUAL LISTING AREA -->
-                <div class="col-md-10 hotel-listing">
-                    <div class="clearfix"></div>
-                    <!-- START: Location LIST VIEW -->
-                    <div class="switchable col-md-12 clear-padding">
-                        @if(!isset($_GET['type']) || Request::get('type')=='parking')
-                            <h1 style="margin-top: 50px; margin-left: 20px; font-size: 30px;">Parking
-                                at {{ $airport->name }}</h1>
-                            <hr>
-                        @endif
+                <div class="row">
+                    <div class="col-md-10 hotel-listing clear-padding">
+                        <div class="clearfix"></div>
+                        <!-- START: Location LIST VIEW -->
+                        <div class="switchable col-md-12 clear-padding">
+                            @if(!isset($_GET['type']) || Request::get('type')=='parking')
+                                <h1 style="margin-top: 50px; margin-left: 20px; font-size: 30px;">Parking
+                                    at {{ $airport->name }}</h1>
+                                <hr>
+                            @endif
 
-                        @include('reservation.partials.location-list', ['request'=>Request::all()])
+                            @include('reservation.partials.location-list', ['request'=>Request::all()])
 
+                        </div>
+                        <!-- END: Location LIST VIEW -->
+
+                        <div class="clearfix"></div>
+                        <!-- START: PAGINATION -->
+                        <div class="bottom-pagination display-none">
+
+                        </div>
+                        <!-- END: PAGINATION -->
                     </div>
-                    <!-- END: Location LIST VIEW -->
-
-                    <div class="clearfix"></div>
-                    <!-- START: PAGINATION -->
-                    <div class="bottom-pagination">
-
-                    </div>
-                    <!-- END: PAGINATION -->
                 </div>
                 <!-- END: INDIVIDUAL LISTING AREA -->
             @endif

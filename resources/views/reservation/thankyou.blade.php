@@ -77,35 +77,35 @@
 @if(!empty($reservation_number))
 <!-- Event snippet for Confirm Booking conversion page -->
 <script>
-  {{--gtag('event', 'conversion', {--}}
-  {{--    'send_to': 'AW-10829904137/Q8HjCJqx_-gYEInyjKwo',--}}
-  {{--    'value': 1.0,--}}
-  {{--    'currency': 'USD',--}}
-  {{--    'transaction_id': '{{ $reservation_number }}'--}}
-  {{--});--}}
+  gtag('event', 'conversion', {
+      'send_to': 'AW-10829904137/Q8HjCJqx_-gYEInyjKwo',
+      'value': 1.0,
+      'currency': 'USD',
+      'transaction_id': '{{ $reservation_number }}'
+  });
 
-  {{--// Implement--}}
-  {{--gtag('set', 'user_data', {--}}
-  {{--"email": {{ $email }},--}}
-  {{--"phone_number": {{ $phone }}--}}
-  {{--});--}}
+  // Implement
+  gtag('set', 'user_data', {
+  "email": {{ $email }},
+  "phone_number": {{ $phone }}
+  });
 </script>
 
 <script>
-  {{--function gtag_report_conversion(url) {--}}
-  {{--  var callback = function () {--}}
-  {{--    if (typeof(url) != 'undefined') {--}}
-  {{--      window.location = url;--}}
-  {{--    }--}}
-  {{--  };--}}
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
   
-  {{--  gtag('event', 'conversion', {--}}
-  {{--      'send_to': 'AW-10845400454/A902CMmI8LYDEIbbvrMo',--}}
-  {{--      'transaction_id': '{{ $reservation_number }}',--}}
-  {{--      'event_callback': callback--}}
-  {{--  });--}}
-  {{--  return false;--}}
-  {{--}--}}
+    gtag('event', 'conversion', {
+        'send_to': 'AW-10845400454/A902CMmI8LYDEIbbvrMo',
+        'transaction_id': '{{ $reservation_number }}',
+        'event_callback': callback
+    });
+    return false;
+  }
 </script>
 
 @endif
