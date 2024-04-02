@@ -2352,7 +2352,7 @@ h5 {
 	border: 1px solid #F19C4F;
 	box-shadow: 0px 0px 5px #F19C4F;
 }
-.hotel-list-view  img{
+.hotel-list-view .switch-img img{
 	max-width: 100%;
 	min-height: 200px;
 	padding: 10px;
@@ -2443,7 +2443,7 @@ h5 {
 	.user-rating img {
 		max-height: 80px;
 	}
-	.hotel-list-view  img{
+	.hotel-list-view .switch-img img{
 		min-height: initial;
 		/*margin-top: 27px !important;*/
 	}

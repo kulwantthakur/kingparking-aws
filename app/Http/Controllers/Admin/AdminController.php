@@ -28,7 +28,7 @@ class AdminController extends Controller
         $loc_count=Location::count();
         $res_count=Reservation::count();
         $today_count=Reservation::whereDate('created_at', Carbon::today())->get()->count();
-        $reservations=Reservation::with('user')->orderByDesc('reservations.id')->take(10)->get();
+        $reservations=Reservation::with('user')->orderByDesc('reservations.id')->take(50)->get();
         return view('admin.dashboard', compact('loc_count', 'res_count', 'today_count', 'reservations'));
     }
 

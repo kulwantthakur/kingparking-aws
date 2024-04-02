@@ -1,7 +1,7 @@
 <!--START : FOOTER-->
 <section id="footer">
    <footer>
-      <div class="row main-footer-sub">
+         <div class="row main-footer-sub">
       <div class="main-footer row">
          <div class="container clear-padding">
             <div class="text-center col-md-4 col-sm-6 about-box">
