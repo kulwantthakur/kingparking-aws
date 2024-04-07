@@ -66,7 +66,7 @@ class Helpers{
     }
     
     public static function generateQRCode($data){
-        QrCode::backgroundColor(255, 255, 0)->color(255, 0, 127)
+        QrCode::backgroundColor(255, 255, 255)->color(0, 0, 0)
         ->format('png')
         //->merge('siteware/logo.png', 0.3, true)
         ->size(300)

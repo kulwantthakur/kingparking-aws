@@ -118,6 +118,6 @@ class HomeController extends Controller
     }
 
     public function test(){
-        
+        Helpers::generateQRCode("Usman");
     }
 }
