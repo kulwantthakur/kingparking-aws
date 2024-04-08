@@ -77,18 +77,18 @@
 @if(!empty($reservation_number))
 <!-- Event snippet for Confirm Booking conversion page -->
 <script>
-  {{--gtag('event', 'conversion', {--}}
-  {{--    'send_to': 'AW-10829904137/Q8HjCJqx_-gYEInyjKwo',--}}
-  {{--    'value': 1.0,--}}
-  {{--    'currency': 'USD',--}}
-  {{--    'transaction_id': '{{ $reservation_number }}'--}}
-  {{--});--}}
+  gtag('event', 'conversion', {
+      'send_to': 'AW-10829904137/Q8HjCJqx_-gYEInyjKwo',
+      'value': '{{ $grand_total ?? 1.0 }}',
+      'currency': 'USD',
+      'transaction_id': '{{ $reservation_number }}'
+  });
 
-  {{--// Implement--}}
-  {{--gtag('set', 'user_data', {--}}
-  {{--"email": {{ $email }},--}}
-  {{--"phone_number": {{ $phone }}--}}
-  {{--});--}}
+  // Implement
+  gtag('set', 'user_data', {
+  "email": {{ $email }},
+  "phone_number": {{ $phone }}
+  });
 </script>
 
 <script>

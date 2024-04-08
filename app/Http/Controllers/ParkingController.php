@@ -250,6 +250,7 @@ class ParkingController extends Controller
                 $data['email'] = $email;
                 $data['phone'] = $phone;
                 $data['reservation_number'] = $reservation_number;
+                $data['grand_total'] = $res['grand_total'];
                 return view('reservation/thankyou', $data);
                 
             }else{
