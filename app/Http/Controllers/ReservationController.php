@@ -486,6 +486,7 @@ class ReservationController extends Controller
                         $data['reservation_number'] = $reservation_number;
                         $data['email'] = $email;
                         $data['phone'] = $phone;
+                        $data['grand_total'] = $res['grand_total'];
                         return view('reservation/thankyou', $data);
                 }else{
                     Session::flash('msg', ['error', 'Something went wrong, try again!']);
