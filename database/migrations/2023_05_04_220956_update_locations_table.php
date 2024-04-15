@@ -27,7 +27,7 @@ class UpdateLocationsTable extends Migration
                 $table->string('front_desk_officer')->nullable();
                 $table->text('description')->nullable();
                 $table->text('special_condition')->nullable();
-                $table->text('shuttle_available')->default(1);
+                $table->tinyInteger('shuttle_available')->default(1);
                 $table->text('shuttle_info_summary')->nullable();
                 $table->text('shuttle_info_details')->nullable();
                 $table->double('price')->nullable();
