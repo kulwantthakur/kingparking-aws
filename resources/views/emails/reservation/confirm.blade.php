@@ -107,7 +107,7 @@ if($data['action']=="create"){
 <p><b>Customer email: </b> {{ $data['email'] }}</p>
 <p><b>Customer phone: </b> {{ $data['phone'] }}</p>
 <hr>
-<img style="overflow: auto; display: block; margin: 0 auto;" src="{{ url('public/images/qr-codes/'.$data['reservation_number'].'.png') }}"/>
+<img style="overflow: auto; display: block; margin: 0 auto;" src="{{ url('/images/qr-codes/'.$data['reservation_number'].'.png') }}"/>
 
 <h4>Shuttle Information</h4>
 <p>{!! $location->shuttle_info_details !!}</p>

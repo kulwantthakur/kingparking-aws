@@ -82,7 +82,7 @@ if($data['action']=="create"){
 <p><b>Vehicle Model: </b> {{ $data['reservation']['vehicle_model'] }}</p>
 <p><b>Vehicle Color: </b> {{ $data['reservation']['vehicle_color'] }}</p>
 <hr>
-<img style="overflow: auto; display: block; margin: 0 auto;" src="{{ url('public/images/qr-codes/'.$data['reservation']['reservation_number'].'.png') }}"/>
+<img style="overflow: auto; display: block; margin: 0 auto;" src="{{ url('/images/qr-codes/'.$data['reservation']['reservation_number'].'.png') }}"/>
 
 <h4>Shuttle Information</h4>
 <p>{!! $data['location']['shuttle_info_details'] !!}</p>
