@@ -21,8 +21,7 @@ class AddColumnToUsersTable extends Migration
             $table->string('country')->default('USA');
             $table->string('customer_profile_id')->nullable();
             $table->string('payment_profile_id')->nullable();
-            
-            
+
         });
     }
 

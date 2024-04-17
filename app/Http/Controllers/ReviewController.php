@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Carbon\Carbon;
 use App\Helper\Helpers;
 use App\Models\Review;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class ReviewController extends Controller
@@ -16,7 +16,7 @@ class ReviewController extends Controller
      */
     public function index()
     {
-        
+
     }
 
     /**
@@ -32,7 +32,6 @@ class ReviewController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -43,18 +42,16 @@ class ReviewController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\Review  $review
      * @return \Illuminate\Http\Response
      */
     public function show(Review $review)
     {
-        
+
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\Review  $review
      * @return \Illuminate\Http\Response
      */
     public function edit(Review $review)
@@ -65,8 +62,6 @@ class ReviewController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Review  $review
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, Review $review)
@@ -77,7 +72,6 @@ class ReviewController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Review  $review
      * @return \Illuminate\Http\Response
      */
     public function destroy(Review $review)
@@ -87,19 +81,20 @@ class ReviewController extends Controller
 
     public function reviewByLocationID($id)
     {
-        $reviews=Review::where('location_id', $id)->where(function($q){
+        $reviews = Review::where('location_id', $id)->where(function ($q) {
             $q->where('review_text', 'like', '%parking%');
             $q->orWhere('review_text', 'like', '%Parking%');
             $q->orWhere('review_text', 'like', '%PARKING%');
         })
-        ->orderByDesc('review_date')->get();
-        $data=[];
-        foreach($reviews as $key=>$review){
-            $data[$key]['author_name']=$review->author_name;
-            $data[$key]['review_date']=Helpers::getStringDate($review->review_date);
-            $data[$key]['review_text']=$review->review_text;
-            $data[$key]['time_description']=Carbon::parse($review->review_date)->diffForHumans();
+            ->orderByDesc('review_date')->get();
+        $data = [];
+        foreach ($reviews as $key => $review) {
+            $data[$key]['author_name'] = $review->author_name;
+            $data[$key]['review_date'] = Helpers::getStringDate($review->review_date);
+            $data[$key]['review_text'] = $review->review_text;
+            $data[$key]['time_description'] = Carbon::parse($review->review_date)->diffForHumans();
         }
+
         return collect($data);
-    }    
+    }
 }

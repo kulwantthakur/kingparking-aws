@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Controllers\Api\AdminApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\AdminApiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,7 +21,7 @@ use App\Http\Controllers\Api\AdminApiController;
 
 Route::post('/login', [AdminApiController::class, 'login']);
 //['middleware' => ['auth:sanctum','ability:admin']
-Route::group(['middleware' => ['auth:sanctum']], function() {
+Route::group(['middleware' => ['auth:sanctum']], function () {
     Route::get('dashboard', [AdminApiController::class, 'dashboard']);
     Route::get('airorts', [AdminApiController::class, 'airports']);
     Route::get('locations', [AdminApiController::class, 'locations']);

@@ -2,28 +2,30 @@
 
 namespace App\Constants;
 
-class Constant {
-    const BLOCKED_EMAILS = 
-    [
-        'williammilitello1@gmail.com', 
-        'militello@militellocapital.com',
-        'marianosky011@gmail.com',
-        'vdarisier@gmail.com'
-    ];
+class Constant
+{
+    const BLOCKED_EMAILS =
+        [
+            'williammilitello1@gmail.com',
+            'militello@militellocapital.com',
+            'marianosky011@gmail.com',
+            'vdarisier@gmail.com',
+        ];
+
     const BLOCKED_PHONE =
-    [
-        '2124700216',
-        '9542700314'
-    ];
+        [
+            '2124700216',
+            '9542700314',
+        ];
+
     const BLOCKED_NAME =
-    [
-        'AJ Thompson',
-        'Marta Boston'
-    ];
+        [
+            'AJ Thompson',
+            'Marta Boston',
+        ];
+
     const BLOCKED_EMAIL_DNS =
-    [
-//        '@aol.com'
-    ];
- }
-
-
+        [
+            //        '@aol.com'
+        ];
+}

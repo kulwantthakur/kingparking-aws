@@ -31,6 +31,6 @@ return [
     ],
     'authorize' => [
         'login' => env('AUTHORIZE_PAYMENT_API_LOGIN_ID'),
-        'key' => env('AUTHORIZE_PAYMENT_TRANSACTION_KEY')
-     ]
+        'key' => env('AUTHORIZE_PAYMENT_TRANSACTION_KEY'),
+    ],
 ];

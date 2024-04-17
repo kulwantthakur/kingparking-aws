@@ -2,15 +2,11 @@
 
 namespace App\Repositories;
 
-
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use App\Interfaces\CrudInterface;
+use Illuminate\Database\Eloquent\Model;
 
-class BaseRepository implements CRUDInterface{
+class BaseRepository implements CRUDInterface
+{
     protected $model;
 
     /**
@@ -21,7 +17,8 @@ class BaseRepository implements CRUDInterface{
         $this->model = $model;
     }
 
-    public function all(){
+    public function all()
+    {
         return $this->model->all();
     }
 
@@ -39,7 +36,7 @@ class BaseRepository implements CRUDInterface{
         return $model->fresh();
     }
 
-     /**
+    /**
      * Show single record.
      */
     public function show($id)
@@ -50,7 +47,7 @@ class BaseRepository implements CRUDInterface{
     /**
      * Update existing model.
      */
-    public function update(int $modelId, array $payload) : bool
+    public function update(int $modelId, array $payload): bool
     {
 
         $payload = $this->getTranslatablePayload($payload);
@@ -63,7 +60,7 @@ class BaseRepository implements CRUDInterface{
     /**
      * Delete model by id.
      */
-    public function destroy(int $modelId) : bool
+    public function destroy(int $modelId): bool
     {
         return $this->model->destroy($modelId);
     }
@@ -71,12 +68,12 @@ class BaseRepository implements CRUDInterface{
     /**
      * Permanently delete model by id.
      */
-    public function permanentlyDeleteById(int $modelId) : bool
+    public function permanentlyDeleteById(int $modelId): bool
     {
         return $this->findTrashedById($modelId)->forceDelete();
     }
 
-     /**
+    /**
      * Find model by id.
      */
     public function findById(
@@ -84,7 +81,7 @@ class BaseRepository implements CRUDInterface{
         array $columns = ['*'],
         array $relations = [],
         array $appends = []
-    ) : ?Model {
+    ): ?Model {
         return $this->model
             ->select($columns)
             ->with($relations)
@@ -92,8 +89,7 @@ class BaseRepository implements CRUDInterface{
             ->append($appends);
     }
 
-
-    protected function getTranslatablePayload($payload) : array
+    protected function getTranslatablePayload($payload): array
     {
         $translatables = $this->model->translatable;
 
@@ -102,7 +98,7 @@ class BaseRepository implements CRUDInterface{
                 $trans = [];
 
                 foreach (Language::active()->get() as $lang) {
-                    $var = $translatable . '_' . $lang->code;
+                    $var = $translatable.'_'.$lang->code;
                     $trans[$lang->code] = $payload[$var];
                 }
 

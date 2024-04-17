@@ -2,6 +2,7 @@
 
 namespace App\Interfaces;
 
-interface ReservationRepositoryInterface{
+interface ReservationRepositoryInterface
+{
     public function handleCustomer(array $payload);
 }

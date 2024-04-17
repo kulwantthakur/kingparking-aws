@@ -2,9 +2,9 @@
 
 namespace App\Console\Commands;
 
-use DB;
 use App\Helper\ApiHelper;
 use App\Models\Location;
+use DB;
 use Illuminate\Console\Command;
 
 class getLocations extends Command
@@ -40,23 +40,23 @@ class getLocations extends Command
      */
     public function handle()
     {
-        $locations=ApiHelper::allLocations();
-        foreach($locations as $loc){
-            $photo=url('assets/images/logo/logo_blue.jfif');
-            if($loc->photos){
-                $photo=$loc->photos[0]->filename;
+        $locations = ApiHelper::allLocations();
+        foreach ($locations as $loc) {
+            $photo = url('assets/images/logo/logo_blue.jfif');
+            if ($loc->photos) {
+                $photo = $loc->photos[0]->filename;
             }
-            $location=Location::where('location_id', $loc->id)->first();
-            if(!$location){
+            $location = Location::where('location_id', $loc->id)->first();
+            if (! $location) {
                 Location::create([
-                    'location_id'=>$loc->id,
-                    'name'=>$loc->name,
-                    'address'=>$loc->address,
-                    'longitude'=>$loc->longitude,
-                    'latitude'=>$loc->latitude,
-                    'city'=>$loc->city,
-                    'country'=>$loc->country->name,
-                    'image'=>$photo
+                    'location_id' => $loc->id,
+                    'name' => $loc->name,
+                    'address' => $loc->address,
+                    'longitude' => $loc->longitude,
+                    'latitude' => $loc->latitude,
+                    'city' => $loc->city,
+                    'country' => $loc->country->name,
+                    'image' => $photo,
                 ]);
             }
         }

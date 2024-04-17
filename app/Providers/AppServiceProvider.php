@@ -2,9 +2,9 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use App\Interfaces\ReservationRepositoryInterface;
 use App\Repositories\ReservationRepository;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -16,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->bind(
-            ReservationRepositoryInterface::class, 
+            ReservationRepositoryInterface::class,
             ReservationRepository::class
         );
     }

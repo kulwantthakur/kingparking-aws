@@ -13,7 +13,6 @@ abstract class BaseModel extends Model implements HasMedia
     use HasFactory, HasStatuses, InteractsWithMedia;
 
     protected $appends = [
-//        'title', 'value',
+        //        'title', 'value',
     ];
-
 }

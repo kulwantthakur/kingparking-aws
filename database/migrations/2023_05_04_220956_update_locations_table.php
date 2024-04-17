@@ -13,9 +13,9 @@ class UpdateLocationsTable extends Migration
      */
     public function up()
     {
-        Schema::table("locations",function(Blueprint $table){
-            $table->after('cruise',function($table){
-                
+        Schema::table('locations', function (Blueprint $table) {
+            $table->after('cruise', function ($table) {
+
                 $table->string('phone_number')->nullable();
                 $table->string('state')->nullable();
                 $table->string('fax_number')->nullable();
@@ -55,32 +55,32 @@ class UpdateLocationsTable extends Migration
     public function down()
     {
         Schema::table('locations', function (Blueprint $table) {
-        $table->dropColumn('phone_number')->nullable();
-        $table->dropColumn('state')->nullable();
-        $table->dropColumn('fax_number')->nullable();
-        // $table->dropColumn('timezone')->nullable();
-        $table->dropColumn('postal_code')->nullable();
-        $table->dropColumn('specific_direction')->nullable();
-        $table->dropColumn('checkin_time')->nullable();
-        // $table->dropColumn('trip_advisor_id')->nullable();
-        $table->dropColumn('front_desk_officer')->nullable();
-        $table->dropColumn('description')->nullable();
-        $table->dropColumn('special_condition')->nullable();
-        $table->dropColumn('shuttle_available')->default(1);
-        $table->dropColumn('shuttle_info_summary')->nullable();
-        $table->dropColumn('shuttle_info_details')->nullable();
-        // $table->dropColumn('is_booking_excluded')->default(0);
-        // $table->dropColumn('from_time_1')->nullable();
-        // $table->dropColumn('to_time_1')->nullable();
-        // $table->dropColumn('frequency_1')->nullable();
-        // $table->dropColumn('comment_1')->nullable();
-        // $table->dropColumn('from_time_2')->nullable();
-        // $table->dropColumn('to_time_2')->nullable();
-        // $table->dropColumn('frequency_2')->nullable();
-        // $table->dropColumn('comment_2')->nullable();
-        // $table->dropColumn('coordinates_name')->nullable();
-        $table->dropColumn('api_location')->default(1);
-        $table->dropColumn('airport_id');
+            $table->dropColumn('phone_number')->nullable();
+            $table->dropColumn('state')->nullable();
+            $table->dropColumn('fax_number')->nullable();
+            // $table->dropColumn('timezone')->nullable();
+            $table->dropColumn('postal_code')->nullable();
+            $table->dropColumn('specific_direction')->nullable();
+            $table->dropColumn('checkin_time')->nullable();
+            // $table->dropColumn('trip_advisor_id')->nullable();
+            $table->dropColumn('front_desk_officer')->nullable();
+            $table->dropColumn('description')->nullable();
+            $table->dropColumn('special_condition')->nullable();
+            $table->dropColumn('shuttle_available')->default(1);
+            $table->dropColumn('shuttle_info_summary')->nullable();
+            $table->dropColumn('shuttle_info_details')->nullable();
+            // $table->dropColumn('is_booking_excluded')->default(0);
+            // $table->dropColumn('from_time_1')->nullable();
+            // $table->dropColumn('to_time_1')->nullable();
+            // $table->dropColumn('frequency_1')->nullable();
+            // $table->dropColumn('comment_1')->nullable();
+            // $table->dropColumn('from_time_2')->nullable();
+            // $table->dropColumn('to_time_2')->nullable();
+            // $table->dropColumn('frequency_2')->nullable();
+            // $table->dropColumn('comment_2')->nullable();
+            // $table->dropColumn('coordinates_name')->nullable();
+            $table->dropColumn('api_location')->default(1);
+            $table->dropColumn('airport_id');
         });
     }
 }
