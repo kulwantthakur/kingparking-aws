@@ -1,9 +1,8 @@
 <?php
-
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\ReviewController;
 
 //temp route
 Route::get('migrate', function () {
@@ -17,12 +16,8 @@ Route::get('clear', function () {
 });
 
 Route::get('/test', 'HomeController@test');
-//Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-//temp route end
 
 Auth::routes();
-//Route::get('login', 'UserController@join')->name('login');
-//Route::get('register', 'UserController@join')->name('register');
 
 Route::get('/', 'HomeController@index')->name('home');
 Route::get('about', 'FrontendController@about');
@@ -47,34 +42,6 @@ Route::get('get-latest-locations', 'cronJobController@getLatestLocations');
 Route::post('cancel-parking/{id}', 'ParkingController@cancel');
 
 Route::get('test', 'HomeController@test');
-
-//admin route
-//Route::group(['middleware' => ['auth', 'admin'], 'prefix' => 'admin'], function () {});
-Route::name('admin.')->prefix('admin')->group(function () {
-    Route::get('getlocations', function () {
-        Artisan::call('get:locations');
-        Session::flash('msg', 'Locations synced successfully with reservation lab');
-
-        return back();
-    });
-
-    Route::get('/', 'Admin\AdminController@showLogin');
-    Route::get('login', 'Admin\AdminController@showLogin');
-
-    Route::middleware(['auth', 'admin'])->group(function () {
-        Route::get('dashboard', 'Admin\AdminController@dashboard');
-        Route::resource('locations', 'Admin\LocationController');
-        Route::get('updateSoldOut/{id}', 'Admin\LocationController@updateSoldOut')->name('updateSoldOut');
-        Route::get('airports', 'Admin\AdminController@airports');
-        Route::get('airport/{id}', 'Admin\AdminController@airportEdit');
-        Route::post('airport/{id}', 'Admin\AdminController@airportUpdate');
-        Route::get('reservations', 'Admin\AdminController@reservations');
-        Route::get('customers', 'Admin\AdminController@customers');
-    });
-
-    //blog
-    Route::resource('blogs', BlogController::class);
-});
 
 Route::get('blogs', 'BlogController@all')->name('blogs.all');
 Route::get('blogs/{blog}', 'BlogController@show')->name('blogs.show');
@@ -127,8 +94,11 @@ Route::name('bundle.')->prefix('bundle')->group(function () {
 Route::resource('reviews', ReviewController::class);
 Route::get('location-reviews/{id}', 'ReviewController@reviewByLocationID');
 
-//generate coupon codes
+//generate coupon routes
 Route::get('generate-coupon/{limit}', 'cronJobController@coupon');
 Route::get('verify-coupon/{coupon}', 'AjaxController@verifyCoupon');
+
+//admin routes
+require_once __DIR__ . '/admin.php';
 
 Route::get('{slug}', 'HomeController@openLink');

@@ -1,0 +1,31 @@
+<?php
+
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
+
+Route::name('admin.')->prefix('admin')->group(function () {
+    Route::get('getlocations', function () {
+        Artisan::call('get:locations');
+        Session::flash('msg', 'Locations synced successfully with reservation lab');
+
+        return back();
+    });
+
+    Route::get('/', 'Admin\AdminController@showLogin');
+    Route::get('login', 'Admin\AdminController@showLogin');
+
+    Route::middleware(['auth', 'admin'])->group(function () {
+        Route::get('dashboard', 'Admin\AdminController@dashboard');
+        Route::resource('locations', 'Admin\LocationController');
+        Route::get('updateSoldOut/{id}', 'Admin\LocationController@updateSoldOut')->name('updateSoldOut');
+        Route::get('airports', 'Admin\AdminController@airports');
+        Route::get('airport/{id}', 'Admin\AdminController@airportEdit');
+        Route::post('airport/{id}', 'Admin\AdminController@airportUpdate');
+        Route::get('reservations', 'Admin\AdminController@reservations');
+        Route::get('customers', 'Admin\AdminController@customers');
+    });
+
+    //blog
+    Route::resource('blogs', BlogController::class);
+});

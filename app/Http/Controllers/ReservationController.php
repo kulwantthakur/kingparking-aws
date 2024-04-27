@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use DB;
+use Helpers;
+use Carbon\Carbon;
 use App\Helper\ApiHelper;
 use App\Interfaces\ReservationRepositoryInterface;
 use App\Models\Airport;
@@ -11,9 +14,6 @@ use App\Models\Reservation;
 use App\Models\User;
 use App\Traits\Booking;
 use App\Traits\Payment;
-use Carbon\Carbon;
-use DB;
-use Helpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -56,11 +56,7 @@ class ReservationController extends Controller
         $airport = Airport::where('id', $airport_id)->first();
 
         // For date picker to select on load
-        //        $min = (date('i') < 30) ? '30' : '00';
-        //        $check_in_time = date('H') . ':' . $min;
-
         $check_in_time = date('H:i', strtotime('+2 hours'));
-        // Calculate check-out time
         $check_out_time = date('H:i', strtotime('+2 hour', strtotime($check_in_time)));
 
         // Get 'check_in' and 'check_out' from the request with defaults if not provided
@@ -69,13 +65,6 @@ class ReservationController extends Controller
 
         $from = Helpers::createDateTime($check_in, $check_in_time);
         $to = Helpers::createDateTime($check_out, $check_out_time);
-        //        if ($reservation_type !== "room") {
-        //            $from = Helpers::createDateTime($check_in, $check_in_time);
-        //            $to = Helpers::createDateTime($check_out, $check_out_time);
-        //        } else {
-        //            $from = Helpers::createDateTime($check_in, '00:00');
-        //            $to = Helpers::createDateTime($check_out, '00:30');
-        //        }
 
         $data['api_locations'] = [];
         if ($airport->hide_locations == null) {
@@ -233,7 +222,20 @@ class ReservationController extends Controller
 
     public function confirmReservation(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required',
+            'email' => 'email:rfc,dns',
+            'phone' => ['required'],
+            'zip_code' => 'required',
+            'card_number' => 'required',
+            'cvc' => 'required'
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
         try {
+            //DB::beginTransaction();
             $res = Session::get('reservation');
             $res['card_number'] = $request->card_number;
             Session::put('reservation', $res);
@@ -258,254 +260,17 @@ class ReservationController extends Controller
             if (! $request->has('agree')) {
                 return redirect()->back()->withErrors(['error' => 'You must agree to the cancellation policy!'])->withInput();
             }
-            //customer
-            if (Auth::check()) {
-                $name = Auth::user()->first_name.' '.Auth::user()->last_name;
-                $email = Auth::user()->email;
-                $phone = Auth::user()->phone;
-                $user_id = Auth::user()->id;
-            } else {
-                $validator = Validator::make($request->all(), [
-                    'name' => 'required',
-                    'email' => 'email:rfc,dns',
-                    'phone' => ['required'],
-                    'zip_code' => 'required',
-                ]);
-                if ($validator->fails()) {
-                    return redirect()->back()->withErrors($validator)->withInput();
-                }
-                $name = $request->name;
-                $email = $request->email;
-                $phone = $request->phone;
-                $zip = $request->zip_code;
-                $user = User::updateOrCreate([
-                    'email' => $request->email,
-                ],
-                    [
-                        'first_name' => $name,
-                        'email' => $email,
-                        'phone' => $phone,
-                        'zip_code' => $zip,
-                        'role' => 'guest',
-                    ]);
-                $user_id = $user->id;
-            }
 
-            $location = ApiHelper::locationById($res['location_id']);
+            //create reservation
+            $data = $this->repo->confirmReservation($request->all());
 
-            //save reservation in database
-            $reservation = Reservation::create([
-                'user_id' => $user_id,
-                'location_id' => $res['location_id'],
-                'type' => $res['type'],
-                'reservation_number' => '',
-                'total_price' => $res['grand_total'],
-                'paid' => '0',
-                'paid_usd' => '0',
-                'check_in' => $res['from'],
-                'check_out' => $res['to'],
-                'transaction_id' => '',
-                'currency_code' => $location->currency->code,
-                'service_fee' => $res['service_fee'],
-            ]);
-            //end save
+            //DB::commit();
 
-            //create customer profile on authorize.net
-            $expiry = $request->expiry_month.'-'.$request->expiry_year;
-            $user = User::find($user_id);
+            return view('reservation/thankyou', $data);
 
-            Log::info('User ID : '.$user_id);
-
-            if (! empty($user->customer_profile_id) && ! empty($user->payment_profile_id)) {
-                $customer_profile_id = $user->customer_profile_id;
-                $payment_profile_id = $user->payment_profile_id;
-                $response = $this->authorizeUpdateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
-                // if (($response != null) && ($response->getMessages()->getResultCode() == "Ok"))
-                // {
-                //     $paymentProfiles = $response->getCustomerPaymentProfileIdList();
-                //     $user->customer_profile_id=$response->getCustomerProfileId();
-                //     $user->payment_profile_id=$paymentProfiles[0];
-                //     $user->save();
-                // }
-            } else {
-                $response = $this->authorizeCreateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
-                if (($response != null) && ($response->getMessages()->getResultCode() == 'Ok')) {
-                    $paymentProfiles = $response->getCustomerPaymentProfileIdList();
-                    $user->customer_profile_id = $response->getCustomerProfileId();
-                    $user->payment_profile_id = $paymentProfiles[0];
-                    $user->save();
-                    //Log::info('Authorize customer created ID'.$user->id);
-                } else {
-                    $errorMessages = $response->getMessages()->getMessage();
-                    Session::flash('msg', ['error', $errorMessages[0]->getText()]);
-
-                    return back()->withInput();
-                }
-            }
-            //end customer profile
-
-            //charge customer
-            $pay_now = $res['pay_now'];
-            $guests_name = $request->guests_name;
-            if ($location->parking_due_at_location == 0 && $res['type'] == 'parking') {
-                $pay_now = $res['grand_total'];
-            } elseif ($location->room_due_at_location == 0 && $res['type'] == 'room') {
-                $pay_now = $res['grand_total'];
-            }
-
-            //coupon
-            $coupon_applied = 0;
-            if ($request->has('coupon')) {
-                $coupon = Coupon::where('coupon', $request->coupon)->where('status', false)->first();
-                if ($coupon && $coupon->status == 0) {
-                    $pay_now = (float) $pay_now - (float) $res['service_fee'];
-                    $res['pay_now'] = $pay_now;
-                    $res['grand_total'] = (float) $res['grand_total'] - (float) $res['service_fee'];
-
-                    $res['coupon'] = $request->coupon;
-                    Session::put('reservation', $res);
-                    $coupon_applied = 1;
-                }
-            }
-
-            $convertedAmount = Helpers::convertTo($location->currency->code, (string) $pay_now);
-
-            $transaction_id = 0;
-            if (Session::has('transaction_id') && Session::get('transaction_id') != '0') {
-                $transaction_id = Session::get('transaction_id');
-            }
-            // $statement = \DB::select("SHOW TABLE STATUS LIKE 'reservations'");
-            // $nextId = $statement[0]->Auto_increment;
-            $charge_response = $this->chargeCustomer($user, $convertedAmount, $reservation->id);
-            $transaction_id = Session::get('transaction_id');
-            if ($charge_response != '') {
-                $location = Location::where('location_id', $location->id)->first();
-                $data = ['user' => $user, 'msg' => $charge_response, 'location' => $location];
-                Mail::to(env('KP_EMAIL'))
-                    ->cc($email)
-                    ->send(new \App\Mail\PaymentFailed($data));
-                Session::flash('msg', ['error', $charge_response]);
-
-                return back()->withInput();
-            }
-
-            if ($coupon_applied == 1) {
-                $coupon->status = true;
-                $coupon->reservation_id = $reservation->id;
-                $coupon->save();
-            }
-            //charge customer end
-
-            $guests = Helpers::guestsArray($res['room'], $res['guests']);
-            if ($transaction_id != 0) {
-                $data = [
-                    'items' => [
-                        [
-                            'type' => $res['type'],
-                            'from_date' => $res['from'],
-                            'to_date' => $res['to'],
-                            'number_of_spots' => $res['spots'],
-                            'number_of_rooms' => $res['room'],
-                            'guests_in_rooms' => $guests,
-                            'guest_names' => $guests_name,
-                            'type_id' => $res['type_id'],
-                        ],
-                    ],
-                    'location_id' => $res['location_id'],
-                    'reserved_by' => $email,
-                    'reserved_for' => $name,
-                    'email' => $email,
-                    'phone' => $phone,
-                ];
-
-                if ($location->credit_card_required) {
-                    $data['card_number'] = $request->card_number;
-                    $data['cvc'] = $request->cvc;
-                    $data['expiration_month'] = $request->expiry_month;
-                    $data['expiration_year'] = $request->expiry_year;
-                }
-
-                //extra fields
-                foreach ($location->extra_fields as $f) {
-                    $f_name = (string) $f->name;
-                    $f_value = $request->$f_name;
-                    $data += [$f->name => $f_value];
-                }
-
-                $data = ApiHelper::createReservation($data);
-
-                if (isset($data->status_code)) {
-                    Session::flash('msg', ['error', $data->message]);
-                    Log::info('Create Reservation Error: '.$data->message);
-                    if (! empty($data->errors)) {
-                        try {
-                            Log::info('Reservation Errors: '.print_r($data->errors, true));
-                        } catch (\Exception $e) {
-                            Log::info('Reservation Exception: '.$e->getMessage().' on Line: '.$e->getLine());
-                        }
-
-                        return back()->withErrors($data->errors);
-                    }
-
-                    return back()->withInput();
-                }
-
-                if ($data->reservation_number != null) {
-                    Helpers::generateQRCode($data->reservation_number);
-                    $res_type = (string) $res['type'];
-                    $emailData = [
-                        'action' => 'create',
-                        'transaction_id' => $transaction_id,
-                        'reservation_number' => $data->reservation_number,
-                        'sub_total' => $data->total->$res_type->sub_total,
-                        'pay_now' => $pay_now,
-                        'email' => $email,
-                        'name' => $name,
-                        'phone' => $phone,
-                    ];
-
-                    Reservation::where('id', $reservation->id)->update(
-                        [
-                            'reservation_number' => $data->reservation_number,
-                            'total_price' => $res['grand_total'],
-                            'paid' => $pay_now,
-                            'paid_usd' => $convertedAmount,
-                            'transaction_id' => $transaction_id,
-                            'api_data' => json_encode($data),
-                            'email_data' => json_encode($emailData),
-                            'reservation_data' => json_encode($res),
-                        ]
-                    );
-
-                    Mail::to(env('KP_EMAIL'))
-                        ->cc($email)
-                        ->send(new \App\Mail\ConfirmReservation($emailData, $location));
-
-                    Session::forget('transaction_id');
-                    Session::forget('reservation');
-                    Session::flash('reservation_success', 'Reservation Successful!');
-                    //return redirect()->route('thankyou')->with(['data' => $data]);
-                    $reservation_number = $data->reservation_number;
-                    $data = [];
-                    $data['reservation_number'] = $reservation_number;
-                    $data['email'] = $email;
-                    $data['phone'] = $phone;
-                    $data['grand_total'] = $res['grand_total'];
-
-                    return view('reservation/thankyou', $data);
-                } else {
-                    Session::flash('msg', ['error', 'Something went wrong, try again!']);
-
-                    return back()->withInput();
-                }
-            } else {
-                Log::info('transaction_id 0, user_id: '.$user_id.', location_id: '.$res['location_id']);
-                Session::flash('msg', ['error', 'Payment cannot be processed!']);
-
-                return back()->withInput();
-            }
         } catch (\Exception $e) {
-            //Session::flash('msg', ['error', $e->getMessage()]);
+            //DB::rollBack();
+            Session::flash('msg', ['error', $e->getMessage()]);
             Log::info('Reservation Exception error: '.$e->getMessage().' on Line: '.$e->getLine());
 
             return back()->withInput();
@@ -514,9 +279,291 @@ class ReservationController extends Controller
         return back()->withInput();
     }
 
+//    public function confirmReservation(Request $request)
+//    {
+//        try {
+//            $res = Session::get('reservation');
+//            $res['card_number'] = $request->card_number;
+//            Session::put('reservation', $res);
+//
+//            Log::info('confirming reservation : '.url()->full().'for location id: '.$res['location_id']);
+//
+//            if (app()->isProduction()) {
+//                if ($request->has('phone') && $this->isBlockedCustomer($request->all())) {
+//                    return redirect()->back()->withErrors(['error' => 'Failed to process your request!'])->withInput();
+//                }
+//
+//                $ipAddress = $request->ip(); // Replace this with the actual IP address you want to check
+//                $ipDetails = json_decode(file_get_contents("https://ipinfo.io/{$ipAddress}?token=0d0c1779583fc3"), true);
+//
+//                Log::info('1: User IP address '.$ipAddress);
+//
+//                if (! in_array($ipDetails['country'], ['US', 'CA'])) {
+//                    return redirect()->back()->withErrors(['error' => 'You are not allowed to process this request!']);
+//                }
+//            }
+//
+//            if (! $request->has('agree')) {
+//                return redirect()->back()->withErrors(['error' => 'You must agree to the cancellation policy!'])->withInput();
+//            }
+//            //customer
+//            if (Auth::check()) {
+//                $name = Auth::user()->first_name.' '.Auth::user()->last_name;
+//                $email = Auth::user()->email;
+//                $phone = Auth::user()->phone;
+//                $user_id = Auth::user()->id;
+//            } else {
+//                $validator = Validator::make($request->all(), [
+//                    'name' => 'required',
+//                    'email' => 'email:rfc,dns',
+//                    'phone' => ['required'],
+//                    'zip_code' => 'required',
+//                ]);
+//                if ($validator->fails()) {
+//                    return redirect()->back()->withErrors($validator)->withInput();
+//                }
+//                $name = $request->name;
+//                $email = $request->email;
+//                $phone = $request->phone;
+//                $zip = $request->zip_code;
+//                $user = User::updateOrCreate([
+//                    'email' => $request->email,
+//                ],
+//                    [
+//                        'first_name' => $name,
+//                        'email' => $email,
+//                        'phone' => $phone,
+//                        'zip_code' => $zip,
+//                        'role' => 'guest',
+//                    ]);
+//                $user_id = $user->id;
+//            }
+//
+//            $location = ApiHelper::locationById($res['location_id']);
+//
+//            //save reservation in database
+//            $reservation = Reservation::create([
+//                'user_id' => $user_id,
+//                'location_id' => $res['location_id'],
+//                'type' => $res['type'],
+//                'reservation_number' => '',
+//                'total_price' => $res['grand_total'],
+//                'paid' => '0',
+//                'paid_usd' => '0',
+//                'check_in' => $res['from'],
+//                'check_out' => $res['to'],
+//                'transaction_id' => '',
+//                'currency_code' => $location->currency->code,
+//                'service_fee' => $res['service_fee'],
+//            ]);
+//            //end save
+//
+//            //create customer profile on authorize.net
+//            $expiry = $request->expiry_month.'-'.$request->expiry_year;
+//            $user = User::find($user_id);
+//
+//            Log::info('User ID : '.$user_id);
+//
+//            if (! empty($user->customer_profile_id) && ! empty($user->payment_profile_id)) {
+//                $customer_profile_id = $user->customer_profile_id;
+//                $payment_profile_id = $user->payment_profile_id;
+//                $response = $this->authorizeUpdateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
+//                // if (($response != null) && ($response->getMessages()->getResultCode() == "Ok"))
+//                // {
+//                //     $paymentProfiles = $response->getCustomerPaymentProfileIdList();
+//                //     $user->customer_profile_id=$response->getCustomerProfileId();
+//                //     $user->payment_profile_id=$paymentProfiles[0];
+//                //     $user->save();
+//                // }
+//            } else {
+//                $response = $this->authorizeCreateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
+//                if (($response != null) && ($response->getMessages()->getResultCode() == 'Ok')) {
+//                    $paymentProfiles = $response->getCustomerPaymentProfileIdList();
+//                    $user->customer_profile_id = $response->getCustomerProfileId();
+//                    $user->payment_profile_id = $paymentProfiles[0];
+//                    $user->save();
+//                    //Log::info('Authorize customer created ID'.$user->id);
+//                } else {
+//                    $errorMessages = $response->getMessages()->getMessage();
+//                    Session::flash('msg', ['error', $errorMessages[0]->getText()]);
+//
+//                    return back()->withInput();
+//                }
+//            }
+//            //end customer profile
+//
+//            //charge customer
+//            $pay_now = $res['pay_now'];
+//            $guests_name = $request->guests_name;
+//            if ($location->parking_due_at_location == 0 && $res['type'] == 'parking') {
+//                $pay_now = $res['grand_total'];
+//            } elseif ($location->room_due_at_location == 0 && $res['type'] == 'room') {
+//                $pay_now = $res['grand_total'];
+//            }
+//
+//            //coupon
+//            $coupon_applied = 0;
+//            if ($request->has('coupon')) {
+//                $coupon = Coupon::where('coupon', $request->coupon)->where('status', false)->first();
+//                if ($coupon && $coupon->status == 0) {
+//                    $pay_now = (float) $pay_now - (float) $res['service_fee'];
+//                    $res['pay_now'] = $pay_now;
+//                    $res['grand_total'] = (float) $res['grand_total'] - (float) $res['service_fee'];
+//
+//                    $res['coupon'] = $request->coupon;
+//                    Session::put('reservation', $res);
+//                    $coupon_applied = 1;
+//                }
+//            }
+//
+//            $convertedAmount = Helpers::convertTo($location->currency->code, (string) $pay_now);
+//
+//            $transaction_id = 0;
+//            if (Session::has('transaction_id') && Session::get('transaction_id') != '0') {
+//                $transaction_id = Session::get('transaction_id');
+//            }
+//            // $statement = \DB::select("SHOW TABLE STATUS LIKE 'reservations'");
+//            // $nextId = $statement[0]->Auto_increment;
+//            $charge_response = $this->chargeCustomer($user, $convertedAmount, $reservation->id);
+//            $transaction_id = Session::get('transaction_id');
+//            if ($charge_response != '') {
+//                $location = Location::where('location_id', $location->id)->first();
+//                $data = ['user' => $user, 'msg' => $charge_response, 'location' => $location];
+//                Mail::to(env('KP_EMAIL'))
+//                    ->cc($email)
+//                    ->send(new \App\Mail\PaymentFailed($data));
+//                Session::flash('msg', ['error', $charge_response]);
+//
+//                return back()->withInput();
+//            }
+//
+//            if ($coupon_applied == 1) {
+//                $coupon->status = true;
+//                $coupon->reservation_id = $reservation->id;
+//                $coupon->save();
+//            }
+//            //charge customer end
+//
+//            $guests = Helpers::guestsArray($res['room'], $res['guests']);
+//            if ($transaction_id != 0) {
+//                $data = [
+//                    'items' => [
+//                        [
+//                            'type' => $res['type'],
+//                            'from_date' => $res['from'],
+//                            'to_date' => $res['to'],
+//                            'number_of_spots' => $res['spots'],
+//                            'number_of_rooms' => $res['room'],
+//                            'guests_in_rooms' => $guests,
+//                            'guest_names' => $guests_name,
+//                            'type_id' => $res['type_id'],
+//                        ],
+//                    ],
+//                    'location_id' => $res['location_id'],
+//                    'reserved_by' => $email,
+//                    'reserved_for' => $name,
+//                    'email' => $email,
+//                    'phone' => $phone,
+//                ];
+//
+//                if ($location->credit_card_required) {
+//                    $data['card_number'] = $request->card_number;
+//                    $data['cvc'] = $request->cvc;
+//                    $data['expiration_month'] = $request->expiry_month;
+//                    $data['expiration_year'] = $request->expiry_year;
+//                }
+//
+//                //extra fields
+//                foreach ($location->extra_fields as $f) {
+//                    $f_name = (string) $f->name;
+//                    $f_value = $request->$f_name;
+//                    $data += [$f->name => $f_value];
+//                }
+//
+//                $data = ApiHelper::createReservation($data);
+//
+//                if (isset($data->status_code)) {
+//                    Session::flash('msg', ['error', $data->message]);
+//                    Log::info('Create Reservation Error: '.$data->message);
+//                    if (! empty($data->errors)) {
+//                        try {
+//                            Log::info('Reservation Errors: '.print_r($data->errors, true));
+//                        } catch (\Exception $e) {
+//                            Log::info('Reservation Exception: '.$e->getMessage().' on Line: '.$e->getLine());
+//                        }
+//
+//                        return back()->withErrors($data->errors);
+//                    }
+//
+//                    return back()->withInput();
+//                }
+//
+//                if ($data->reservation_number != null) {
+//                    Helpers::generateQRCode($data->reservation_number);
+//                    $res_type = (string) $res['type'];
+//                    $emailData = [
+//                        'action' => 'create',
+//                        'transaction_id' => $transaction_id,
+//                        'reservation_number' => $data->reservation_number,
+//                        'sub_total' => $data->total->$res_type->sub_total,
+//                        'pay_now' => $pay_now,
+//                        'email' => $email,
+//                        'name' => $name,
+//                        'phone' => $phone,
+//                    ];
+//
+//                    Reservation::where('id', $reservation->id)->update(
+//                        [
+//                            'reservation_number' => $data->reservation_number,
+//                            'total_price' => $res['grand_total'],
+//                            'paid' => $pay_now,
+//                            'paid_usd' => $convertedAmount,
+//                            'transaction_id' => $transaction_id,
+//                            'api_data' => json_encode($data),
+//                            'email_data' => json_encode($emailData),
+//                            'reservation_data' => json_encode($res),
+//                        ]
+//                    );
+//
+//                    Mail::to(env('KP_EMAIL'))
+//                        ->cc($email)
+//                        ->send(new \App\Mail\ConfirmReservation($emailData, $location));
+//
+//                    Session::forget('transaction_id');
+//                    Session::forget('reservation');
+//                    Session::flash('reservation_success', 'Reservation Successful!');
+//                    //return redirect()->route('thankyou')->with(['data' => $data]);
+//                    $reservation_number = $data->reservation_number;
+//                    $data = [];
+//                    $data['reservation_number'] = $reservation_number;
+//                    $data['email'] = $email;
+//                    $data['phone'] = $phone;
+//                    $data['grand_total'] = $res['grand_total'];
+//
+//                    return view('reservation/thankyou', $data);
+//                } else {
+//                    Session::flash('msg', ['error', 'Something went wrong, try again!']);
+//
+//                    return back()->withInput();
+//                }
+//            } else {
+//                Log::info('transaction_id 0, user_id: '.$user_id.', location_id: '.$res['location_id']);
+//                Session::flash('msg', ['error', 'Payment cannot be processed!']);
+//
+//                return back()->withInput();
+//            }
+//        } catch (\Exception $e) {
+//            //Session::flash('msg', ['error', $e->getMessage()]);
+//            Log::info('Reservation Exception error: '.$e->getMessage().' on Line: '.$e->getLine());
+//
+//            return back()->withInput();
+//        }
+//
+//        return back()->withInput();
+//    }
+
     public function cancel(Request $request, $id)
     {
-        $array = [];
         $reservation = Reservation::where('reservation_number', $id)->first();
         $location = ApiHelper::locationById($reservation->location_id);
         $res_data = json_decode(ApiHelper::getReservationByID($id));
@@ -534,6 +581,7 @@ class ReservationController extends Controller
             $refund_amount = $reservation->paid * 100 / $percentage;
         }
         $cancel = ApiHelper::cancelReservation($id);
+        $array = [];
         if ($cancel->successful()) {
             Reservation::where('reservation_number', $id)
                 ->update(['canceled_at' => Carbon::now(), 'status' => false]);
@@ -543,7 +591,6 @@ class ReservationController extends Controller
             $card_number = $res->getPayment()->getCreditCard()->getCardNumber();
 
             $transactionStatus = $res->getTransactionStatus();
-            $array = [];
             if ($transactionStatus == 'settledSuccessfully') {
                 //refund
                 $response = $this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number,
@@ -704,28 +751,29 @@ class ReservationController extends Controller
             $pay_now = 0;
             $subtotal_difference = 0;
         }
-        $data = [];
-        $data['availability'] = $availability;
-        $data['type'] = $res->type;
-        $data['type_name'] = @$old->dates[0]->type_type;
-        $data['spots'] = $dates->number_of_units;
-        $data['room'] = $rooms;
-        $data['from'] = $from;
-        $data['to'] = $to;
-        $data['card_number'] = $card_number;
-        $data['pay_now'] = $pay_now;
-        $data['reserved_for'] = $request->name;
-        $data['grand_total'] = number_format(($grand_total + Helpers::getServiceFee($location->currency->code)), 2, '.', '');
-        $data['taxes'] = $tax_total;
-        $data['sub_total'] = $sub_total;
-        $data['tax_difference'] = $tax_difference;
-        $data['number_of_days'] = $number_of_days;
-        $data['days_difference'] = $days_difference;
-        $data['due_at_location'] = $due_at_location;
-        $data['subtotal_difference'] = $subtotal_difference;
-        $data['fees_details'] = $result->reservation->fees;
-        $data['refundable'] = $refundable;
-        $data['service_fee'] = $res->service_fee;
+        $data = [
+            'availability' => $availability,
+            'type' => $res->type,
+            'type_name' => @$old->dates[0]->type_type,
+            'spots' => $dates->number_of_units,
+            'room' => $rooms,
+            'from' => $from,
+            'to' => $to,
+            'card_number' => $card_number,
+            'pay_now' => $pay_now,
+            'reserved_for' => $request->name,
+            'grand_total' => number_format(($grand_total + Helpers::getServiceFee($location->currency->code)), 2, '.', ''),
+            'taxes' => $tax_total,
+            'sub_total' => $sub_total,
+            'tax_difference' => $tax_difference,
+            'number_of_days' => $number_of_days,
+            'days_difference' => $days_difference,
+            'due_at_location' => $due_at_location,
+            'subtotal_difference' => $subtotal_difference,
+            'fees_details' => $result->reservation->fees,
+            'refundable' => $refundable,
+            'service_fee' => $res->service_fee,
+        ];
         Session::put('reservation_update', $data);
 
         return $data;
@@ -762,19 +810,25 @@ class ReservationController extends Controller
                 $array = ['status_code' => $response->messages->message[0]->code, 'text' => $response->messages->message[0]->text];
             }
 
-            $data['items'][0]['type'] = $dates->type_type;
-            $data['items'][0]['from_date'] = $res['from'];
-            $data['items'][0]['to_date'] = $res['to'];
-            $data['items'][0]['number_of_spots'] = $dates->number_of_units;
-            $data['items'][0]['number_of_rooms'] = $res['room'];
-            $data['items'][0]['guests_in_rooms'] = $dates->number_of_guests;
-            $data['items'][0]['guest_names'] = $dates->guest_names;
-            $data['items'][0]['type_id'] = $dates->type_id;
-            $data['location_id'] = $db->location_id;
-            $data['reserved_by'] = $res_data->reserved_by;
-            $data['reserved_for'] = $res['reserved_for'];
-            $data['email'] = $user->email;
-            $data['phone'] = $user->phone;
+            $item = [
+                'type' => $dates->type_type,
+                'from_date' => $res['from'],
+                'to_date' => $res['to'],
+                'number_of_spots' => $dates->number_of_units,
+                'number_of_rooms' => $res['room'],
+                'guests_in_rooms' => $dates->number_of_guests,
+                'guest_names' => $dates->guest_names,
+                'type_id' => $dates->type_id,
+            ];
+
+            $data = [
+                'items' => [$item],
+                'location_id' => $db->location_id,
+                'reserved_by' => $res_data->reserved_by,
+                'reserved_for' => $res['reserved_for'],
+                'email' => $user->email,
+                'phone' => $user->phone
+            ];
 
             foreach ($res_data->history[0]->extra_fields as $e) {
                 $data[$e->name] = $e->value;

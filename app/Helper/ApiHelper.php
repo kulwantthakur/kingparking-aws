@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Http;
 
 class ApiHelper
 {
+    private static $baseUrl = 'https://api.reservationslab.com/v1/';
+
     public static function getToken()
     {
         $ss = SiteSetting::where('api_token_name', 'reservation_lab_token')->first();
@@ -35,28 +37,11 @@ class ApiHelper
         }
 
         return $token;
-
-        //old code
-        // if(Cookie::has('api_token')){
-        //     $token=Cookie::get('api_token');
-        // }else{
-        //     if(app()->environment()=="local")
-        //         $res_lab_key=env('RESERVATION_LAB_KEY_TEST');
-        //     else
-        //         $res_lab_key=env('RESERVATION_LAB_KEY');
-        //     $response = Http::post('https://api.reservationslab.com/v1/authenticate', [
-        //         'key' => $res_lab_key,
-        //         'domain' => env('RESERVATION_LAB_DOMAIN')
-        //     ]);
-
-        //     $token=$response->object()->token;
-        //     Cookie::queue('api_token', $token, 50);
-        // }
-        // return $token;
     }
 
-    public static function callAPI($url, $method = 'get', $data = null)
+    public static function callAPI($endPoint, $method = 'get', $data = null)
     {
+        $url = self::$baseUrl.$endPoint;
         $response = Http::withToken(ApiHelper::getToken())->$method($url, $data);
 
         return $response;
@@ -64,7 +49,7 @@ class ApiHelper
 
     public static function allLocations()
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations?page=1');
+        $response = ApiHelper::callAPI('locations?page=1');
         $res = json_decode($response);
 
         return $res->data;
@@ -72,14 +57,14 @@ class ApiHelper
 
     public static function getAllLocations($page)
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations?page='.$page);
+        $response = ApiHelper::callAPI('locations?page='.$page);
 
         return $response;
     }
 
     public static function locationById($id)
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations/'.$id);
+        $response = ApiHelper::callAPI('locations/'.$id);
 
         return json_decode($response);
     }
@@ -91,56 +76,56 @@ class ApiHelper
         $airport = Airport::where('id', $airport_id)->first();
         $lat = $airport->lat;
         $lng = $airport->lng;
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations/search?lat='.$lat.'&lng='.$lng);
+        $response = ApiHelper::callAPI('locations/search?lat='.$lat.'&lng='.$lng);
 
         return json_decode($response);
     }
 
     public static function getCost($data)
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/cost', 'post', $data);
+        $response = ApiHelper::callAPI('cost', 'post', $data);
 
         return $response;
     }
 
     public static function getType($location_id, $type = 'both')
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/locations/'.$location_id.'/types?reservation_type='.$type.'');
+        $response = ApiHelper::callAPI('locations/'.$location_id.'/types?reservation_type='.$type.'');
 
         return json_decode($response);
     }
 
     public static function createReservation($data)
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/reservations', 'post', $data);
+        $response = ApiHelper::callAPI('reservations', 'post', $data);
 
         return json_decode($response);
     }
 
     public static function updateReservation($data, $id)
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/reservations/'.$id, 'put', $data);
+        $response = ApiHelper::callAPI('reservations/'.$id, 'put', $data);
 
         return json_decode($response);
     }
 
     public static function checkAvailability($id, $data)
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/cost/'.$id, 'post', $data);
+        $response = ApiHelper::callAPI('cost/'.$id, 'post', $data);
 
         return json_decode($response);
     }
 
     public static function cancelReservation($id)
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/reservations/'.$id.'/cancel', 'put');
+        $response = ApiHelper::callAPI('reservations/'.$id.'/cancel', 'put');
 
         return $response;
     }
 
     public static function getReservationByID($id)
     {
-        $response = ApiHelper::callAPI('https://api.reservationslab.com/v1/reservations/'.$id);
+        $response = ApiHelper::callAPI('reservations/'.$id);
 
         return $response;
     }

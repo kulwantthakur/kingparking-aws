@@ -12,7 +12,7 @@
 					<p class="text-blue font-20">{{ $location->address }}</p>
 
 					<div class="row">
-						<a href="{{ url('reservation/parking')."?".request()->getQueryString(); }}">
+						<a href="{{ url('reservation/parking')."?".request()->getQueryString() }}">
 						<div class="select_type_button">
 							<div class="price pull-left">
 									{{ Helpers::getCurrency($location->currency_code)."".$location->price }}
