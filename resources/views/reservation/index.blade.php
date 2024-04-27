@@ -94,8 +94,6 @@
                 </div>
                 <!-- END: INDIVIDUAL LISTING AREA -->
             @endif
-
-
             <div class="col-md-10">
                 <h2>{{ $airport->h2 }}</h2>
                 <hr>
@@ -103,20 +101,12 @@
                     {!! nl2br(e($airport->blog)) !!}
                 </p>
             </div>
-
-
         </div>
     </div>
-
-
-
-
 
     <!-- END: LISTING AREA -->
     @include('modals.date-modal')
     @include('modals.review-modal')
-
-    </div>
 
 @endsection
 

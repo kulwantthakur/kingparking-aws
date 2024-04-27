@@ -10,7 +10,7 @@
                 <div class="form-group">
                     <label for="from_date">Check-in Date/Time</label>
                     <div class="date-time-group">
-                        <input style="border-radius: 0px !important;" type="text" required name="modal_check_in" id="modal_check_in" autocomplete="off" value="{{ Request::query('check_in') }}" class="form-control date hasDatepicker check_in" placeholder="DD/MM/YYYY">
+                        <input style="border-radius: 0px !important;" type="text" required name="modal_check_in" id="modal_check_in" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_in')) }}" class="form-control date hasDatepicker check_in" placeholder="DD/MM/YYYY">
                         <div class="time">
                             <select id="from_time" class="form-control">
                                 @include('dropdown.time')
@@ -24,7 +24,7 @@
                 <div class="form-group">
                     <label for="to_date">Check-out Date/Time</label>
                     <div class="date-time-group">
-                        <input style="border-radius: 0px !important;" type="text" required name="modal_check_out" id="modal_check_out" autocomplete="off" value="{{ Request::query('check_out') }}" class="form-control date hasDatepicker check_out" placeholder="DD/MM/YYYY">
+                        <input style="border-radius: 0px !important;" type="text" required name="modal_check_out" id="modal_check_out" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_out')) }}" class="form-control date hasDatepicker check_out" placeholder="DD/MM/YYYY">
                         <div class="time">
                             <select id="to_time" class="form-control">
                                 @include('dropdown.time')

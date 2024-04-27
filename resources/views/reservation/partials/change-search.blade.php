@@ -20,7 +20,7 @@
 				<div class="form-gp">
 					<label>Check in</label>
 					<div class="input-group">
-						<input type="text" required name="check_in" autocomplete="off" value="{{ Request::query('check_in') }}" class="form-control" id="parking_check_in" placeholder="DD/MM/YYYY">
+						<input type="text" required name="check_in" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_in')) }}" class="form-control" id="parking_check_in" placeholder="DD/MM/YYYY">
 						<span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span>
 					</div>
 				</div>
@@ -30,7 +30,7 @@
 				<div class="form-gp">
 					<label>Check out</label>
 					<div class="input-group">
-						<input type="text" required name="check_out" autocomplete="off" value="{{ Request::query('check_out') }}" class="form-control" id="parking_check_out" placeholder="DD/MM/YYYY">
+						<input type="text" required name="check_out" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_out')) }}" class="form-control" id="parking_check_out" placeholder="DD/MM/YYYY">
 						<span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span>
 					</div>
 				</div>

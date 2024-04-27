@@ -105,13 +105,8 @@ class ReservationController extends Controller
         $guests = $request->guests;
         $reservation_type = $request->type;
 
-        if ($reservation_type == 'parking' || $location->checkin_time == null) {
-            $from = Carbon::createFromFormat('m-d-Y H:i', $request->check_in)->format('Y-m-d H:i:s');
-            $to = Carbon::createFromFormat('m-d-Y H:i', $request->check_out)->format('Y-m-d H:i:s');
-        } else {
-            $from = Carbon::createFromFormat('m-d-Y H:i', $request->check_in.' '.$location->checkin_time)->format('Y-m-d H:i:s');
-            $to = Carbon::createFromFormat('m-d-Y H:i', $request->check_out.' '.$location->checkout_time)->format('Y-m-d H:i:s');
-        }
+        $from=Helpers::formatDateTime($request->check_in);
+        $to=Helpers::formatDateTime($request->check_out);
 
         $res = [];
         $res['location_id'] = $location_id;

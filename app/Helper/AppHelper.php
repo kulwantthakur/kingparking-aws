@@ -161,8 +161,22 @@ class Helpers
     }
 
     // Common function to create DateTime
+    public static function formatDate($date)
+    {
+        return str_replace('/', '-', $date);
+        //return Carbon::createFromFormat('m-d-Y', $date)->format('Y-m-d');
+    }
     public static function createDateTime($date, $time)
     {
+        $date = str_replace('/', '-', $date);
         return Carbon::createFromFormat('m-d-Y H:i', $date.' '.$time)->format('Y-m-d H:i:s');
     }
+
+    public static function formatDateTime($dateTime)
+    {
+        $dateTime = str_replace('/', '-', $dateTime);
+        return Carbon::createFromFormat('m-d-Y H:i', $dateTime)->format('Y-m-d H:i:s');
+    }
+
+
 }
