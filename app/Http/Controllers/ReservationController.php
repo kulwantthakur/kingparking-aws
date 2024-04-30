@@ -217,14 +217,24 @@ class ReservationController extends Controller
 
     public function confirmReservation(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $validationFields = [
             'name' => 'required',
             'email' => 'email:rfc,dns',
             'phone' => ['required'],
             'zip_code' => 'required',
             'card_number' => 'required',
             'cvc' => 'required'
-        ]);
+        ];
+        $loggedIn= [
+            'card_number' => 'required',
+            'cvc' => 'required'
+        ];
+        if (auth()->check()) {
+            $validationFields = $loggedIn;
+        }
+
+        $validator = Validator::make($request->all(), $validationFields);
+
         if ($validator->fails()) {
             return redirect()->back()->withErrors($validator)->withInput();
         }
