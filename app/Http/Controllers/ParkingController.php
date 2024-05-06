@@ -149,18 +149,7 @@ class ParkingController extends Controller
             Log::info('User ID : '.$user_id);
 
             if (! empty($user->customer_profile_id) && ! empty($user->payment_profile_id)) {
-                $customer_profile_id = $user->customer_profile_id;
-                $payment_profile_id = $user->payment_profile_id;
-                $response = $this->authorizeUpdateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
-                // if (($response != null) && ($response->getMessages()->getResultCode() == "Ok"))
-                // {
-                //     try{
-                //         $paymentProfiles = $response->getCustomerPaymentProfileIdList();
-                //         $user->customer_profile_id=$response->getCustomerProfileId();
-                //         $user->payment_profile_id=$paymentProfiles[0];
-                //         $user->save();
-                //     }catch(\Exception $e){}
-                // }
+                $this->authorizeUpdateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
             } else {
                 $response = $this->authorizeCreateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
                 if (($response != null) && ($response->getMessages()->getResultCode() == 'Ok')) {
@@ -197,11 +186,10 @@ class ParkingController extends Controller
             $convertedAmount = Helpers::convertTo($res['location']->currency_code, (string) $pay_now);
 
             $transaction_id = 0;
+            $charge_response = $this->chargeCustomer($user, $convertedAmount, $reservation->id);
             if (Session::has('transaction_id')) {
                 $transaction_id = Session::get('transaction_id');
             }
-            $charge_response = $this->chargeCustomer($user, $convertedAmount, $reservation->id);
-            $transaction_id = Session::get('transaction_id');
             if ($charge_response != '') {
                 $data = ['user' => $user, 'msg' => $charge_response, 'location' => $res['location']];
                 Mail::to(env('KP_EMAIL'))
@@ -260,6 +248,8 @@ class ParkingController extends Controller
                 return back()->withInput();
             }
         } catch (\Exception $e) {
+            report($e);
+
             Log::info('Reservation Exception error: '.$e->getMessage().' in file'.$e->getFile().' on Line: '.$e->getLine());
 
             return back()->withInput();

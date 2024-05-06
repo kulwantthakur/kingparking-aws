@@ -217,22 +217,7 @@ class ReservationController extends Controller
 
     public function confirmReservation(Request $request)
     {
-        $validationFields = [
-            'name' => 'required',
-            'email' => 'email:rfc,dns',
-            'phone' => ['required'],
-            'zip_code' => 'required',
-            'card_number' => 'required',
-            'cvc' => 'required'
-        ];
-        $loggedIn= [
-            'card_number' => 'required',
-            'cvc' => 'required'
-        ];
-        if (auth()->check()) {
-            $validationFields = $loggedIn;
-        }
-
+        $validationFields = $this->getValidationFields($request);
         $validator = Validator::make($request->all(), $validationFields);
 
         if ($validator->fails()) {
@@ -275,6 +260,7 @@ class ReservationController extends Controller
 
         } catch (\Exception $e) {
             //DB::rollBack();
+            report($e);
             Session::flash('msg', ['error', $e->getMessage()]);
             Log::info('Reservation Exception error: '.$e->getMessage().' on Line: '.$e->getLine());
 
@@ -282,6 +268,28 @@ class ReservationController extends Controller
         }
 
         return back()->withInput();
+    }
+
+    private function getValidationFields(Request $request)
+    {
+        $validationFields = [
+            'name' => 'required',
+            'email' => 'email:rfc,dns',
+            'phone' => ['required'],
+            'zip_code' => 'required',
+            'card_number' => 'required',
+            'cvc' => 'required'
+        ];
+        $loggedIn = [
+            'card_number' => 'required',
+            'cvc' => 'required'
+        ];
+
+        if (auth()->check()) {
+            return $loggedIn;
+        }
+
+        return $validationFields;
     }
 
 //    public function confirmReservation(Request $request)

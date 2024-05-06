@@ -83,12 +83,12 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 });
 
 //bundle reservation route
-Route::name('bundle.')->prefix('bundle')->group(function () {
-    Route::get('/', 'BundleController@reservation')->name('index');
-    Route::get('detail', 'BundleController@reservationDetails');
-    Route::get('summary', 'BundleController@reservationSummary');
-    Route::post('confirm', 'BundleController@confirmReservation');
-});
+//Route::name('bundle.')->prefix('bundle')->group(function () {
+//    Route::get('/', 'BundleController@reservation')->name('index');
+//    Route::get('detail', 'BundleController@reservationDetails');
+//    Route::get('summary', 'BundleController@reservationSummary');
+//    Route::post('confirm', 'BundleController@confirmReservation');
+//});
 
 //review routes
 Route::resource('reviews', ReviewController::class);
