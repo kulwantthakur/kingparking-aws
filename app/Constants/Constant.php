@@ -10,7 +10,7 @@ class Constant
             'militello@militellocapital.com',
             'marianosky011@gmail.com',
             'vdarisier@gmail.com',
-            'lisaegi@yahoo.com'
+//            'lisaegi@yahoo.com'
         ];
 
     const BLOCKED_PHONE =

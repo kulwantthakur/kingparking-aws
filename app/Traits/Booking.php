@@ -18,8 +18,8 @@ trait Booking
             $tresponse = $response->getTransactionResponse();
             if ($response->getMessages()->getResultCode() == 'Ok') {
                 if ($tresponse != null && $tresponse->getMessages() != null) {
-                    $transaction_id = $tresponse->getTransId();
-                    Session::put('transaction_id', $transaction_id);
+                    $transactionId = $tresponse->getTransId();
+                    Session::put('transaction_id', $transactionId);
                 } else {
                     if ($tresponse->getErrors() != null) {
                         $ErrorMsg = $tresponse->getErrors()[0]->getErrorText();
