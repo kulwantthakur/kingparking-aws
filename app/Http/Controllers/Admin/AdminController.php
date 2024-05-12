@@ -110,19 +110,22 @@ class AdminController extends Controller
 
                 return $query->where('check_out', '<=', $checkOutDate);
             })
-            ->when($request->filled('status'), function ($query) use ($request) {
-                $status = $request->status === 'confirmed' ? 1 : 0;
-                $query->when($status === 1, function ($inQuery) use ($status) {
-                    return $inQuery->where('status', $status);
-                });
-
-                return $query->where('status', $status);
-            })
             ->when($request->filled('month'), function ($query) use ($request) {
                 $query->whereMonth('check_out', $request->month)
                 ->whereYear('check_out', Carbon::now()->year)
                 ->orderBy('reservations.check_out');
                 return $query;
+            })
+            ->where(function ($query) use ($request) {
+                if ($request->filled('status')) {
+                    $status = $request->status === 'confirmed' ? 1 : 0;
+                    $query->when($status === 1, function ($inQuery) use ($status) {
+                        return $inQuery->where('status', $status);
+                    });
+
+                    return $query->where('status', $status);
+                }
+                return $query->whereIn('status', [0, 1]);
             })
             ->where('transaction_id', '!=', '')
             ->orderByDesc('reservations.id')
