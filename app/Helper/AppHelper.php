@@ -160,7 +160,7 @@ class Helpers
         return $reviews;
     }
 
-    // Common function to create DateTime
+    // Common function to create DateTime Start
     public static function formatDate($date)
     {
         return str_replace('/', '-', $date);
@@ -177,6 +177,15 @@ class Helpers
         $dateTime = str_replace('/', '-', $dateTime);
         return Carbon::createFromFormat('m-d-Y H:i', $dateTime)->format('Y-m-d H:i:s');
     }
+    // Common function to create DateTime End
 
+    public static function getAllMonths()
+    {
+        return [
+            "January", "February", "March", "April",
+            "May", "June", "July", "August",
+            "September", "October", "November", "December"
+        ];
+    }
 
 }

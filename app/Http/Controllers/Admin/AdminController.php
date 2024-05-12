@@ -118,10 +118,9 @@ class AdminController extends Controller
 
                 return $query->where('status', $status);
             })
-            ->when((!$request->filled('check_in') && $request->filled('check_out')), function ($query) use ($request) {
-                $date = Carbon::createFromFormat('Y-m-d', $request->check_out);
-                $query->whereMonth('check_out', $date->month)
-                ->whereYear('check_out', $date->year)
+            ->when($request->filled('month'), function ($query) use ($request) {
+                $query->whereMonth('check_out', $request->month)
+                ->whereYear('check_out', Carbon::now()->year)
                 ->orderBy('reservations.check_out');
                 return $query;
             })

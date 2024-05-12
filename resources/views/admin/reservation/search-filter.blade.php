@@ -19,6 +19,14 @@
             </select>
         </div>
         <div class="col-md-3">
+            <label class="label-control">Select Month</label>
+            <select name="month" class="form-control select2">
+                @foreach(\App\Helper\Helpers::getAllMonths() as $key => $month)
+                    <option value="{{ $key+1 }}" @if(Request::get('month')==$key+1) {{ 'selected' }} @endif>{{ $month }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-3">
             <label class="label-control">Check In</label>
             <input type="date" value="{{ Request::get('check_in') }}" placeholder="Check In" name="check_in" class="form-control">
         </div>
@@ -34,10 +42,7 @@
                 <option @if(Request::get('status')=='cancelled') {{ 'selected' }} @endif value="cancelled">Cancelled</option>
             </select>
         </div>
-        {{-- <div class="col-md-3">
-            <label class="label-control">From</label>
-            <input type="date" value="{{ Request::get('from') }}" placeholder="From" name="from" class="form-control">
-        </div>
+        {{--
         <div class="col-md-3">
             <label class="label-control">To</label>
             <input type="date" value="{{ Request::get('to') }}" placeholder="To" name="to" class="form-control">
