@@ -7,6 +7,7 @@ use App\Models\Airport;
 use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\User;
+use App\Traits\ApiResponse;
 use Carbon\Carbon;
 use Helpers;
 use Illuminate\Http\Request;
@@ -14,61 +15,68 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminApiController extends Controller
 {
-    public function login(Request $request)
+    use ApiResponse;
+    public function login(Request $request): object
     {
-        if (! Auth::attempt($request->only('email', 'password'))) {
-            return response()->json([
-                'message' => 'Invalid login details',
-            ], 401);
+        // Attempt to authenticate the user
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            return $this->errorResponse('Invalid login details', null, 401);
         }
 
+        // Retrieve the authenticated user with admin role
         $user = User::where('email', $request->email)->where('role', 'admin')->first();
+
+        // Check if the user is an admin
         if (empty($user)) {
-            return response()->json([
-                'status' => '401',
-                'msg' => 'User is not authorize to perform this action',
-            ]);
+            return $this->errorResponse('User is not authorized to perform this action', null, 401);
         }
+
+        // Create a new token with admin abilities
         $token = $user->createToken('auth_token', ['ability:admin'])->plainTextToken;
 
-        return response()->json([
-            'access_token' => $token,
-            'token_type' => 'Bearer',
-        ]);
+        // Add token details to the user object
+        $userData = $user->toArray();
+        $userData['access_token'] = $token;
+        $userData['token_type'] = 'Bearer';
+
+        // Return a successful response with the token and user information
+        return $this->successResponse('Login successful', ['user' => $userData]);
     }
 
-    public function dashboard()
+
+    public function dashboard(): object
     {
-        $data['loc_count'] = Location::count();
-        $data['res_count'] = Reservation::count();
-        $data['today_count'] = Reservation::whereDate('created_at', Carbon::today())->get()->count();
-        $data['reservations'] = Reservation::with('user')->orderByDesc('reservations.id')->take(10)->get();
+        $data['locationCount'] = Location::count();
+        $data['reservationCount'] = Reservation::count();
+        $data['todayCount'] = Reservation::whereDate('created_at', Carbon::today())->get()->count();
+        $data['reservationLabLocations'] = Reservation::where('own_location', 0)->get()->count();
+        $data['allReservations'] = Reservation::with('user')->orderByDesc('reservations.id')->take(10)->get();
 
-        return Helpers::sendSuccess('Dashboard Data', $data);
+        return $this->successResponse('Dashboard Data', $data);
     }
 
-    public function airports()
+    public function airports(): object
     {
         $data['airports'] = Airport::paginate(20);
 
-        return Helpers::sendSuccess('Airports', $data);
+        return $this->successResponse('Airports Data', $data);
     }
 
-    public function locations()
+    public function locations(): object
     {
         $data['locations'] = Location::paginate(20);
 
-        return Helpers::sendSuccess('Locations', $data);
+        return $this->successResponse('Locations Data', $data);
     }
 
-    public function airportEdit($id)
+    public function airportEdit($id): object
     {
         $data['airport'] = Airport::where('id', $id)->first();
 
-        return Helpers::sendSuccess('Airport Data', $data);
+        return $this->successResponse('Airport Data', $data);
     }
 
-    public function airportUpdate($id, Request $request)
+    public function airportUpdate($id, Request $request): object
     {
         $cruise = false;
         if ($request->has('cruise')) {
@@ -81,34 +89,20 @@ class AdminApiController extends Controller
             $data['msg'] = 'Failed to update!';
         }
 
-        return Helpers::sendSuccess('Airport Updated', $data);
+        return $this->successResponse('Airport Data', $data);
     }
 
-    public function reservations()
+    public function reservations(): object
     {
         $data['reservations'] = Reservation::with('user')->orderByDesc('reservations.id')->get();
 
-        return Helpers::sendSuccess('Reservations Data', $data);
+        return $this->successResponse('Reservations Data', $data);
     }
 
-    public function customers()
+    public function customers(): object
     {
         $data['customers'] = User::where('role', 'user')->get();
 
-        return Helpers::sendSuccess('Customers Data', $data);
+        return $this->successResponse('Customers Data', $data);
     }
 }
-// public function locationEdit($id){
-//     $data=Location::where('id', $id)->first();
-//     return view('admin.location_edit', compact('data'));
-// }
-
-// public function locationUpdate($id, Request $request){
-//     $cruise=false;
-//     if($request->has('cruise')){
-//         $cruise=true;
-//     }
-//     $data=Location::where('id', $id)->update(['cruise'=>$cruise]);
-//     Session::flash('msg', "Location updated successfully!");
-//     return redirect('admin/locations');
-// }

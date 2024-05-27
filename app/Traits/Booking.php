@@ -53,6 +53,9 @@ trait Booking
 
     public function transformConfirmParkingEmailData(Reservation $reservation, $subTotal, $pay_now, $action = 'create'): array
     {
+        if ($action == 'create') {
+            $subTotal = $reservation->sub_total;
+        }
         return [
             'action' => $action,
             'pay_now' => $pay_now,

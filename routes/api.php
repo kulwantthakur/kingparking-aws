@@ -19,9 +19,9 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // });
 
-Route::post('/login', [AdminApiController::class, 'login']);
+Route::post('admin/login', [AdminApiController::class, 'login']);
 //['middleware' => ['auth:sanctum','ability:admin']
-Route::group(['middleware' => ['auth:sanctum']], function () {
+Route::group(['middleware' => ['auth:sanctum'], 'prefix' => 'admin'], function () {
     Route::get('dashboard', [AdminApiController::class, 'dashboard']);
     Route::get('airorts', [AdminApiController::class, 'airports']);
     Route::get('locations', [AdminApiController::class, 'locations']);
