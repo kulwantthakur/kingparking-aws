@@ -46,11 +46,22 @@ class AdminApiController extends Controller
 
     public function dashboard(): object
     {
-        $data['locationCount'] = Location::count();
-        $data['reservationCount'] = Reservation::count();
-        $data['todayCount'] = Reservation::whereDate('created_at', Carbon::today())->get()->count();
-        $data['reservationLabLocations'] = Reservation::where('own_location', 0)->get()->count();
-        $data['allReservations'] = Reservation::with('user')->orderByDesc('reservations.id')->take(10)->get();
+
+        $allReservations = Reservation::with('user')->orderByDesc('reservations.id')->take(50)->get();
+        $allReservations = $allReservations->each(function ($reservation) {
+            unset($reservation->reservation_data);
+            unset($reservation->api_data);
+        });
+
+        $data = [
+            'cards' => [
+                'airports' => Airport::count(),
+                'locations' =>Location::count(),
+                'reservations' => Reservation::where('status', 1)->count(),
+                'reservationLabLocation' => Location::where('api_location', 1)->get()->count()
+            ],
+            'reservations' => $allReservations
+        ];
 
         return $this->successResponse('Dashboard Data', $data);
     }
