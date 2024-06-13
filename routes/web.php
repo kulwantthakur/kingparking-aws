@@ -79,6 +79,9 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
     Route::middleware('throttle:20,1')->group(function () {
         Route::post('confirm', 'ReservationController@confirmReservation');
         Route::post('confirm-booking', 'ParkingController@confirmReservation');
+
+        Route::get('confirm', 'ReservationController@thankyou');
+        Route::get('confirm-booking', 'ReservationController@thankyou');
     });
 });
 
