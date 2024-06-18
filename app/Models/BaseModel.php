@@ -7,12 +7,20 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\ModelStatus\HasStatuses;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 abstract class BaseModel extends Model implements HasMedia
 {
     use HasFactory, HasStatuses, InteractsWithMedia;
 
     protected $appends = [
-        //        'title', 'value',
+        'status'
     ];
+
+    protected function status(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->status
+        );
+    }
 }

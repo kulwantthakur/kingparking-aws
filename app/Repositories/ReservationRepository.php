@@ -59,6 +59,7 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
 
         // Check if transaction ID is valid
         if ($transactionId === 0) {
+            $reservation->setStatus(Reservation::FAILED);
             throw new \Exception("Payment cannot be processed!");
         }
 
@@ -84,6 +85,8 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
             'phone' => $customerData['phone'],
             'grand_total' => $reservationData['grand_total']
         ];
+
+        $reservation->setStatus(Reservation::CONFIRMED);
 
         return $data;
     }

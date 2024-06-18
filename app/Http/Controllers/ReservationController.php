@@ -56,15 +56,19 @@ class ReservationController extends Controller
         $airport = Airport::where('id', $airport_id)->first();
 
         // For date picker to select on load
-        $check_in_time = date('H:i', strtotime('+2 hours'));
-        $check_out_time = date('H:i', strtotime('+2 hour', strtotime($check_in_time)));
+//        $check_in_time = date('H:i', strtotime('+2 hours'));
+//        $check_out_time = date('H:i', strtotime('+2 hour', strtotime($check_in_time)));
 
         // Get 'check_in' and 'check_out' from the request with defaults if not provided
-        $check_in = $request->input('check_in', date('m-d-Y'));
-        $check_out = $request->input('check_out', date('m-d-Y'));
+        $check_in = $request->input('check_in', date('m-d-Y H:i A'));
+        $check_out = $request->input('check_out', date('m-d-Y H:i A'));
 
-        $from = Helpers::createDateTime($check_in, $check_in_time);
-        $to = Helpers::createDateTime($check_out, $check_out_time);
+        list($check_in, $check_in_time) = explode(' ', $check_in, 2);
+        list($check_out, $check_out_time) = explode(' ', $check_out, 2);
+
+
+        $from = Helpers::getFormatDateTime($check_in, $check_in_time);
+        $to = Helpers::getFormatDateTime($check_out, $check_out_time);
 
         $data['api_locations'] = [];
         if ($airport->hide_locations == null) {
@@ -205,8 +209,8 @@ class ReservationController extends Controller
 
     public function updateDateTime(Request $request)
     {
-        $from = Carbon::createFromFormat('m-d-Y H:i', $request->check_in)->format('Y-m-d H:i:s');
-        $to = Carbon::createFromFormat('m-d-Y H:i', $request->check_out)->format('Y-m-d H:i:s');
+        $from = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
+        $to = Carbon::createFromFormat('m-d-Y H:i A', $request->check_out)->format('Y-m-d H:i:s');
         $res = Session::get('reservation');
         $res['from'] = $from;
         $res['to'] = $to;
@@ -315,6 +319,8 @@ class ReservationController extends Controller
         if ($cancel->successful()) {
             Reservation::where('reservation_number', $id)
                 ->update(['canceled_at' => Carbon::now(), 'status' => false]);
+
+            $reservation->setStatus(Reservation::CANCELLED);
 
             $response = $this->authorizeTransactionByID($reservation->transaction_id);
             $res = $response->getTransaction();

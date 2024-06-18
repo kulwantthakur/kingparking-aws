@@ -46,8 +46,10 @@ class AdminApiController extends Controller
 
     public function dashboard(): object
     {
-
-        $allReservations = Reservation::with('user')->orderByDesc('reservations.id')->take(50)->get();
+        $allReservations = Reservation::with('user')
+            ->orderByDesc('reservations.id')
+            ->take(50)
+            ->get();
         $allReservations = $allReservations->each(function ($reservation) {
             unset($reservation->reservation_data);
             unset($reservation->api_data);

@@ -204,13 +204,13 @@ jQuery(document).ready(function($) {
 function checkInPicker(check_in, check_out, dateToShow) {
 	$('#'+check_in).daterangepicker({
 			 autoUpdateInput: false,
-		    timePicker: false,
+		    timePicker: true,
 		    minDate:dateToShow,
 		    autoApply: true,
 		    singleDatePicker: true,
 		    locale: {
-		      //format: 'MM-DD-YYYY hh:mm A'
-		      format: 'MM-DD-YYYY'
+		      format: 'MM-DD-YYYY hh:mm A'
+		      // format: 'MM-DD-YYYY'
 		    }
 	}).on("apply.daterangepicker", function (e, picker) {
         picker.element.val(picker.startDate.format(picker.locale.format));
@@ -221,13 +221,13 @@ function checkOutPicker(check_out, dateToShow) {
 	//$('#'+check_out).val('');
 	$('#'+check_out).daterangepicker({
 			 autoUpdateInput: false,
-		    timePicker: false,
+		    timePicker: true,
 		    minDate:dateToShow,
 		    autoApply: true,
 		    singleDatePicker: true,
 		    locale: {
-		      //format: 'MM-DD-YYYY hh:mm A'
-		      format: 'MM-DD-YYYY'
+		      format: 'MM-DD-YYYY hh:mm A'
+		      //format: 'MM-DD-YYYY'
 		    }
 	}).on("apply.daterangepicker", function (e, picker) {
         picker.element.val(picker.startDate.format(picker.locale.format));

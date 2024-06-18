@@ -35,8 +35,8 @@ class ParkingController extends Controller
     public function parkingSummary(Request $request)
     {
         Log::info('own location parking summary page Url: '.url()->full());
-        $from = Carbon::createFromFormat('m-d-Y H:i', $request->check_in)->format('Y-m-d H:i:s');
-        $to = Carbon::createFromFormat('m-d-Y H:i', $request->check_out)->format('Y-m-d H:i:s');
+        $from = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
+        $to = Carbon::createFromFormat('m-d-Y H:i A', $request->check_out)->format('Y-m-d H:i:s');
         $daysDifference = Carbon::parse($from)->diffInDays(Carbon::parse($to)) + 1;
         $location = Location::find($request->location);
         $data['from'] = $from;
@@ -191,6 +191,7 @@ class ParkingController extends Controller
                 $transaction_id = Session::get('transaction_id');
             }
             if ($charge_response != '') {
+                $reservation->setStatus(Reservation::FAILED);
                 $data = ['user' => $user, 'msg' => $charge_response, 'location' => $res['location']];
                 Mail::to(env('KP_EMAIL'))
                     ->cc($email)
@@ -239,6 +240,8 @@ class ParkingController extends Controller
                 $data['reservation_number'] = $reservation_number;
                 $data['grand_total'] = $res['grand_total'];
 
+                $reservation->setStatus(Reservation::CONFIRMED);
+
                 return view('reservation/thankyou', $data);
 
             } else {
@@ -260,8 +263,8 @@ class ParkingController extends Controller
 
     public function updateDateTime(Request $request)
     {
-        $from = Carbon::createFromFormat('m-d-Y H:i', $request->check_in)->format('Y-m-d H:i:s');
-        $to = Carbon::createFromFormat('m-d-Y H:i', $request->check_out)->format('Y-m-d H:i:s');
+        $from = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
+        $to = Carbon::createFromFormat('m-d-Y H:i A', $request->check_out)->format('Y-m-d H:i:s');
         $res = Session::get('booking');
         $res['from'] = $from;
         $res['to'] = $to;
@@ -288,6 +291,8 @@ class ParkingController extends Controller
         $return_amount_usd = $reservation->paid_usd;
 
         $reservation->update(['canceled_at' => Carbon::now(), 'status' => false]);
+
+        $reservation->setStatus(Reservation::CANCELLED);
 
         $response = $this->authorizeTransactionByID($reservation->transaction_id);
         $res = $response->getTransaction();

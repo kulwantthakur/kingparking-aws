@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helper\ApiHelper;
 use App\Models\Airport;
 use App\Models\Location;
+use App\Models\Reservation;
 use App\Traits\Payment;
 use Carbon\Carbon;
 use Helpers;
@@ -121,6 +122,32 @@ class HomeController extends Controller
 
     public function test()
     {
-        Helpers::generateQRCode('Usman');
+        \DB::table('statuses')->truncate();
+        \App\Models\Reservation::select('id', 'transaction_id', 'status as reservation_status')
+            ->orderByDesc('id')->get()->each(function($r){
+            try {
+                \DB::beginTransaction();
+                // Truncate the status table
+
+                if(empty($r->transaction_id)){
+                    $status="failed";
+                }
+                elseif((int)$r->reservation_status === 1 && !is_null($r->transaction_id)) {
+                    $status="confirmed";
+                }
+                else if((int)$r->reservation_status === 0){
+                    $status="cancelled";
+                }
+
+                $r->setStatus($status);
+                \DB::commit();
+
+            } catch (\Exception $e) {
+                \DB::rollBack();
+                // Handle the exception as needed
+                throw $e;
+            }
+        });
+        dd('done');
     }
 }

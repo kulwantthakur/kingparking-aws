@@ -7515,10 +7515,10 @@ h5 {
 }
 
 .date-time-group .date {
-	border-right: none!important;
+	/*border-right: none!important;*/
 	border-top-right-radius: 0;
 	border-bottom-right-radius: 0;
-	width: 60%;
+	width: 80%;
 }
 
 .date-time-group .time {
@@ -7533,8 +7533,9 @@ h5 {
 }
 
 .date-time-group .date,.date-time-group .time {
-	border: 1px solid #e3e7f0;
+	border: 1px solid black;
 	height: 50px;
+	font-size: 16px;
 }
 .select_type_button{
     overflow: auto;

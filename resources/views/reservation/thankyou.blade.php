@@ -83,7 +83,6 @@
 
 @if(!empty($reservation_number))
 <!-- Event snippet for Confirm Booking conversion page -->
-
 <script>
   gtag('event', 'conversion', {
       'send_to': 'AW-10829904137/Q8HjCJqx_-gYEInyjKwo',
@@ -98,7 +97,6 @@
   "phone_number": {{ $phone }}
   });
 </script>
-
 @endif
 </body>
 </html>

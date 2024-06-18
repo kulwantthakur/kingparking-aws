@@ -131,17 +131,22 @@
                 $('#modal_check_out').focus();
                 $('#check_out_msg').text('Check out date/time required');
                 return false;
-            }else if($('#from_time').val()==''){
-                $('#from_time').focus();
-                $('#check_in_msg').text('Check in time required');
-                return false;
-            }else if($('#to_time').val()==''){
-                $('#to_time').focus();
-                $('#check_out_msg').text('Check out time required');
-                return false;
-            }else{
-                let check_in=$('#modal_check_in').val()+' '+$('#from_time').val();
-                let check_out=$('#modal_check_out').val()+' '+$('#to_time').val();
+            }
+            // else if($('#from_time').val()==''){
+            //     $('#from_time').focus();
+            //     $('#check_in_msg').text('Check in time required');
+            //     return false;
+            // }else if($('#to_time').val()==''){
+            //     $('#to_time').focus();
+            //     $('#check_out_msg').text('Check out time required');
+            //     return false;
+            // }
+            else{
+                // let check_in=$('#modal_check_in').val()+' '+$('#from_time').val();
+                // let check_out=$('#modal_check_out').val()+' '+$('#to_time').val();
+
+                let check_in=$('#modal_check_in').val();
+                let check_out=$('#modal_check_out').val();
                 
                 let now = new Date();
                 if(Date.parse(check_in)-Date.parse(new Date())<0){

@@ -391,16 +391,16 @@
 						<div class="form-group">
 							<label for="from_date">Check-in Date/Time</label>
 							<div class="date-time-group">
-								<input style="border-radius: 0px !important;" type="text" required name="modal_check_in" id="modal_check_in" autocomplete="off" value="{{ Helpers::getStringDate($res['from'], 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control date hasDatepicker check_in" placeholder="DD/MM/YYYY">
+								<input type="text" required name="modal_check_in" id="modal_check_in" autocomplete="off" value="{{ Helpers::getStringDate($res['from'], 'Y-m-d H:i:s', 'm-d-Y H:i A') }}" class="form-control date hasDatepicker check_in" placeholder="DD/MM/YYYY">
 								<?php 
 								$from_time=Helpers::getStringDate($res['from'], 'Y-m-d H:i:s', 'H:i');
 								$to_time=Helpers::getStringDate($res['to'], 'Y-m-d H:i:s', 'H:i')
 								 ?>
-								<div class="time">
-									<select id="from_time" class="form-control">
-										@include('dropdown.time')
-									</select>
-								</div>
+{{--								<div class="time">--}}
+{{--									<select id="from_time" class="form-control">--}}
+{{--										@include('dropdown.time')--}}
+{{--									</select>--}}
+{{--								</div>--}}
 							</div>
 							<div class="red text-danger" id="check_in_msg"></div>
 							<!---->
@@ -409,12 +409,12 @@
 						<div class="form-group">
 							<label for="to_date">Check-out Date/Time</label>
 							<div class="date-time-group">
-								<input style="border-radius: 0px !important;" type="text" required name="modal_check_out" id="modal_check_out" autocomplete="off" value="{{ Helpers::getStringDate($res['to'], 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control date hasDatepicker check_out" placeholder="DD/MM/YYYY">
-								<div class="time">
-									<select id="to_time" class="form-control">
-										@include('dropdown.time')
-									</select>
-								</div>
+								<input type="text" required name="modal_check_out" id="modal_check_out" autocomplete="off" value="{{ Helpers::getStringDate($res['to'], 'Y-m-d H:i:s', 'm-d-Y H:i A') }}" class="form-control date hasDatepicker check_out" placeholder="DD/MM/YYYY">
+{{--								<div class="time">--}}
+{{--									<select id="to_time" class="form-control">--}}
+{{--										@include('dropdown.time')--}}
+{{--									</select>--}}
+{{--								</div>--}}
 							</div>
 							<div class="red text-danger" id="check_out_msg"></div>
 						</div>
@@ -482,17 +482,22 @@
 	  		$('#modal_check_out').focus();
 	  		$('#check_out_msg').text('Check out date/time required');
 	  		return false;
-		}else if($('#from_time').val()==''){
-	  		$('#from_time').focus();
-	  		$('#check_in_msg').text('Check in time required');
-	  		return false;
-		}else if($('#to_time').val()==''){
-	  		$('#to_time').focus();
-	  		$('#check_out_msg').text('Check out time required');
-	  		return false;
-		}else{
-			var check_in=$('#modal_check_in').val()+' '+$('#from_time').val();
-			var check_out=$('#modal_check_out').val()+' '+$('#to_time').val();
+		}
+		// else if($('#from_time').val()==''){
+	  	// 	$('#from_time').focus();
+	  	// 	$('#check_in_msg').text('Check in time required');
+	  	// 	return false;
+		// }else if($('#to_time').val()==''){
+	  	// 	$('#to_time').focus();
+	  	// 	$('#check_out_msg').text('Check out time required');
+	  	// 	return false;
+		// }
+		else{
+			// var check_in=$('#modal_check_in').val()+' '+$('#from_time').val();
+			// var check_out=$('#modal_check_out').val()+' '+$('#to_time').val();
+
+			var check_in=$('#modal_check_in').val();
+			var check_out=$('#modal_check_out').val();
 			
 			var now = new Date();
 			if(Date.parse(check_in)-Date.parse(new Date())<0){
