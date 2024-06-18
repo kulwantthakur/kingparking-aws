@@ -206,6 +206,7 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
 
         // Handle payment failure
         if (!empty($chargeResponse)) {
+            $reservation->setStatus(Reservation::FAILED);
             $emailData = ['user' => $user, 'msg' => $chargeResponse, 'location' => $location];
             Mail::to(env('KP_EMAIL'))
                 ->cc($user->email)
