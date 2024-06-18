@@ -620,8 +620,43 @@ class ReservationController extends Controller
         }
     }
 
-    public function thankyou()
+    public function thankyou(Request $request)
     {
-        return view('reservation/thankyou');
+        if (!$request->has('code') && $request->code !=='P27032E'){
+            return redirect('/');
+        }
+        // Function to generate a random email address
+        function generateRandomEmail() {
+            $domains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'example.com'];
+            $randomString = substr(md5(mt_rand()), 0, 7);
+            $randomDomain = $domains[array_rand($domains)];
+            return $randomString . '@' . $randomDomain;
+        }
+
+        // Function to generate a random phone number
+        function generateRandomPhone() {
+            $digits = '0123456789';
+            $phoneNumber = '';
+            for ($i = 0; $i < 10; $i++) {
+                $phoneNumber .= $digits[rand(0, 9)];
+            }
+            return $phoneNumber;
+        }
+
+        // Function to generate a unique reservation number
+        function generateUniqueReservationNumber() {
+            $prefix = 'RKP';
+            $uniqueString = substr(md5(uniqid(mt_rand(), true)), 0, 6);
+            return $prefix . $uniqueString;
+        }
+
+        $data = [
+            'reservation_number' => generateUniqueReservationNumber(),
+            'email' => generateRandomEmail(),
+            'phone' => generateRandomPhone(),
+            'grand_total' => rand(1, 100)
+        ];
+
+        return view('reservation/thankyou', $data);
     }
 }
