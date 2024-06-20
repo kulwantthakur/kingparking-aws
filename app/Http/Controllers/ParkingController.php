@@ -245,6 +245,7 @@ class ParkingController extends Controller
                 return view('reservation/thankyou', $data);
 
             } else {
+                $reservation->setStatus(Reservation::FAILED);
                 Log::info('user_id: '.$user_id.', location_id: '.$res['location']->id);
                 Session::flash('msg', ['error', 'Payment cannot be processed!']);
 
