@@ -80,8 +80,8 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
         Route::post('confirm', 'ReservationController@confirmReservation');
         Route::post('confirm-booking', 'ParkingController@confirmReservation');
 
-        Route::get('confirm', 'ReservationController@thankyou');
-        Route::get('confirm-booking', 'ReservationController@thankyou');
+//        Route::get('confirm', 'ReservationController@thankyou');
+//        Route::get('confirm-booking', 'ReservationController@thankyou');
     });
 });
 

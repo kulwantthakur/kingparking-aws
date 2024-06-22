@@ -2,7 +2,7 @@
 {{-- Header --}}
 @slot('header')
 @component('mail::header', ['url' => config('app.url')])
-<img style="overflow: auto; display: block; margin: 0 auto; width: 75px;" src="{{ url('assets/images/logo/logo_blue.jpeg') }}"/>
+<img style="overflow: auto; display: block; margin: 0 auto; width: 75px;" src="{{ url('assets/images/logo/email-logo.jpeg') }}"/>
 {{ config('app.name') }}
 @endcomponent
 @endslot
