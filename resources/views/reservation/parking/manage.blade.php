@@ -12,9 +12,9 @@
                     <h3 class="text-danger text-center">{{ $error_msg }}</h3>
                 @elseif(!empty($res->canceled_at))
                     <h3 class="text-danger text-center">This reservation is already canceled.</h3>
-                @elseif(\Carbon\Carbon::parse($res->check_in)->isPast())
-                    <h3 class="text-danger text-center">The reservation was for past dates.</h3>
-                    <p class="text-center">From: {{ Helpers::getStringDate($res->check_in, "Y-m-d H:i:s") }} <br>To: {{ Helpers::getStringDate($res->check_out, "Y-m-d H:i:s") }}</p>
+{{--                @elseif(\Carbon\Carbon::parse($res->check_in)->isPast())--}}
+{{--                    <h3 class="text-danger text-center">The reservation was for past dates.</h3>--}}
+{{--                    <p class="text-center">From: {{ Helpers::getStringDate($res->check_in, "Y-m-d H:i:s") }} <br>To: {{ Helpers::getStringDate($res->check_out, "Y-m-d H:i:s") }}</p>--}}
                 @else
                     <div class="booking-form row">	
                         <div class="col-md-6 col-sm-6">
