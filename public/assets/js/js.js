@@ -275,7 +275,7 @@ $(function() {
 		if($('.check_in_update').val() ==""){
 			$('.check_in_update, .check_out_update').daterangepicker({
 			    timePicker: true,
-			    minDate:today,
+			    minDate:-0,
 			    autoApply: false,
 			    singleDatePicker: true,
 			    locale: {
@@ -288,7 +288,7 @@ $(function() {
 			$('.check_in_update, .check_out_update').daterangepicker({
 			    timePicker: true,
 			    autoApply: false,
-			    minDate:today,
+			    minDate:-0,
 			    singleDatePicker: true,
 			    locale: {
 			      format: 'MM-DD-YYYY hh:mm A'
