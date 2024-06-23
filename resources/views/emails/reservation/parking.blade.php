@@ -13,9 +13,11 @@ if($data['action']=="create"){
 }
  @endphp
 <div style="margin: 0 auto; width: 100%;">
+	@if($data['location_id']==243)
 	<div style="text-align: right;">
 		<h3 class="text-blue" style="text-align: right;color:#1d3baf;">Powered By: <br> Tropical Airport Parking</h3>
 	</div>
+	@endif
 	<h3 style="padding: 15px; background: #07253F; color: white;">
 		King Parking Reservation @if($data['action']=="create") Detail @else Update @endif
 		<span style="float: right;"> Res. No.: #{{ $data['reservation']['reservation_number'] }} </span>

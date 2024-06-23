@@ -57,6 +57,7 @@ trait Booking
             $subTotal = $reservation->sub_total;
         }
         return [
+            'location_id' => $reservation->location_id,
             'action' => $action,
             'pay_now' => $pay_now,
             'name' => $reservation->user->full_name,
