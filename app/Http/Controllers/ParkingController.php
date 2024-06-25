@@ -132,7 +132,7 @@ class ParkingController extends Controller
                 'check_in' => $res['from'],
                 'check_out' => $res['to'],
                 'transaction_id' => '',
-                'currency_code' => 'USD',
+                'currency_code' => $res['location']->currency_code,
                 'plate_number' => $request->plate_number,
                 'vehicle_model' => $request->vehicle_model,
                 'vehicle_color' => $request->vehicle_color,
@@ -393,7 +393,7 @@ class ParkingController extends Controller
             $grand_total += (float) Helpers::getServiceFee($location->currency_code);
         }
 
-        $pay_now = number_format($grand_total - (float) $res->paid, 2);
+        $pay_now = number_format($grand_total - (float)$res->paid, 2);
 
         if ($refundable == false && $pay_now < 0) {
             $pay_now = 0;
@@ -429,7 +429,7 @@ class ParkingController extends Controller
 
             $res_data = Session::get('booking_update');
             $paid = $reservation->paid + $res_data['pay_now'];
-            $convertedAmount = Helpers::convertTo($reservation->currency_code, (string) $res_data['pay_now']);
+            $convertedAmount = Helpers::convertTo($location->currency_code, (string)$res_data['pay_now']);
 
             $array = [];
 
