@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Response;
 use QrCode;
+use DateTime;
 
 class Helpers
 {
@@ -191,6 +192,38 @@ class Helpers
             "January", "February", "March", "April",
             "May", "June", "July", "August",
             "September", "October", "November", "December"
+        ];
+    }
+
+    public static function processDate($dateString, $defaultTimeOffset = '+5 hours') {
+        // Define possible date formats
+        $dateFormats = [
+            'm/d/Y H:i A',
+            'm-d-Y H:i A',
+            'd/m/Y H:i A',
+            'd-m-Y H:i A',
+            'Y-m-d H:i:s',
+            'Y-m-d',
+        ];
+
+        // Attempt to parse the date with each format
+        foreach ($dateFormats as $format) {
+            $dateTime = DateTime::createFromFormat($format, $dateString);
+            if ($dateTime !== false) {
+                // If parsing is successful, return the formatted date and time
+                return [
+                    'date' => $dateTime->format('m-d-Y'),
+                    'time' => $dateTime->format('H:i A'),
+                ];
+            }
+        }
+
+        // If parsing fails, use the current date and default time (current time + 5 hours)
+        $now = new DateTime();
+        $now->modify($defaultTimeOffset);
+        return [
+            'date' => $now->format('m-d-Y'),
+            'time' => $now->format('H:i A'),
         ];
     }
 

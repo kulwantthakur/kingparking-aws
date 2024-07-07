@@ -14,9 +14,9 @@ if($data['action']=="create"){
  @endphp
 <div style="margin: 0 auto; width: 100%;">
 	<div style="text-align: right;">
-		<img style="overflow: auto; width: 190px;" src="{{ url('assets/images/powered_by.png') }}"/>
+		<img style="overflow: auto; width: 130px;" src="{{ url('assets/images/powered_by.png') }}"/>
 	</div>
-	<h3 style="padding: 15px; background: #07253F; color: white;">
+	<h3 style="padding: 15px; background: #4241ef; color: white;">
 		King Parking Reservation @if($data['action']=="create") Detail @else Update @endif
 		<span style="float: right;"> Res. No.: #{{ $data['reservation_number'] }} </span>
 	</h3>

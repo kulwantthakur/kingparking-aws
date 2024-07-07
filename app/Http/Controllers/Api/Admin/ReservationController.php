@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Http\Controllers\Api\Admin;
+
+use App\Helper\ApiHelper;
+use App\Helper\Helpers;
+use App\Http\Controllers\Controller;
+use App\Models\Reservation;
+use App\Traits\ApiResponse;
+use Carbon\Carbon;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
+class ReservationController extends Controller
+{
+    use ApiResponse;
+
+    public function index(Request $request)
+    {
+        try {
+            $search = $request->get('search');
+            $filterBy = $request->filled('filter_by') ? $request->get('filter_by') : null;
+
+            $query = Reservation::with('user', 'location', 'coupon')
+                ->when($request->filled('airport_id'), function ($query) use ($request) {
+                    return $query->whereHas('location', function ($q) use ($request) {
+                        $q->where('airport_id', $request->airport_id);
+                    });
+                })
+                ->when($request->filled('location_id'), function ($query) use ($request) {
+                    return $query->where('location_id', $request->location_id);
+                })
+                ->when($request->filled('month') && !$filterBy, function ($query) use ($request) {
+                    $query->where(function ($q) use ($request) {
+                        $q->where(function ($q) use ($request) {
+                            $q->whereMonth('check_out', $request->month)
+                                ->whereYear('check_out', Carbon::now()->year);
+                        })
+                            ->where(function ($q) use ($request) {
+                                $q->whereMonth('check_in', $request->month)
+                                    ->whereYear('check_in', Carbon::now()->year);
+                            });
+                    })
+                        ->orderBy('check_out');
+                })
+                ->when($request->filled('month') && $filterBy == 'check_out', function ($query) use ($request) {
+                    $query->whereMonth('check_out', $request->month)
+                        ->whereYear('check_out', Carbon::now()->year)
+                        ->orderBy('check_out');
+                })
+                ->when($request->filled('month') && $filterBy == 'check_in', function ($query) use ($request) {
+                    $query->whereMonth('check_in', $request->month)
+                        ->whereYear('check_in', Carbon::now()->year)
+                        ->orderBy('check_in');
+                })
+                ->when($request->filled('status'), function ($query) use ($request) {
+                    $query->currentStatus($request->status);
+                })
+                ->where('transaction_id', '!=', '');
+
+            if (!empty($search) && $search != "null") {
+                $query->where(function ($q) use ($search) {
+                    $q->where('id', 'like', '%' . $search . '%')
+                        ->orWhere('reservation_number', 'like', '%' . $search . '%')
+                        ->orWhere('transaction_id', 'like', '%' . $search . '%')
+                        ->orWhereHas('user', function ($q) use ($search) {
+                            $q->where('first_name', 'like', '%' . $search . '%')
+                                ->orWhere('last_name', 'like', '%' . $search . '%')
+                                ->orWhere('email', 'like', '%' . $search . '%')
+                                ->orWhere('phone', 'like', '%' . $search . '%');
+                        });
+                });
+            }
+
+            $reservations = $query->latest()->paginate(200);
+
+            // Calculate total_amount from the current page items
+            $totalAmount = round($reservations->sum('total_price'), 2);
+
+            // Prepare the response data
+            $data = [
+                'total_amount' => $totalAmount,
+                'items' => $reservations,
+            ];
+
+            return $this->successResponse($data);
+        } catch (\Exception $e) {
+            Log::error('Error in fetching reservation listing. Exception: ' . $e->getMessage());
+            return $this->badRequest(trans('views.generic.server_error'));
+        }
+    }
+
+    public function show($id)
+    {
+        try {
+            $reservation = Reservation::with('user', 'location', 'coupon')->where('id', $id)->firstOrFail();
+
+            $data = $reservation;
+            if ($reservation->location->api_location=="1"){
+                $apiReservationData = json_decode(ApiHelper::getReservationByID($reservation->reservation_number));
+                $data['api'] = $apiReservationData;
+            }
+
+            $data->setAttribute('currency', Helpers::getCurrency($reservation->location?->currency_code));
+
+            return $this->successResponse($data);
+        } catch (\Exception $e) {
+            Log::error('Error fetching reservation. Exception: ' . $e->getMessage());
+            return $this->badRequest(trans('views.generic.server_error'));
+        }
+    }
+
+}

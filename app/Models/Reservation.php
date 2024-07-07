@@ -24,7 +24,7 @@ class Reservation extends BaseModel
     public function location()
     {
         //return $this->belongsTo(Location::class, 'location_id', 'location_id');
-        $ownerKey = $this->api_location ?? '1' ? 'location_id' : 'id';
+        $ownerKey = $this->api_location == '1' ? 'location_id' : 'id';
 
         return $this->belongsTo(Location::class, 'location_id', $ownerKey);
     }

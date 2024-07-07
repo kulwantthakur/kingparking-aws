@@ -1,7 +1,11 @@
 <?php
 
-use App\Http\Controllers\Api\AdminApiController;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\Admin\AdminApiController;
+use App\Http\Controllers\Api\Admin\AirportController;
+use App\Http\Controllers\Api\Admin\BlogController;
+use App\Http\Controllers\Api\Admin\LocationController;
+use App\Http\Controllers\Api\Admin\ReservationController;
+use App\Http\Controllers\Api\LookupController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,12 +25,19 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('admin/login', [AdminApiController::class, 'login']);
 //['middleware' => ['auth:sanctum','ability:admin']
-Route::group(['middleware' => ['auth:sanctum'], 'prefix' => 'admin'], function () {
-    Route::get('dashboard', [AdminApiController::class, 'dashboard']);
-    Route::get('airorts', [AdminApiController::class, 'airports']);
-    Route::get('locations', [AdminApiController::class, 'locations']);
-    Route::get('airport/{id}', [AdminApiController::class, 'airportEdit']);
-    Route::get('reservations', [AdminApiController::class, 'reservations']);
-    Route::get('customers', [AdminApiController::class, 'customers']);
-    Route::post('airport/{id}', [AdminApiController::class, 'airportUpdate']);
+Route::group(['middleware' => ['auth:sanctum']], function () {
+    Route::group(['prefix' => 'admin'], function () {
+        Route::get('dashboard', [AdminApiController::class, 'dashboard']);
+        Route::resource('airports', AirportController::class);
+        Route::resource('locations', LocationController::class);
+        Route::resource('reservations', ReservationController::class);
+        Route::resource('blogs', BlogController::class);
+
+        Route::get('get-customers', [AdminApiController::class, 'getCustomers']);
+
+        Route::get('airport/{id}', [AdminApiController::class, 'airportEdit']);
+        Route::get('customers', [AdminApiController::class, 'customers']);
+        Route::post('airport/{id}', [AdminApiController::class, 'airportUpdate']);
+    });
+    Route::get('get-lookups/{lookup}', [LookupController::class, 'index'])->name('get-lookups');
 });

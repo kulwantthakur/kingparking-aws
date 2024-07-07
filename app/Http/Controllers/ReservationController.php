@@ -99,6 +99,68 @@ class ReservationController extends Controller
         return view('reservation.index', $data);
     }
 
+
+//    public function reservation(Request $request)
+//    {
+//        Log::info('Index page Url: '.url()->full());
+//        $airport_id = $request->input('location', 2);
+//        $spots = $request->input('spots', 1);
+//        $room = $request->input('room', 1);
+//        $guests = $request->input('guests', 1);
+//        $price = $request->input('price', 0);
+//        $reservation_type = $request->filled('type') ? $request->input('type') : 'parking';
+//
+//        $cruise = 0;
+//        if ($request->has('cruise') && $request->cruise !== '') {
+//            $cruise = $request->cruise;
+//        }
+//        $airports = Airport::where('cruise', $cruise)->orderBy('name')->get();
+//        $airport = Airport::where('id', $airport_id)->first();
+//
+//        // Get 'check_in' and 'check_out' from the request with defaults if not provided
+//        $check_in = $request->input('check_in', date('m-d-Y H:i A'));
+//        $check_out = $request->input('check_out', date('m-d-Y H:i A'));
+//
+//        $processedCheckIn = Helpers::processDate($check_in);
+//        $processedCheckOut = Helpers::processDate($check_out);
+//
+//        $check_in = $processedCheckIn['date'];
+//        $check_in_time = $processedCheckIn['time'];
+//        $check_out = $processedCheckOut['date'];
+//        $check_out_time = $processedCheckOut['time'];
+//
+//        $from = Helpers::getFormatDateTime($check_in, $check_in_time);
+//        $to = Helpers::getFormatDateTime($check_out, $check_out_time);
+//
+//        $data['api_locations'] = [];
+//        if ($airport->hide_locations == null) {
+//            $data['api_locations'] = ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
+//        }
+//
+//        $data['locations'] = Location::where('airport_id', $airport->id)
+//            ->where('cruise', $cruise)
+//            ->where('sold_out', 0)
+//            ->where('api_location', 0)
+//            ->get();
+//
+//        $data['check_in_time'] = $check_in_time;
+//        $data['check_out_time'] = $check_out_time;
+//        $data['airports'] = $airports;
+//        $data['airport'] = $airport;
+//
+//        if (isset($data->status_code)) {
+//            Session::flash('msg', ['error', $data->message]);
+//            if (! empty($data->errors)) {
+//                return back()->withErrors($data->errors);
+//            }
+//            $data = [];
+//
+//            return back();
+//        }
+//
+//        return view('reservation.index', $data);
+//    }
+
     public function reservationDetails(Request $request)
     {
         Log::info('detail page Url: '.url()->full());

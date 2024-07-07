@@ -18,7 +18,7 @@ if($data['action']=="create"){
 		<h3 class="text-blue" style="text-align: right;color:#1d3baf;">Powered By: <br> Tropical Airport Parking</h3>
 	</div>
 	@endif
-	<h3 style="padding: 15px; background: #07253F; color: white;">
+	<h3 style="padding: 15px; background: #4241ef; color: white;">
 		King Parking Reservation @if($data['action']=="create") Detail @else Update @endif
 		<span style="float: right;"> Res. No.: #{{ $data['reservation']['reservation_number'] }} </span>
 	</h3>

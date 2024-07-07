@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\Api\Admin;
 
+use DB;
 use App\Http\Controllers\Controller;
 use App\Models\Airport;
 use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\User;
 use App\Traits\ApiResponse;
-use Carbon\Carbon;
 use Helpers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +20,7 @@ class AdminApiController extends Controller
     {
         // Attempt to authenticate the user
         if (!Auth::attempt($request->only('email', 'password'))) {
-            return $this->errorResponse('Invalid login details', null, 401);
+            return $this->errorResponse(null, 'Invalid login details', 401);
         }
 
         // Retrieve the authenticated user with admin role
@@ -28,7 +28,7 @@ class AdminApiController extends Controller
 
         // Check if the user is an admin
         if (empty($user)) {
-            return $this->errorResponse('User is not authorized to perform this action', null, 401);
+            return $this->errorResponse( null, 'User is not authorized to perform this action', 401);
         }
 
         // Create a new token with admin abilities
@@ -40,7 +40,7 @@ class AdminApiController extends Controller
         $userData['token_type'] = 'Bearer';
 
         // Return a successful response with the token and user information
-        return $this->successResponse('Login successful', ['user' => $userData]);
+        return $this->successResponse($userData);
     }
 
 
@@ -65,28 +65,28 @@ class AdminApiController extends Controller
             'reservations' => $allReservations
         ];
 
-        return $this->successResponse('Dashboard Data', $data);
+        return $this->successResponse($data);
     }
 
     public function airports(): object
     {
         $data['airports'] = Airport::paginate(20);
 
-        return $this->successResponse('Airports Data', $data);
+        return $this->successResponse($data);
     }
 
     public function locations(): object
     {
         $data['locations'] = Location::paginate(20);
 
-        return $this->successResponse('Locations Data', $data);
+        return $this->successResponse($data);
     }
 
     public function airportEdit($id): object
     {
         $data['airport'] = Airport::where('id', $id)->first();
 
-        return $this->successResponse('Airport Data', $data);
+        return $this->successResponse($data);
     }
 
     public function airportUpdate($id, Request $request): object
@@ -102,20 +102,46 @@ class AdminApiController extends Controller
             $data['msg'] = 'Failed to update!';
         }
 
-        return $this->successResponse('Airport Data', $data);
+        return $this->successResponse($data);
     }
 
     public function reservations(): object
     {
         $data['reservations'] = Reservation::with('user')->orderByDesc('reservations.id')->get();
 
-        return $this->successResponse('Reservations Data', $data);
+        return $this->successResponse($data);
     }
 
     public function customers(): object
     {
         $data['customers'] = User::where('role', 'user')->get();
 
-        return $this->successResponse('Customers Data', $data);
+        return $this->successResponse($data);
+    }
+
+    public function getCustomers(Request $request): object
+    {
+        try {
+            $search = request()->get('search');
+            $customers = User::query();
+
+            $customers->where('role', 'user');
+
+            if ($search) {
+                $customers->where('first_name', 'like', '%' . $search . '%')
+                    ->orWhere('last_name', 'like', '%' . $search . '%')
+                    ->orWhere('email', 'like', '%' . $search . '%')
+                    ->orWhere('phone', 'like', '%' . $search . '%')
+                    ->orWhere('address', 'like', '%' . $search . '%')
+                    ->orWhere(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $search . '%');
+            }
+
+            $customers = $customers->latest()->paginate(5000);
+
+            return $this->successResponse($customers);
+        } catch (\Exception $e) {
+
+            return $this->badRequest(trans('views.generic.server_error'));
+        }
     }
 }
