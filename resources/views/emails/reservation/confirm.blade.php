@@ -39,10 +39,10 @@ if($data['action']=="create"){
 		</tr>
 		@if(isset($res['coupon']))
 		<tr>
-			<th style="color: red;">
+			<th style="color: green;">
 				Coupon Code: {{ $res['coupon'] }}
 			</th>
-			<td style="color: red;">-{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}</td>
+			<td style="color: green;">-{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}</td>
 		</tr>
 		@endif
 		@foreach($res['fees_details'] as $fee)
@@ -72,8 +72,8 @@ if($data['action']=="create"){
 		</tr>
 		@endif
 		<tr>
-			<th style="color: red;">Due at Location:</th>
-			<td style="color: red;">{{ $currency."".($res['due_at_location']) }}</td>
+			<th style="color: #4241ef;">Due at Location:</th>
+			<td style="color: #4241ef;">{{ $currency."".($res['due_at_location']) }}</td>
 		</tr>
 	</tbody>
 </table>
@@ -124,7 +124,7 @@ if($data['action']=="create"){
 </p>
 <hr>
 <p style="margin: 0 auto;"><b>To update/cancel reservation: </b>
-	<a style="color: red;" href="{{ route('reservation.manage', ['id'=>base64_encode($data['reservation_number'])]) }}">Click Here</a>
+	<a style="color: #4241ef;" href="{{ route('reservation.manage', ['id'=>base64_encode($data['reservation_number'])]) }}">Click Here</a>
 </p>
 <hr>
 <h4>Special Conditions</h4>

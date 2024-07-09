@@ -40,10 +40,10 @@ if($data['action']=="create"){
 		</tr>
 		@if(isset($data['coupon']))
 		<tr>
-			<th style="color: red;">
+			<th style="color: green;">
 				Coupon Code: {{ $data['coupon']['coupon'] }}
 			</th>
-			<td style="color: red;">-{{ $currency . number_format($data['reservation']['service_fee'] ?? 0, 2) }}</td>
+			<td style="color: green;">-{{ $currency . number_format($data['reservation']['service_fee'] ?? 0, 2) }}</td>
 		</tr>
 		@endif
 		<tr>
@@ -97,7 +97,7 @@ if($data['action']=="create"){
 </p>
 <hr>
 <p style="margin: 0 auto;"><b>To update/cancel reservation: </b>
-	<a style="color: red;" href="{{ route('reservation.manage-parking', ['id'=>base64_encode($data['reservation']['reservation_number'])]) }}">Click Here</a>
+	<a style="color: #4241ef;" href="{{ route('reservation.manage-parking', ['id'=>base64_encode($data['reservation']['reservation_number'])]) }}">Click Here</a>
 </p>
 <hr>
 <p>{!! $data['location']['description'] !!}</p>
