@@ -14,10 +14,7 @@ class ReviewController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
-    {
-
-    }
+    public function index() {}
 
     /**
      * Show the form for creating a new resource.
@@ -44,10 +41,7 @@ class ReviewController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function show(Review $review)
-    {
-
-    }
+    public function show(Review $review) {}
 
     /**
      * Show the form for editing the specified resource.

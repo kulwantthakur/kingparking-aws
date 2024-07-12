@@ -51,5 +51,5 @@ return [
         'edit' => 'Edit',
         'cancel' => 'Cancel',
         'delete_selected' => 'Delete Selected',
-    ]
+    ],
 ];

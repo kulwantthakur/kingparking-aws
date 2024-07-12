@@ -2,6 +2,4 @@
 
 namespace App\Http\Controllers;
 
-class LocationController extends Controller
-{
-}
+class LocationController extends Controller {}

@@ -42,7 +42,7 @@ class UpdateLocationsTable extends Migration
                 // $table->text('comment_2')->nullable();
                 // $table->string('coordinates_name')->nullable();
                 $table->string('api_location')->default(1);
-                $table->integer('airport_id');
+                $table->unsignedBigInteger('airport_id');
             });
         });
     }

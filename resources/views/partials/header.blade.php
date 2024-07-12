@@ -79,6 +79,10 @@
                            <a href="tel:+13059225334"><i class="fa fa-phone"></i>+1 305 922 5334</a>
                         </li>
 
+                        <li class="dropdown">
+                           <a href="https://wa.me/13059225334"><i class="fa fa-whatsapp"></i>+1 305 922 5334</a>
+                        </li>
+
                         {{-- <li class="dropdown">
                            <a onclick="activeTab('flight');" class="dropdown-toggle" href="#flight" aria-controls="flight" role="tab" data-toggle="tab"><i class="fa fa-map-marker"></i> PARKINGS </a>
                         </li>

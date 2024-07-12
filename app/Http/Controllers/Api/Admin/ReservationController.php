@@ -8,9 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Reservation;
 use App\Traits\ApiResponse;
 use Carbon\Carbon;
-use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class ReservationController extends Controller
@@ -32,7 +30,7 @@ class ReservationController extends Controller
                 ->when($request->filled('location_id'), function ($query) use ($request) {
                     return $query->where('location_id', $request->location_id);
                 })
-                ->when($request->filled('month') && !$filterBy, function ($query) use ($request) {
+                ->when($request->filled('month') && ! $filterBy, function ($query) use ($request) {
                     $query->where(function ($q) use ($request) {
                         $q->where(function ($q) use ($request) {
                             $q->whereMonth('check_out', $request->month)
@@ -60,16 +58,16 @@ class ReservationController extends Controller
                 })
                 ->where('transaction_id', '!=', '');
 
-            if (!empty($search) && $search != "null") {
+            if (! empty($search) && $search != 'null') {
                 $query->where(function ($q) use ($search) {
-                    $q->where('id', 'like', '%' . $search . '%')
-                        ->orWhere('reservation_number', 'like', '%' . $search . '%')
-                        ->orWhere('transaction_id', 'like', '%' . $search . '%')
+                    $q->where('id', 'like', '%'.$search.'%')
+                        ->orWhere('reservation_number', 'like', '%'.$search.'%')
+                        ->orWhere('transaction_id', 'like', '%'.$search.'%')
                         ->orWhereHas('user', function ($q) use ($search) {
-                            $q->where('first_name', 'like', '%' . $search . '%')
-                                ->orWhere('last_name', 'like', '%' . $search . '%')
-                                ->orWhere('email', 'like', '%' . $search . '%')
-                                ->orWhere('phone', 'like', '%' . $search . '%');
+                            $q->where('first_name', 'like', '%'.$search.'%')
+                                ->orWhere('last_name', 'like', '%'.$search.'%')
+                                ->orWhere('email', 'like', '%'.$search.'%')
+                                ->orWhere('phone', 'like', '%'.$search.'%');
                         });
                 });
             }
@@ -87,7 +85,8 @@ class ReservationController extends Controller
 
             return $this->successResponse($data);
         } catch (\Exception $e) {
-            Log::error('Error in fetching reservation listing. Exception: ' . $e->getMessage());
+            Log::error('Error in fetching reservation listing. Exception: '.$e->getMessage());
+
             return $this->badRequest(trans('views.generic.server_error'));
         }
     }
@@ -98,7 +97,7 @@ class ReservationController extends Controller
             $reservation = Reservation::with('user', 'location', 'coupon')->where('id', $id)->firstOrFail();
 
             $data = $reservation;
-            if ($reservation->location->api_location=="1"){
+            if ($reservation->location->api_location == '1') {
                 $apiReservationData = json_decode(ApiHelper::getReservationByID($reservation->reservation_number));
                 $data['api'] = $apiReservationData;
             }
@@ -107,9 +106,9 @@ class ReservationController extends Controller
 
             return $this->successResponse($data);
         } catch (\Exception $e) {
-            Log::error('Error fetching reservation. Exception: ' . $e->getMessage());
+            Log::error('Error fetching reservation. Exception: '.$e->getMessage());
+
             return $this->badRequest(trans('views.generic.server_error'));
         }
     }
-
 }

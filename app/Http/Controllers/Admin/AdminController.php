@@ -114,6 +114,7 @@ class AdminController extends Controller
                 $query->whereMonth('check_out', $request->month)
                     ->whereYear('check_out', Carbon::now()->year)
                     ->orderBy('reservations.check_out');
+
                 return $query;
             })
             ->where(function ($query) use ($request) {
@@ -125,6 +126,7 @@ class AdminController extends Controller
 
                     return $query->where('status', $status);
                 }
+
                 return $query->whereIn('status', [0, 1]);
             })
             ->where('transaction_id', '!=', '')

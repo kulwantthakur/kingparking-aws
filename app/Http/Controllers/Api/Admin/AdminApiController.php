@@ -2,24 +2,24 @@
 
 namespace App\Http\Controllers\Api\Admin;
 
-use DB;
 use App\Http\Controllers\Controller;
 use App\Models\Airport;
 use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\User;
 use App\Traits\ApiResponse;
-use Helpers;
+use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AdminApiController extends Controller
 {
     use ApiResponse;
+
     public function login(Request $request): object
     {
         // Attempt to authenticate the user
-        if (!Auth::attempt($request->only('email', 'password'))) {
+        if (! Auth::attempt($request->only('email', 'password'))) {
             return $this->errorResponse(null, 'Invalid login details', 401);
         }
 
@@ -28,7 +28,7 @@ class AdminApiController extends Controller
 
         // Check if the user is an admin
         if (empty($user)) {
-            return $this->errorResponse( null, 'User is not authorized to perform this action', 401);
+            return $this->errorResponse(null, 'User is not authorized to perform this action', 401);
         }
 
         // Create a new token with admin abilities
@@ -42,7 +42,6 @@ class AdminApiController extends Controller
         // Return a successful response with the token and user information
         return $this->successResponse($userData);
     }
-
 
     public function dashboard(): object
     {
@@ -58,11 +57,11 @@ class AdminApiController extends Controller
         $data = [
             'cards' => [
                 'airports' => Airport::count(),
-                'locations' =>Location::count(),
+                'locations' => Location::count(),
                 'reservations' => Reservation::where('status', 1)->count(),
-                'reservationLabLocation' => Location::where('api_location', 1)->get()->count()
+                'reservationLabLocation' => Location::where('api_location', 1)->get()->count(),
             ],
-            'reservations' => $allReservations
+            'reservations' => $allReservations,
         ];
 
         return $this->successResponse($data);
@@ -128,12 +127,12 @@ class AdminApiController extends Controller
             $customers->where('role', 'user');
 
             if ($search) {
-                $customers->where('first_name', 'like', '%' . $search . '%')
-                    ->orWhere('last_name', 'like', '%' . $search . '%')
-                    ->orWhere('email', 'like', '%' . $search . '%')
-                    ->orWhere('phone', 'like', '%' . $search . '%')
-                    ->orWhere('address', 'like', '%' . $search . '%')
-                    ->orWhere(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%' . $search . '%');
+                $customers->where('first_name', 'like', '%'.$search.'%')
+                    ->orWhere('last_name', 'like', '%'.$search.'%')
+                    ->orWhere('email', 'like', '%'.$search.'%')
+                    ->orWhere('phone', 'like', '%'.$search.'%')
+                    ->orWhere('address', 'like', '%'.$search.'%')
+                    ->orWhere(DB::raw("CONCAT(first_name, ' ', last_name)"), 'like', '%'.$search.'%');
             }
 
             $customers = $customers->latest()->paginate(5000);

@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Traits\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Repositories\LookupsRepository;
+use App\Traits\ApiResponse;
 
 class LookupController extends Controller
 {
     use ApiResponse;
-    public function __construct(protected LookupsRepository $repository)
-    {
 
-    }
+    public function __construct(protected LookupsRepository $repository) {}
 
     //Define any new lookup in this array
     private $lookups = [
@@ -46,14 +44,13 @@ class LookupController extends Controller
     //get the lookups comma separated and then make array and find the lookup function in the above defined lookups array and point that function in the repository
     //Compile the results from the lookup functions in the repository and return that data array to the request
 
-
     public function index($lookup = '')
     {
 
         $data = [];
         try {
-            if(empty($lookup)) {
-                if(request()->has('lookup')) {
+            if (empty($lookup)) {
+                if (request()->has('lookup')) {
                     $lookup = request()->lookup;
                     $data = $this->getLookupDataFromArray($lookup);
                 }
@@ -62,57 +59,57 @@ class LookupController extends Controller
             }
 
             return $this->responseSuccess('Lookups Data', $data);
-        } catch(Exception $e) {
+        } catch (Exception $e) {
             return $this->responseError($e->getMessage());
         }
     }
 
-
-
     public function getLookupDataFromArray($lookup)
     {
         $data = [];
-        if(!empty($lookup)) {
-            foreach($lookup as $key => $value) {
+        if (! empty($lookup)) {
+            foreach ($lookup as $key => $value) {
                 $data[$key] = [];
                 $filters = [];
                 $getLookup = true;
 
-                if(is_bool($value)) {
-                    if(!$value) {
+                if (is_bool($value)) {
+                    if (! $value) {
                         $getLookup = false;
                     }
-                } elseif(is_array($value)) {
+                } elseif (is_array($value)) {
                     $filters = $value;
                 }
 
-                if($getLookup) {
+                if ($getLookup) {
                     $function = $this->lookups[$key];
                     $data[$key] = $this->repository->$function($filters);
                 }
             }
         }
+
         return $data;
     }
 
     public function getLookupDataFromString($lookup)
     {
         $data = [];
-        if(!empty($lookup)) {
+        if (! empty($lookup)) {
             $extractedLookups = $this->processString($lookup);
-            if(sizeof($extractedLookups)) {
-                foreach($extractedLookups as $key => $lookup) {
+            if (count($extractedLookups)) {
+                foreach ($extractedLookups as $key => $lookup) {
                     $lookupData = $this->parseLookup($lookup);
                     $lookup = $lookupData['lookup'];
                     $lookupFilters = $lookupData['lookupFilters'];
                     $data[$lookup] = [];
-                    if(isset($this->lookups[$lookup])) {
+                    if (isset($this->lookups[$lookup])) {
                         $function = $this->lookups[$lookup];
                         $data[$lookup] = $this->repository->$function($lookupFilters);
                     }
                 }
             }
         }
+
         return $data;
     }
 
@@ -126,7 +123,6 @@ class LookupController extends Controller
         }
     }
 
-
     public function parseLookup($lookup)
     {
 
@@ -136,16 +132,16 @@ class LookupController extends Controller
         if (strpos($lookup, ':') !== false) {
             $parts = explode(':', $lookup);
             $returnAble['lookup'] = $parts[0];
-            if(isset($parts[1])) {
+            if (isset($parts[1])) {
                 $filters = explode('|', $parts[1]);
-                if(sizeof($filters)) {
-                    foreach($filters as $filter) {
+                if (count($filters)) {
+                    foreach ($filters as $filter) {
                         $filtersData = explode('=', $filter);
                         $value = '';
-                        if(isset($filtersData[1])) {
+                        if (isset($filtersData[1])) {
                             $value = $filtersData[1];
                             if (strpos($filtersData[1], '@@') !== false) {
-                                $value = explode("@@", $filtersData[1]);
+                                $value = explode('@@', $filtersData[1]);
                             }
                         }
                         $lookupVarFilters[$filtersData[0] ?? 'null'] = $value;

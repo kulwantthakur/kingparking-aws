@@ -23,9 +23,9 @@ class LocationController extends Controller
             $location = $location->with('airport');
 
             if ($search) {
-                $location->where('name', 'like', '%' . $search . '%')
-                    ->orWhere('city', 'like', '%' . $search . '%')
-                    ->orWhere('address', 'like', '%' . $search . '%');
+                $location->where('name', 'like', '%'.$search.'%')
+                    ->orWhere('city', 'like', '%'.$search.'%')
+                    ->orWhere('address', 'like', '%'.$search.'%');
             }
 
             $location->orderBy('api_location');
@@ -34,13 +34,14 @@ class LocationController extends Controller
 
             return $this->successResponse($location);
         } catch (\Exception $e) {
-            Log::error('Error in fetching Location listing. Exception: ' . $e->getMessage());
+            Log::error('Error in fetching Location listing. Exception: '.$e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
     }
 
-    public function formatPayload($payload) {
+    public function formatPayload($payload)
+    {
         return $payload;
     }
 
@@ -51,21 +52,22 @@ class LocationController extends Controller
 
             $payload = $this->formatPayload(request()->all());
 
-//            $validator = Validator::make($payload, RequiredDocumentRequest::storeRules());
-//
-//            if ($validator->fails()) {
-//                return $this->badRequestResponse($validator->errors()->first(), '');
-//            }
+            //            $validator = Validator::make($payload, RequiredDocumentRequest::storeRules());
+            //
+            //            if ($validator->fails()) {
+            //                return $this->badRequestResponse($validator->errors()->first(), '');
+            //            }
 
             Location::create($payload);
 
             DB::commit();
+
             return response()->json(['code' => 1, 'message' => 'Location Created Successfully!']);
         } catch (\Exception $e) {
 
             DB::rollBack();
             report($e);
-            Log::error('Error in saving Location. Exception: ' . $e->getMessage());
+            Log::error('Error in saving Location. Exception: '.$e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
@@ -78,7 +80,7 @@ class LocationController extends Controller
 
             return $this->successResponse($location);
         } catch (\Exception $e) {
-            Log::error('Error in editing Location. Exception: ' . $e->getMessage());
+            Log::error('Error in editing Location. Exception: '.$e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
@@ -89,17 +91,17 @@ class LocationController extends Controller
         try {
             $payload = $this->formatPayload(request()->all());
 
-//            $validator = Validator::make($payload, LocationRequest::updateRules($location['id']));
-//
-//            if ($validator->fails()) {
-//                return $this->badRequest($validator->errors()->first(), '');
-//            }
+            //            $validator = Validator::make($payload, LocationRequest::updateRules($location['id']));
+            //
+            //            if ($validator->fails()) {
+            //                return $this->badRequest($validator->errors()->first(), '');
+            //            }
 
             $location->update($payload);
 
             return response()->json(['code' => 1, 'message' => 'Location Updated Successfully!']);
         } catch (\Exception $e) {
-            Log::error('Error in saving Location. Exception: ' . $e->getMessage());
+            Log::error('Error in saving Location. Exception: '.$e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
@@ -111,7 +113,8 @@ class LocationController extends Controller
             $location->delete();
         } catch (Exception $e) {
             report($e);
-            Log::error('Error in delete Location: ' . $e->getMessage());
+            Log::error('Error in delete Location: '.$e->getMessage());
+
             return $this->errorResponse('Error in Location Delete');
         }
 

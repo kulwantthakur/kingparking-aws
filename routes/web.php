@@ -1,8 +1,9 @@
 <?php
+
+use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ReviewController;
 
 //temp route
 Route::get('migrate', function () {
@@ -80,8 +81,8 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
         Route::post('confirm', 'ReservationController@confirmReservation');
         Route::post('confirm-booking', 'ParkingController@confirmReservation');
 
-//        Route::get('confirm', 'ReservationController@thankyou');
-//        Route::get('confirm-booking', 'ReservationController@thankyou');
+        //        Route::get('confirm', 'ReservationController@thankyou');
+        //        Route::get('confirm-booking', 'ReservationController@thankyou');
     });
 });
 
@@ -102,6 +103,6 @@ Route::get('generate-coupon/{limit}', 'cronJobController@coupon');
 Route::get('verify-coupon/{coupon}', 'AjaxController@verifyCoupon');
 
 //admin routes
-require_once __DIR__ . '/admin.php';
+require_once __DIR__.'/admin.php';
 
 Route::get('{slug}', 'HomeController@openLink');

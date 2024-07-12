@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Repositories;
+
 use App\Models\Airport;
 use App\Models\Location;
 use Illuminate\Database\Eloquent\Model;
@@ -15,7 +16,6 @@ class LookupsRepository
     {
         $this->model = $model;
     }
-
 
     public function getAirports($filters = [])
     {

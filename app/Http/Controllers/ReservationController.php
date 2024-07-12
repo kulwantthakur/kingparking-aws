@@ -2,20 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use DB;
-use Helpers;
-use Carbon\Carbon;
 use App\Helper\ApiHelper;
 use App\Interfaces\ReservationRepositoryInterface;
 use App\Models\Airport;
-use App\Models\Coupon;
 use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\User;
 use App\Traits\Booking;
 use App\Traits\Payment;
+use Carbon\Carbon;
+use DB;
+use Helpers;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
@@ -56,16 +54,15 @@ class ReservationController extends Controller
         $airport = Airport::where('id', $airport_id)->first();
 
         // For date picker to select on load
-//        $check_in_time = date('H:i', strtotime('+2 hours'));
-//        $check_out_time = date('H:i', strtotime('+2 hour', strtotime($check_in_time)));
+        //        $check_in_time = date('H:i', strtotime('+2 hours'));
+        //        $check_out_time = date('H:i', strtotime('+2 hour', strtotime($check_in_time)));
 
         // Get 'check_in' and 'check_out' from the request with defaults if not provided
         $check_in = $request->input('check_in', date('m-d-Y H:i A'));
         $check_out = $request->input('check_out', date('m-d-Y H:i A'));
 
-        list($check_in, $check_in_time) = explode(' ', $check_in, 2);
-        list($check_out, $check_out_time) = explode(' ', $check_out, 2);
-
+        [$check_in, $check_in_time] = explode(' ', $check_in, 2);
+        [$check_out, $check_out_time] = explode(' ', $check_out, 2);
 
         $from = Helpers::getFormatDateTime($check_in, $check_in_time);
         $to = Helpers::getFormatDateTime($check_out, $check_out_time);
@@ -99,67 +96,66 @@ class ReservationController extends Controller
         return view('reservation.index', $data);
     }
 
-
-//    public function reservation(Request $request)
-//    {
-//        Log::info('Index page Url: '.url()->full());
-//        $airport_id = $request->input('location', 2);
-//        $spots = $request->input('spots', 1);
-//        $room = $request->input('room', 1);
-//        $guests = $request->input('guests', 1);
-//        $price = $request->input('price', 0);
-//        $reservation_type = $request->filled('type') ? $request->input('type') : 'parking';
-//
-//        $cruise = 0;
-//        if ($request->has('cruise') && $request->cruise !== '') {
-//            $cruise = $request->cruise;
-//        }
-//        $airports = Airport::where('cruise', $cruise)->orderBy('name')->get();
-//        $airport = Airport::where('id', $airport_id)->first();
-//
-//        // Get 'check_in' and 'check_out' from the request with defaults if not provided
-//        $check_in = $request->input('check_in', date('m-d-Y H:i A'));
-//        $check_out = $request->input('check_out', date('m-d-Y H:i A'));
-//
-//        $processedCheckIn = Helpers::processDate($check_in);
-//        $processedCheckOut = Helpers::processDate($check_out);
-//
-//        $check_in = $processedCheckIn['date'];
-//        $check_in_time = $processedCheckIn['time'];
-//        $check_out = $processedCheckOut['date'];
-//        $check_out_time = $processedCheckOut['time'];
-//
-//        $from = Helpers::getFormatDateTime($check_in, $check_in_time);
-//        $to = Helpers::getFormatDateTime($check_out, $check_out_time);
-//
-//        $data['api_locations'] = [];
-//        if ($airport->hide_locations == null) {
-//            $data['api_locations'] = ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
-//        }
-//
-//        $data['locations'] = Location::where('airport_id', $airport->id)
-//            ->where('cruise', $cruise)
-//            ->where('sold_out', 0)
-//            ->where('api_location', 0)
-//            ->get();
-//
-//        $data['check_in_time'] = $check_in_time;
-//        $data['check_out_time'] = $check_out_time;
-//        $data['airports'] = $airports;
-//        $data['airport'] = $airport;
-//
-//        if (isset($data->status_code)) {
-//            Session::flash('msg', ['error', $data->message]);
-//            if (! empty($data->errors)) {
-//                return back()->withErrors($data->errors);
-//            }
-//            $data = [];
-//
-//            return back();
-//        }
-//
-//        return view('reservation.index', $data);
-//    }
+    //    public function reservation(Request $request)
+    //    {
+    //        Log::info('Index page Url: '.url()->full());
+    //        $airport_id = $request->input('location', 2);
+    //        $spots = $request->input('spots', 1);
+    //        $room = $request->input('room', 1);
+    //        $guests = $request->input('guests', 1);
+    //        $price = $request->input('price', 0);
+    //        $reservation_type = $request->filled('type') ? $request->input('type') : 'parking';
+    //
+    //        $cruise = 0;
+    //        if ($request->has('cruise') && $request->cruise !== '') {
+    //            $cruise = $request->cruise;
+    //        }
+    //        $airports = Airport::where('cruise', $cruise)->orderBy('name')->get();
+    //        $airport = Airport::where('id', $airport_id)->first();
+    //
+    //        // Get 'check_in' and 'check_out' from the request with defaults if not provided
+    //        $check_in = $request->input('check_in', date('m-d-Y H:i A'));
+    //        $check_out = $request->input('check_out', date('m-d-Y H:i A'));
+    //
+    //        $processedCheckIn = Helpers::processDate($check_in);
+    //        $processedCheckOut = Helpers::processDate($check_out);
+    //
+    //        $check_in = $processedCheckIn['date'];
+    //        $check_in_time = $processedCheckIn['time'];
+    //        $check_out = $processedCheckOut['date'];
+    //        $check_out_time = $processedCheckOut['time'];
+    //
+    //        $from = Helpers::getFormatDateTime($check_in, $check_in_time);
+    //        $to = Helpers::getFormatDateTime($check_out, $check_out_time);
+    //
+    //        $data['api_locations'] = [];
+    //        if ($airport->hide_locations == null) {
+    //            $data['api_locations'] = ApiHelper::availableLocations($airport_id, $from, $to, $reservation_type, $spots, $price, $room, $guests);
+    //        }
+    //
+    //        $data['locations'] = Location::where('airport_id', $airport->id)
+    //            ->where('cruise', $cruise)
+    //            ->where('sold_out', 0)
+    //            ->where('api_location', 0)
+    //            ->get();
+    //
+    //        $data['check_in_time'] = $check_in_time;
+    //        $data['check_out_time'] = $check_out_time;
+    //        $data['airports'] = $airports;
+    //        $data['airport'] = $airport;
+    //
+    //        if (isset($data->status_code)) {
+    //            Session::flash('msg', ['error', $data->message]);
+    //            if (! empty($data->errors)) {
+    //                return back()->withErrors($data->errors);
+    //            }
+    //            $data = [];
+    //
+    //            return back();
+    //        }
+    //
+    //        return view('reservation.index', $data);
+    //    }
 
     public function reservationDetails(Request $request)
     {
@@ -171,8 +167,8 @@ class ReservationController extends Controller
         $guests = $request->guests;
         $reservation_type = $request->type;
 
-        $from=Helpers::formatDateTime($request->check_in);
-        $to=Helpers::formatDateTime($request->check_out);
+        $from = Helpers::formatDateTime($request->check_in);
+        $to = Helpers::formatDateTime($request->check_out);
 
         $res = [];
         $res['location_id'] = $location_id;
@@ -344,11 +340,11 @@ class ReservationController extends Controller
             'phone' => ['required'],
             'zip_code' => 'required',
             'card_number' => 'required',
-            'cvc' => 'required'
+            'cvc' => 'required',
         ];
         $loggedIn = [
             'card_number' => 'required',
-            'cvc' => 'required'
+            'cvc' => 'required',
         ];
 
         if (auth()->check()) {
@@ -625,7 +621,7 @@ class ReservationController extends Controller
                 'reserved_by' => $res_data->reserved_by,
                 'reserved_for' => $res['reserved_for'],
                 'email' => $user->email,
-                'phone' => $user->phone
+                'phone' => $user->phone,
             ];
 
             foreach ($res_data->history[0]->extra_fields as $e) {
@@ -684,39 +680,45 @@ class ReservationController extends Controller
 
     public function thankyou(Request $request)
     {
-        if (!$request->has('code') && $request->code !=='P27032E'){
+        if (! $request->has('code') && $request->code !== 'P27032E') {
             return redirect('/');
         }
         // Function to generate a random email address
-        function generateRandomEmail() {
+        function generateRandomEmail()
+        {
             $domains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'example.com'];
             $randomString = substr(md5(mt_rand()), 0, 7);
             $randomDomain = $domains[array_rand($domains)];
-            return $randomString . '@' . $randomDomain;
+
+            return $randomString.'@'.$randomDomain;
         }
 
         // Function to generate a random phone number
-        function generateRandomPhone() {
+        function generateRandomPhone()
+        {
             $digits = '0123456789';
             $phoneNumber = '';
             for ($i = 0; $i < 10; $i++) {
                 $phoneNumber .= $digits[rand(0, 9)];
             }
+
             return $phoneNumber;
         }
 
         // Function to generate a unique reservation number
-        function generateUniqueReservationNumber() {
+        function generateUniqueReservationNumber()
+        {
             $prefix = 'RKP';
             $uniqueString = substr(md5(uniqid(mt_rand(), true)), 0, 6);
-            return $prefix . $uniqueString;
+
+            return $prefix.$uniqueString;
         }
 
         $data = [
             'reservation_number' => generateUniqueReservationNumber(),
             'email' => generateRandomEmail(),
             'phone' => generateRandomPhone(),
-            'grand_total' => rand(1, 100)
+            'grand_total' => rand(1, 100),
         ];
 
         return view('reservation/thankyou', $data);

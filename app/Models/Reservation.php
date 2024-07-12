@@ -2,8 +2,6 @@
 
 namespace App\Models;
 
-use Faker\Provider\Base;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\ModelStatus\Status;
 
@@ -13,7 +11,9 @@ class Reservation extends BaseModel
 
     //model status
     public const CONFIRMED = 'confirmed';
+
     public const FAILED = 'failed';
+
     public const CANCELLED = 'cancelled';
 
     public function user()

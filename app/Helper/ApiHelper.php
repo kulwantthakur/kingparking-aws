@@ -6,7 +6,6 @@ use App\Models\Airport;
 use App\Models\Location;
 use App\Models\SiteSetting;
 use Carbon\Carbon;
-use Cookie;
 use Illuminate\Support\Facades\Http;
 
 class ApiHelper

@@ -2,7 +2,6 @@
 
 namespace App\Repositories;
 
-use Helpers;
 use App\Helper\ApiHelper;
 use App\Interfaces\ReservationRepositoryInterface;
 use App\Models\Coupon;
@@ -11,11 +10,11 @@ use App\Models\Reservation;
 use App\Models\User;
 use App\Traits\Booking;
 use App\Traits\Payment;
+use Helpers;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Validator;
 
 class ReservationRepository extends BaseRepository implements ReservationRepositoryInterface
 {
@@ -30,8 +29,6 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
     }
 
     /**
-     * @param $payload
-     * @return array
      * @throws \Exception
      */
     public function confirmReservation($payload): array
@@ -60,7 +57,7 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
         // Check if transaction ID is valid
         if ($transactionId === 0) {
             $reservation->setStatus(Reservation::FAILED);
-            throw new \Exception("Payment cannot be processed!");
+            throw new \Exception('Payment cannot be processed!');
         }
 
         // Create API reservation
@@ -69,7 +66,7 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
         // Check if API reservation creation was successful
         if ($apiReservation->reservation_number === null) {
             Log::error('API reservation creation failed');
-            throw new \Exception("Something went wrong, try again!");
+            throw new \Exception('Something went wrong, try again!');
         }
 
         // Generate QR code
@@ -83,7 +80,7 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
             'reservation_number' => $apiReservation->reservation_number,
             'email' => $customerData['email'],
             'phone' => $customerData['phone'],
-            'grand_total' => $reservationData['grand_total']
+            'grand_total' => $reservationData['grand_total'],
         ];
 
         $reservation->setStatus(Reservation::CONFIRMED);
@@ -91,15 +88,13 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
         return $data;
     }
 
-
-
     private function getCustomerData($payload)
     {
         // Check if the user is authenticated
         if (Auth::check()) {
             $user = Auth::user();
             $customerData = [
-                'name' => $user->first_name . ' ' . $user->last_name,
+                'name' => $user->first_name.' '.$user->last_name,
                 'email' => $user->email,
                 'phone' => $user->phone,
                 'user_id' => $user->id,
@@ -150,11 +145,11 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
         ]);
     }
 
-    private function handleCustomerProfile($user, $payload) : void
+    private function handleCustomerProfile($user, $payload): void
     {
-        $expiry = $payload['expiry_month'] . '-' . $payload['expiry_year'];
+        $expiry = $payload['expiry_month'].'-'.$payload['expiry_year'];
 
-        if (!empty($user->customer_profile_id) && !empty($user->payment_profile_id)) {
+        if (! empty($user->customer_profile_id) && ! empty($user->payment_profile_id)) {
             $this->authorizeUpdateCustomerProfile($user, $payload['card_number'], $expiry, $payload['cvc']);
         } else {
             $response = $this->authorizeCreateCustomerProfile($user, $payload['card_number'], $expiry, $payload['cvc']);
@@ -171,7 +166,7 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
         }
     }
 
-    private function handleChargeCustomer($payload, $user, $reservationData, $location, $reservation) : array
+    private function handleChargeCustomer($payload, $user, $reservationData, $location, $reservation): array
     {
         // Initialize variables
         $payNow = $reservationData['pay_now'];
@@ -199,13 +194,13 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
         }
 
         // Convert payment amount to location currency
-        $convertedAmount = Helpers::convertTo($location->currency->code, (string)$payNow);
+        $convertedAmount = Helpers::convertTo($location->currency->code, (string) $payNow);
 
         // Charge customer
         $chargeResponse = $this->chargeCustomer($user, $convertedAmount, $reservation->id);
 
         // Handle payment failure
-        if (!empty($chargeResponse)) {
+        if (! empty($chargeResponse)) {
             $reservation->setStatus(Reservation::FAILED);
             $emailData = ['user' => $user, 'msg' => $chargeResponse, 'location' => $location];
             Mail::to(env('KP_EMAIL'))
@@ -225,6 +220,7 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
         // Prepare and return data
         $data['payNow'] = $payNow;
         $data['convertedAmount'] = $convertedAmount;
+
         return $data;
     }
 
@@ -262,7 +258,7 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
 
         // Include extra fields
         foreach ($location->extra_fields as $field) {
-            $fieldName = (string)$field->name;
+            $fieldName = (string) $field->name;
             if (isset($payload[$fieldName])) {
                 $data[$fieldName] = $payload[$fieldName];
             }
@@ -273,11 +269,11 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
 
         // Handle API response
         if (isset($apiResponse->status_code)) {
-            $errorMessage = $apiResponse->message ?? "Unable to create reservation";
+            $errorMessage = $apiResponse->message ?? 'Unable to create reservation';
             Session::flash('msg', ['error', $errorMessage]);
-            Log::info('Create Reservation Error: ' . $errorMessage);
+            Log::info('Create Reservation Error: '.$errorMessage);
 
-            if (!empty($apiResponse->errors)) {
+            if (! empty($apiResponse->errors)) {
                 $firstError = collect($apiResponse->errors)->first()[0] ?? '';
                 throw new \Exception($firstError);
             }
@@ -325,5 +321,4 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
 
         return true;
     }
-
 }

@@ -21,21 +21,22 @@ class BlogController extends Controller
             $blog = Blog::query();
 
             if ($search) {
-                $blog->where('title', 'like', '%' . $search . '%')
-                    ->orWhere('blog', 'like', '%' . $search . '%');
+                $blog->where('title', 'like', '%'.$search.'%')
+                    ->orWhere('blog', 'like', '%'.$search.'%');
             }
 
             $blog = $blog->latest()->paginate(500);
 
             return $this->successResponse($blog);
         } catch (\Exception $e) {
-            Log::error('Error in fetching blog listing. Exception: ' . $e->getMessage());
+            Log::error('Error in fetching blog listing. Exception: '.$e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
     }
 
-    public function formatPayload($payload) {
+    public function formatPayload($payload)
+    {
         return $payload;
     }
 
@@ -46,21 +47,22 @@ class BlogController extends Controller
 
             $payload = $this->formatPayload(request()->all());
 
-//            $validator = Validator::make($payload, RequiredDocumentRequest::storeRules());
-//
-//            if ($validator->fails()) {
-//                return $this->badRequestResponse($validator->errors()->first(), '');
-//            }
+            //            $validator = Validator::make($payload, RequiredDocumentRequest::storeRules());
+            //
+            //            if ($validator->fails()) {
+            //                return $this->badRequestResponse($validator->errors()->first(), '');
+            //            }
 
             Blog::create($payload);
 
             DB::commit();
+
             return response()->json(['code' => 1, 'message' => 'Blog Created Successfully!']);
         } catch (\Exception $e) {
 
             DB::rollBack();
             report($e);
-            Log::error('Error in saving blog. Exception: ' . $e->getMessage());
+            Log::error('Error in saving blog. Exception: '.$e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
@@ -73,7 +75,7 @@ class BlogController extends Controller
 
             return $this->successResponse($blog);
         } catch (\Exception $e) {
-            Log::error('Error in editing blog. Exception: ' . $e->getMessage());
+            Log::error('Error in editing blog. Exception: '.$e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
@@ -84,17 +86,17 @@ class BlogController extends Controller
         try {
             $payload = $this->formatPayload(request()->all());
 
-//            $validator = Validator::make($payload, BlogRequest::updateRules($blog['id']));
-//
-//            if ($validator->fails()) {
-//                return $this->badRequest($validator->errors()->first(), '');
-//            }
+            //            $validator = Validator::make($payload, BlogRequest::updateRules($blog['id']));
+            //
+            //            if ($validator->fails()) {
+            //                return $this->badRequest($validator->errors()->first(), '');
+            //            }
 
             $blog->update($payload);
 
             return response()->json(['code' => 1, 'message' => 'Blog Updated Successfully!']);
         } catch (\Exception $e) {
-            Log::error('Error in saving blog. Exception: ' . $e->getMessage());
+            Log::error('Error in saving blog. Exception: '.$e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
@@ -106,7 +108,8 @@ class BlogController extends Controller
             $blog->delete();
         } catch (Exception $e) {
             report($e);
-            Log::error('Error in delete blog: ' . $e->getMessage());
+            Log::error('Error in delete blog: '.$e->getMessage());
+
             return $this->errorResponse('Error in Blog Delete');
         }
 

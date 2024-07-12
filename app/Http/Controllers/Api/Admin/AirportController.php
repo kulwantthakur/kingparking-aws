@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Airport;
 use App\Traits\ApiResponse;
-use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -21,46 +20,42 @@ class AirportController extends Controller
             $airport = Airport::query();
 
             if ($search) {
-                $airport->where('name', 'like', '%' . $search . '%')
-                    ->orWhere('title', 'like', '%' . $search . '%');
+                $airport->where('name', 'like', '%'.$search.'%')
+                    ->orWhere('title', 'like', '%'.$search.'%');
             }
 
             $airport = $airport->latest()->paginate(500);
 
             return $this->successResponse($airport);
         } catch (\Exception $e) {
-            Log::error('Error in fetching airport listing. Exception: ' . $e->getMessage());
+            Log::error('Error in fetching airport listing. Exception: '.$e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
     }
 
-    public function formatPayload($payload) {
-        return $payload;
-    }
-
-    public function store()
+    public function store(Request $request)
     {
         try {
+
+            $payload = $request->all();
+
+            //            $validator = Validator::make($payload, AirportRequest::storeRules());
+            //
+            //            if ($validator->fails()) {
+            //                return $this->badRequest($validator->errors()->first(), '');
+            //            }
+
             DB::beginTransaction();
-
-            $payload = $this->formatPayload(request()->all());
-
-//            $validator = Validator::make($payload, RequiredDocumentRequest::storeRules());
-//
-//            if ($validator->fails()) {
-//                return $this->badRequestResponse($validator->errors()->first(), '');
-//            }
 
             Airport::create($payload);
 
             DB::commit();
+
             return response()->json(['code' => 1, 'message' => 'Airport Created Successfully!']);
         } catch (\Exception $e) {
-
             DB::rollBack();
             report($e);
-            Log::error('Error in saving airport. Exception: ' . $e->getMessage());
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
@@ -69,11 +64,12 @@ class AirportController extends Controller
     public function edit(Airport $airport)
     {
         try {
-            $airport = $airport->toArray();
+            $airportArray = $airport->toArray();
+            $airportArray['cruise'] = $airportArray['cruise'] === 1 ? true : false;
 
-            return $this->successResponse($airport);
+            return $this->successResponse($airportArray);
         } catch (\Exception $e) {
-            Log::error('Error in editing airport. Exception: ' . $e->getMessage());
+            report($e);
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
@@ -82,19 +78,23 @@ class AirportController extends Controller
     public function update(Request $request, Airport $airport)
     {
         try {
-            $payload = $this->formatPayload(request()->all());
+            $payload = $request->all();
 
-//            $validator = Validator::make($payload, AirportRequest::updateRules($airport['id']));
-//
-//            if ($validator->fails()) {
-//                return $this->badRequest($validator->errors()->first(), '');
-//            }
+            //        $validator = Validator::make($payload, AirportRequest::updateRules($airport->id));
+            //
+            //        if ($validator->fails()) {
+            //            return $this->badRequest($validator->errors()->first(), '');
+            //        }
+            DB::beginTransaction();
 
             $airport->update($payload);
 
-            return response()->json(['code' => 1, 'message' => 'Airport Updated Successfully!']);
+            DB::commit();
+
+            return $this->responseSuccess('Airport Updated Successfully!');
         } catch (\Exception $e) {
-            Log::error('Error in saving airport. Exception: ' . $e->getMessage());
+            DB::rollBack();
+            report($e);
 
             return $this->badRequest(trans('views.generic.server_error'));
         }
@@ -104,12 +104,12 @@ class AirportController extends Controller
     {
         try {
             $airport->delete();
-        } catch (Exception $e) {
-            report($e);
-            Log::error('Error in delete airport: ' . $e->getMessage());
-            return $this->errorResponse('Error in Airport Delete');
-        }
 
-        return $this->badRequest(trans('views.generic.server_error'));
+            return $this->responseSuccess('Airport Deleted Successfully!');
+        } catch (\Exception $e) {
+            report($e);
+
+            return $this->responseError($e->getMessage());
+        }
     }
 }

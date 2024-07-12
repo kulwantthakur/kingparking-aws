@@ -4,10 +4,10 @@ namespace App\Helper;
 
 use App\Models\Review;
 use Carbon\Carbon;
+use DateTime;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Response;
 use QrCode;
-use DateTime;
 
 class Helpers
 {
@@ -167,21 +167,25 @@ class Helpers
         return str_replace('/', '-', $date);
         //return Carbon::createFromFormat('m-d-Y', $date)->format('Y-m-d');
     }
+
     public static function createDateTime($date, $time)
     {
         $date = str_replace('/', '-', $date);
+
         return Carbon::createFromFormat('m-d-Y H:i', $date.' '.$time)->format('Y-m-d H:i:s');
     }
 
     public static function formatDateTime($dateTime)
     {
         $dateTime = str_replace('/', '-', $dateTime);
+
         return Carbon::createFromFormat('m-d-Y H:i A', $dateTime)->format('Y-m-d H:i:s');
     }
 
     public static function getFormatDateTime($date, $time)
     {
         $date = str_replace('/', '-', $date);
+
         return Carbon::createFromFormat('m-d-Y H:i A', $date.' '.$time)->format('Y-m-d H:i:s');
     }
     // Common function to create DateTime End
@@ -189,13 +193,14 @@ class Helpers
     public static function getAllMonths()
     {
         return [
-            "January", "February", "March", "April",
-            "May", "June", "July", "August",
-            "September", "October", "November", "December"
+            'January', 'February', 'March', 'April',
+            'May', 'June', 'July', 'August',
+            'September', 'October', 'November', 'December',
         ];
     }
 
-    public static function processDate($dateString, $defaultTimeOffset = '+5 hours') {
+    public static function processDate($dateString, $defaultTimeOffset = '+5 hours')
+    {
         // Define possible date formats
         $dateFormats = [
             'm/d/Y H:i A',
@@ -221,10 +226,10 @@ class Helpers
         // If parsing fails, use the current date and default time (current time + 5 hours)
         $now = new DateTime();
         $now->modify($defaultTimeOffset);
+
         return [
             'date' => $now->format('m-d-Y'),
             'time' => $now->format('H:i A'),
         ];
     }
-
 }

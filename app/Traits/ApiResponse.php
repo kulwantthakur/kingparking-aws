@@ -10,7 +10,7 @@ trait ApiResponse
     /**
      * Success Response.
      */
-    public function successResponse(mixed $data, int $statusCode = Response::HTTP_OK) : JsonResponse
+    public function successResponse(mixed $data, int $statusCode = Response::HTTP_OK): JsonResponse
     {
         return new JsonResponse($data, $statusCode);
     }
@@ -18,7 +18,7 @@ trait ApiResponse
     /**
      * Error Response.
      */
-    public function errorResponse(mixed $data, string $message = '', int $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR) : JsonResponse
+    public function errorResponse(mixed $data, string $message = '', int $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR): JsonResponse
     {
         if (! $message) {
             $message = Response::$statusTexts[$statusCode];
@@ -35,7 +35,7 @@ trait ApiResponse
     /**
      * Response with status code 200.
      */
-    public function okResponse(mixed $data) : JsonResponse
+    public function okResponse(mixed $data): JsonResponse
     {
         return $this->successResponse($data);
     }
@@ -43,7 +43,7 @@ trait ApiResponse
     /**
      * Response with status code 201.
      */
-    public function createdResponse(mixed $data) : JsonResponse
+    public function createdResponse(mixed $data): JsonResponse
     {
         return $this->successResponse($data, Response::HTTP_CREATED);
     }
@@ -51,7 +51,7 @@ trait ApiResponse
     /**
      * Response with status code 204.
      */
-    public function noContentResponse() : JsonResponse
+    public function noContentResponse(): JsonResponse
     {
         return $this->successResponse([], Response::HTTP_NO_CONTENT);
     }
@@ -59,7 +59,7 @@ trait ApiResponse
     /**
      * Response with status code 400.
      */
-    public function badRequest(mixed $data, string $message = '') : JsonResponse
+    public function badRequest(mixed $data, string $message = ''): JsonResponse
     {
         return $this->errorResponse($data, $message, Response::HTTP_BAD_REQUEST);
     }
@@ -67,7 +67,7 @@ trait ApiResponse
     /**
      * Response with status code 401.
      */
-    public function unauthorizedResponse(mixed $data, string $message = '') : JsonResponse
+    public function unauthorizedResponse(mixed $data, string $message = ''): JsonResponse
     {
         return $this->errorResponse($data, $message, Response::HTTP_UNAUTHORIZED);
     }
@@ -75,7 +75,7 @@ trait ApiResponse
     /**
      * Response with status code 403.
      */
-    public function forbiddenResponse(mixed $data, string $message = '') : JsonResponse
+    public function forbiddenResponse(mixed $data, string $message = ''): JsonResponse
     {
         return $this->errorResponse($data, $message, Response::HTTP_FORBIDDEN);
     }
@@ -83,7 +83,7 @@ trait ApiResponse
     /**
      * Response with status code 404.
      */
-    public function notFoundResponse(mixed $data, string $message = '') : JsonResponse
+    public function notFoundResponse(mixed $data, string $message = ''): JsonResponse
     {
         return $this->errorResponse($data, $message, Response::HTTP_NOT_FOUND);
     }
@@ -91,7 +91,7 @@ trait ApiResponse
     /**
      * Response with status code 409.
      */
-    public function conflictResponse(mixed $data, string $message = '') : JsonResponse
+    public function conflictResponse(mixed $data, string $message = ''): JsonResponse
     {
         return $this->errorResponse($data, $message, Response::HTTP_CONFLICT);
     }
@@ -99,26 +99,25 @@ trait ApiResponse
     /**
      * Response with status code 422.
      */
-    public function unprocessableResponse(mixed $data, string $message = '') : JsonResponse
+    public function unprocessableResponse(mixed $data, string $message = ''): JsonResponse
     {
         return $this->errorResponse($data, $message, Response::HTTP_UNPROCESSABLE_ENTITY);
     }
 
-    public function responseSuccess($message = '', $data = [], $statusCode = Response::HTTP_OK) : JsonResponse
+    public function responseSuccess($message = '', $data = [], $statusCode = Response::HTTP_OK): JsonResponse
     {
         return new JsonResponse([
             'message' => $message,
-            "code" => $statusCode,
+            'code' => $statusCode,
             'data' => $data,
         ], $statusCode);
     }
 
-    public function responseError($message = '', $statusCode = Response::HTTP_BAD_REQUEST) : JsonResponse
+    public function responseError($message = '', $statusCode = Response::HTTP_BAD_REQUEST): JsonResponse
     {
         return new JsonResponse([
             'message' => $message,
-            "code" => $statusCode,
+            'code' => $statusCode,
         ], $statusCode);
     }
-
 }
