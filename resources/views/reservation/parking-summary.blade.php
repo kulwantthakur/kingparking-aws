@@ -70,14 +70,14 @@
                                 @endif
 
                                 <hr>
-                                <div class="padd-bot-10 font-20 text-red">Due Now
+                                <div class="padd-bot-10 font-20 text-blue">Due Now
                                     <span class="pull-right">
 									{{ $currency."".$grand_total }}
 								</span>
                                 </div>
                                 <hr>
 
-                                <div class="total text-red">Grand Total
+                                <div class="total text-blue">Grand Total
                                     <span class="pull-right">
 									{{ $currency."".$grand_total }}
 								</span>
@@ -264,14 +264,14 @@
                                 @endif
 
                                 <hr>
-                                <div class="padd-bot-10 font-20 text-red">Due Now
+                                <div class="padd-bot-10 font-20 text-blue">Due Now
                                     <span class="pull-right">
 									{{ $currency."".$grand_total }}
 								</span>
                                 </div>
                                 <hr>
 
-                                <div class="total text-red">Grand Total
+                                <div class="total text-blue">Grand Total
                                     <span class="pull-right">
 									{{ $currency."".$grand_total }}
 								</span>

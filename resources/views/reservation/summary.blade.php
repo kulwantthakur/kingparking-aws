@@ -115,14 +115,14 @@
 									 {{ $currency."".$types->cost->reservation->due_at_location }}
 									</span>
                                 </div>
-                                <div class="padd-bot-10 font-20 text-red">Due Now
+                                <div class="padd-bot-10 font-20 text-blue">Due Now
                                     <span class="pull-right">
 										{{ $currency."".$res['pay_now'] }}
 									</span>
                                 </div>
                                 <hr>
 
-                                <div class="total text-red">Grand Total
+                                <div class="total text-blue">Grand Total
                                     <span class="pull-right">
 										{{ $currency."".$res['grand_total'] }}
 									</span>
@@ -383,14 +383,14 @@
 									 {{ $currency."".$types->cost->reservation->due_at_location }}
 									</span>
                                 </div>
-                                <div class="padd-bot-10 font-20 text-red">Due Now
+                                <div class="padd-bot-10 font-20 text-blue">Due Now
                                     <span class="pull-right">
 										{{ $currency."".$res['pay_now'] }}
 									</span>
                                 </div>
                                 <hr>
 
-                                <div class="total text-red">Grand Total
+                                <div class="total text-blue">Grand Total
                                     <span class="pull-right">
 										{{ $currency."".$res['grand_total'] }}
 									</span>
