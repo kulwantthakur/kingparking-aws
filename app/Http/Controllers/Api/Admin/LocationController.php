@@ -77,6 +77,7 @@ class LocationController extends Controller
     {
         try {
             $location = $location->toArray();
+            $location['sold_out'] = $location['sold_out'] == 1;
 
             return $this->successResponse($location);
         } catch (\Exception $e) {
