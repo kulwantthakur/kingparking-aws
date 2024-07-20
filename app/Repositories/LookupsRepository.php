@@ -25,7 +25,6 @@ class LookupsRepository
     public function getLocations($filters = [])
     {
         return Location::whereNotIn('location_id', $this->testingLocations)
-            ->whereNot('id', 3)
-            ->select('id', 'name')->get();
+            ->select('id', 'name', 'api_location')->get();
     }
 }

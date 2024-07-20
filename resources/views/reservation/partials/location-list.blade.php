@@ -1,6 +1,6 @@
 {{--Own locations--}}
 @foreach($locations as $d)
-    @php($sold_out=0)
+    @php($sold_out=$d->sold_out)
     <div class="hotel-list-view">
         <div class="wrapper">
             <div class="col-md-4 col-sm-6 col-xs-4 switch-img clear-padding">

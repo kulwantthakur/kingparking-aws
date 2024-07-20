@@ -65,7 +65,7 @@ trait Booking
             'email' => $reservation->user->email,
             'phone' => $reservation->user->phone,
             'reservation' => $reservation,
-            'location' => $reservation->ownLocation,
+            'location' => $reservation->location,
             'sub_total' => $subTotal,
             'coupon' => $reservation->coupon ?? null,
         ];

@@ -101,7 +101,7 @@ class HomeController extends Controller
             $data['meta_title'] = $metaTitle;
             $data['api_locations'] = $api_locations;
             $data['locations'] = Location::where('airport_id', $airport->id)
-                ->where('sold_out', 0)
+//                ->where('sold_out', 0)
                 ->where('api_location', 0)
                 ->get();
 

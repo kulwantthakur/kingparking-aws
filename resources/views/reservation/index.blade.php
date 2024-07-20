@@ -98,7 +98,7 @@
                 <h2>{{ $airport->h2 }}</h2>
                 <hr>
                 <p>
-                    {!! nl2br(e($airport->blog)) !!}
+                    {!! $airport->blog !!}
                 </p>
             </div>
         </div>

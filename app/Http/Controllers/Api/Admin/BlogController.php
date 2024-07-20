@@ -35,17 +35,12 @@ class BlogController extends Controller
         }
     }
 
-    public function formatPayload($payload)
-    {
-        return $payload;
-    }
-
     public function store()
     {
         try {
             DB::beginTransaction();
 
-            $payload = $this->formatPayload(request()->all());
+            $payload = request()->all();
 
             //            $validator = Validator::make($payload, RequiredDocumentRequest::storeRules());
             //
@@ -84,7 +79,7 @@ class BlogController extends Controller
     public function update(Request $request, Blog $blog)
     {
         try {
-            $payload = $this->formatPayload(request()->all());
+            $payload = request()->all();
 
             //            $validator = Validator::make($payload, BlogRequest::updateRules($blog['id']));
             //
@@ -106,13 +101,11 @@ class BlogController extends Controller
     {
         try {
             $blog->delete();
+            return response()->json(['code' => 1, 'message' => 'Blog Deleted Successfully!']);
         } catch (Exception $e) {
             report($e);
             Log::error('Error in delete blog: '.$e->getMessage());
-
-            return $this->errorResponse('Error in Blog Delete');
+            return $this->badRequest(trans('views.generic.server_error'));
         }
-
-        return $this->badRequest(trans('views.generic.server_error'));
     }
 }

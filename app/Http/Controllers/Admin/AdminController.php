@@ -93,7 +93,7 @@ class AdminController extends Controller
 
     public function reservations(Request $request)
     {
-        $reservations = Reservation::with('user', 'location', 'ownLocation')
+        $reservations = Reservation::with('user')
             ->when($request->filled('airport_id'), function ($query) use ($request) {
                 return $query->where('reservations.location.airport_id', $request->airport_id);
             })

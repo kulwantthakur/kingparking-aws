@@ -206,8 +206,7 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
             Mail::to(env('KP_EMAIL'))
                 ->cc($user->email)
                 ->send(new \App\Mail\PaymentFailed($emailData));
-
-            throw new \Exception($chargeResponse);
+            throw new \Exception("The payment has been failed!");
         }
 
         // Mark coupon as applied if used

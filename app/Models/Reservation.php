@@ -9,6 +9,8 @@ class Reservation extends BaseModel
 {
     protected $guarded = [];
 
+    protected $appends = ['location'];
+
     //model status
     public const CONFIRMED = 'confirmed';
 
@@ -21,12 +23,18 @@ class Reservation extends BaseModel
         return $this->belongsTo(User::class);
     }
 
-    public function location()
-    {
-        //return $this->belongsTo(Location::class, 'location_id', 'location_id');
-        $ownerKey = $this->api_location == '1' ? 'location_id' : 'id';
+//    public function location()
+//    {
+//        return $this->belongsTo(Location::class, 'location_id', 'id');
+//    }
 
-        return $this->belongsTo(Location::class, 'location_id', $ownerKey);
+    public function getLocationAttribute()
+    {
+        $location = Location::where('id', $this->location_id)->where('api_location', 0)->first();
+        if (!$location) {
+            return Location::where('location_id', $this->location_id)->first();
+        }
+        return $location;
     }
 
     public function ownLocation()
@@ -37,5 +45,14 @@ class Reservation extends BaseModel
     public function coupon()
     {
         return $this->hasOne(Coupon::class);
+    }
+
+    //Scopes
+    public function scopeFilterByLocationType($query, $apiLocation)
+    {
+        return $query->get()->filter(function($reservation) use ($apiLocation) {
+            $location = $reservation->location;
+            return $location && $location->api_location == $apiLocation;
+        });
     }
 }

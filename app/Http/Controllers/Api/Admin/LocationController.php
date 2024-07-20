@@ -25,7 +25,11 @@ class LocationController extends Controller
             if ($search) {
                 $location->where('name', 'like', '%'.$search.'%')
                     ->orWhere('city', 'like', '%'.$search.'%')
-                    ->orWhere('address', 'like', '%'.$search.'%');
+                    ->orWhere('address', 'like', '%'.$search.'%')
+                    ->orWhereHas('airport', function ($query) use ($search) {
+                        $query->where('name', 'like', '%'.$search.'%')
+                            ->orWhere('city', 'like', '%'.$search.'%');
+                    });
             }
 
             $location->orderBy('api_location');
@@ -40,17 +44,12 @@ class LocationController extends Controller
         }
     }
 
-    public function formatPayload($payload)
-    {
-        return $payload;
-    }
-
     public function store()
     {
         try {
             DB::beginTransaction();
 
-            $payload = $this->formatPayload(request()->all());
+            $payload = request()->all();
 
             //            $validator = Validator::make($payload, RequiredDocumentRequest::storeRules());
             //
@@ -90,7 +89,7 @@ class LocationController extends Controller
     public function update(Request $request, Location $location)
     {
         try {
-            $payload = $this->formatPayload(request()->all());
+            $payload = request()->all();
 
             //            $validator = Validator::make($payload, LocationRequest::updateRules($location['id']));
             //

@@ -74,7 +74,7 @@ class ReservationController extends Controller
 
         $data['locations'] = Location::where('airport_id', $airport->id)
             ->where('cruise', $cruise)
-            ->where('sold_out', 0)
+//            ->where('sold_out', 0)
             ->where('api_location', 0)
             ->get();
 
