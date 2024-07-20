@@ -65,8 +65,7 @@ class AirportController extends Controller
     {
         try {
             $airportArray = $airport->toArray();
-            $airportArray['cruise'] = $airportArray['cruise'] === 1 ? true : false;
-
+            $airportArray['cruise'] = $airportArray['cruise'] === 1;
             return $this->successResponse($airportArray);
         } catch (\Exception $e) {
             report($e);

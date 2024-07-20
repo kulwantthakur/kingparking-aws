@@ -77,7 +77,7 @@ class LocationController extends Controller
         try {
             $location = $location->toArray();
             $location['sold_out'] = $location['sold_out'] == 1;
-
+            $location['airport_id'] = $location['airport_id'] == 0 ? 'Select Airport' : $location['airport_id'];
             return $this->successResponse($location);
         } catch (\Exception $e) {
             Log::error('Error in editing Location. Exception: '.$e->getMessage());
