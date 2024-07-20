@@ -12,7 +12,7 @@ class UserController extends Controller
 {
     public function profile()
     {
-        $data = User::with('reservation', 'reservation.location')
+        $data = User::with('reservation')
             ->where('id', Auth::user()->id)
             ->get();
 
