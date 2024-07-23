@@ -10,6 +10,7 @@ class Constant
             'militello@militellocapital.com',
             'marianosky011@gmail.com',
             'vdarisier@gmail.com',
+            'sanjana147singh@gmail.com'
             //            'lisaegi@yahoo.com'
         ];
 
@@ -17,12 +18,14 @@ class Constant
         [
             '2124700216',
             '9542700314',
+            '7654280802'
         ];
 
     const BLOCKED_NAME =
         [
             'AJ Thompson',
             'Marta Boston',
+            'Sanjana Singh'
         ];
 
     const BLOCKED_EMAIL_DNS =
