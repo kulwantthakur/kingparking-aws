@@ -12,8 +12,13 @@ Route::name('admin.')->prefix('admin')->group(function () {
         return back();
     });
 
-    Route::get('/', 'Admin\AdminController@showLogin');
-    Route::get('login', 'Admin\AdminController@showLogin');
+    Route::get('/', function (){
+        return redirect()->away('https://admin.kingparking.us');
+    });
+
+    Route::get('/login', function (){
+        return redirect()->away('https://admin.kingparking.us');
+    });
 
     Route::middleware(['auth', 'admin'])->group(function () {
         Route::get('dashboard', 'Admin\AdminController@dashboard');
