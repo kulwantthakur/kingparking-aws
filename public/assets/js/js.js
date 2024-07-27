@@ -3,6 +3,7 @@
 * Version: 1.0
 * Description: Javascript file for the theme
 * Date: 20-07-2015
+ * Version ----> v1
 **/
 
 /**********************************************************

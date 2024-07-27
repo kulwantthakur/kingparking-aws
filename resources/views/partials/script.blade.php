@@ -13,7 +13,7 @@
 <script src="{{ asset('assets/plugins/daterangepicker/daterangepicker.js') }}"></script>
 <script src="{{ asset('assets/plugins/supersized.3.1.3.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/sweetalert/sweetalert2.all.min.js') }}"></script>
-<script src="{{ asset('assets/js/js.js') }}"></script>
+<script src="{{ asset('assets/js/js.js') }}?v=1"></script>
 <script src="{{ asset('assets/js/main.js') }}"></script>
 @stack('script')
 <!-- End Scripts -->
