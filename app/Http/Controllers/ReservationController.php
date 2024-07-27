@@ -53,19 +53,22 @@ class ReservationController extends Controller
         $airports = Airport::where('cruise', $cruise)->orderBy('name')->get();
         $airport = Airport::where('id', $airport_id)->first();
 
-        // For date picker to select on load
-        //        $check_in_time = date('H:i', strtotime('+2 hours'));
-        //        $check_out_time = date('H:i', strtotime('+2 hour', strtotime($check_in_time)));
-
         // Get 'check_in' and 'check_out' from the request with defaults if not provided
         $check_in = $request->input('check_in', date('m-d-Y H:i A'));
         $check_out = $request->input('check_out', date('m-d-Y H:i A'));
 
-        [$check_in, $check_in_time] = explode(' ', $check_in, 2);
-        [$check_out, $check_out_time] = explode(' ', $check_out, 2);
+        // Split 'check_in' and 'check_out' into date and time parts
+        $check_in_parts = explode(' ', $check_in, 2);
+        $check_out_parts = explode(' ', $check_out, 2);
 
-        $from = Helpers::getFormatDateTime($check_in, $check_in_time);
-        $to = Helpers::getFormatDateTime($check_out, $check_out_time);
+        $check_in_date = $check_in_parts[0];
+        $check_in_time = $check_in_parts[1] ?? '00:00 AM';
+
+        $check_out_date = $check_out_parts[0];
+        $check_out_time = $check_out_parts[1] ?? '00:00 AM';
+
+        $from = Helpers::getFormatDateTime($check_in_date, $check_in_time);
+        $to = Helpers::getFormatDateTime($check_out_date, $check_out_time);
 
         $data['api_locations'] = [];
         if ($airport->hide_locations == null) {
@@ -74,7 +77,6 @@ class ReservationController extends Controller
 
         $data['locations'] = Location::where('airport_id', $airport->id)
             ->where('cruise', $cruise)
-//            ->where('sold_out', 0)
             ->where('api_location', 0)
             ->get();
 
@@ -85,7 +87,7 @@ class ReservationController extends Controller
 
         if (isset($data->status_code)) {
             Session::flash('msg', ['error', $data->message]);
-            if (! empty($data->errors)) {
+            if (!empty($data->errors)) {
                 return back()->withErrors($data->errors);
             }
             $data = [];
