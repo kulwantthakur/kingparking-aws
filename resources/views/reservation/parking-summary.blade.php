@@ -22,71 +22,6 @@
         <div class="container clear-padding">
             <div class="tab-content">
                 <div id="review-booking" class="tab-pane fade in active">
-
-                    {{--				to show only on mobile devices--}}
-                    <div class="col-md-4 col-sm-4 booking-sidebar hidden-lg hidden-md hidden-sm">
-                        <div class="sidebar-item" style="margin-bottom: 15px;">
-                            <h4><i class="fa fa-bookmark"></i>Price Summary
-                                <a class="pull-right btn btn-sm btn-success" onclick="showModal();">Edit</a>
-                            </h4>
-                            <div class="sidebar-body">
-                                @if($sold_out==1)
-                                    <div class="text-center text-red">
-                                        <p><b style="font-size: 18px;">Sold Out in selected dates</b></p>
-                                    </div>
-                                @endif
-                                <div class="padd-bot-10">Check In
-                                    <span class="pull-right">
-									{{ Helpers::getStringDate($from, 'Y-m-d H:i:s', 'd M Y h:i a') }}
-								</span>
-                                </div>
-                                <div class="padd-bot-10">Check Out
-                                    <span class="pull-right">
-									{{ Helpers::getStringDate($to, 'Y-m-d H:i:s', 'd M Y h:i a') }}
-								</span>
-                                </div>
-                                <div class="padd-bot-10">Days of parking
-                                    <span class="pull-right">
-									{{ $number_of_days }}
-								</span>
-                                </div>
-                                <div class="padd-bot-10">
-                                    Subtotal
-                                    <span class="pull-right">
-									{{ $currency."".$sub_total }}
-								</span>
-                                </div>
-                                <div class="padd-bot-10">
-                                    Service Fee
-                                    <span class="pull-right">
-									{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}
-								</span>
-                                </div>
-
-                                @if(!is_null($location->minimum_booking_days))
-                                    <div class="text text-red">
-                                        <b>Note: Minimum {{ $location->minimum_booking_days }} Booking days</b>
-                                    </div>
-                                @endif
-
-                                <hr>
-                                <div class="padd-bot-10 font-20 text-blue">Due Now
-                                    <span class="pull-right">
-									{{ $currency."".$grand_total }}
-								</span>
-                                </div>
-                                <hr>
-
-                                <div class="total text-blue">Grand Total
-                                    <span class="pull-right">
-									{{ $currency."".$grand_total }}
-								</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-
                     <div class="col-md-8 col-sm-8">
                         <div class="location-box">
                             <h4 class="header-box">Your Selected
@@ -115,6 +50,69 @@
                             </div>
                         </div>
 
+
+                        {{--to show only on mobile devices--}}
+                        <div class="booking-sidebar hidden-lg hidden-md hidden-sm mrg-top-15">
+                            <div class="sidebar-item" style="margin-bottom: 15px;">
+                                <h4><i class="fa fa-bookmark"></i>Price Summary
+                                    <a class="pull-right btn btn-sm btn-success" onclick="showModal();">Edit</a>
+                                </h4>
+                                <div class="sidebar-body">
+                                    @if($sold_out==1)
+                                        <div class="text-center text-red">
+                                            <p><b style="font-size: 18px;">Sold Out in selected dates</b></p>
+                                        </div>
+                                    @endif
+                                    <div class="padd-bot-10">Check In
+                                        <span class="pull-right">
+                                        {{ Helpers::getStringDate($from, 'Y-m-d H:i:s', 'd M Y h:i a') }}
+                                    </span>
+                                    </div>
+                                    <div class="padd-bot-10">Check Out
+                                        <span class="pull-right">
+                                        {{ Helpers::getStringDate($to, 'Y-m-d H:i:s', 'd M Y h:i a') }}
+                                    </span>
+                                    </div>
+                                    <div class="padd-bot-10">Days of parking
+                                        <span class="pull-right">
+                                        {{ $number_of_days }}
+                                    </span>
+                                    </div>
+                                    <div class="padd-bot-10">
+                                        Subtotal
+                                        <span class="pull-right">
+                                        {{ $currency."".$sub_total }}
+                                    </span>
+                                    </div>
+                                    <div class="padd-bot-10">
+                                        Service Fee
+                                        <span class="pull-right">
+                                        {{ $currency . number_format($res['service_fee'] ?? 0, 2) }}
+                                    </span>
+                                    </div>
+
+                                    @if(!is_null($location->minimum_booking_days))
+                                        <div class="text text-red">
+                                            <b>Note: Minimum {{ $location->minimum_booking_days }} Booking days</b>
+                                        </div>
+                                    @endif
+
+                                    <hr>
+                                    <div class="padd-bot-10 font-20 text-blue">Due Now
+                                        <span class="pull-right">
+                                        {{ $currency."".$grand_total }}
+                                    </span>
+                                    </div>
+                                    <hr>
+
+                                    <div class="total text-blue">Grand Total
+                                        <span class="pull-right">
+                                        {{ $currency."".$grand_total }}
+                                    </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
                         <div class="login-box">
                             <h3>

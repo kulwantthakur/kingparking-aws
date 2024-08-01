@@ -45,94 +45,6 @@
         <div class="container clear-padding">
             <div class="tab-content">
                 <div id="review-booking" class="tab-pane fade in active">
-                    {{-- Price summary to only show on mobile devices--}}
-                    <div class="col-md-4 col-sm-4 booking-sidebar hidden-lg hidden-md hidden-sm">
-                        <div class="sidebar-item" style="margin-bottom: 15px;">
-                            <h4>
-                                <i class="fa fa-bookmark"></i>Price Summary
-                                <a class="pull-right btn btn-sm btn-success" onclick="showModal();">Edit</a>
-                            </h4>
-                            <div class="sidebar-body">
-                                @if($sold_out==1)
-                                    <div class="text-center text-red">
-                                        <p><b style="font-size: 18px;">Sold Out in selected dates</b></p>
-                                    </div>
-                                @endif
-                                <div class="padd-bot-10">Check In
-                                    <span class="pull-right">
-										{{ Helpers::getStringDate($res['from'], 'Y-m-d H:i:s', 'd M Y h:i a') }}
-									</span>
-                                </div>
-                                <div class="padd-bot-10">Check Out
-                                    <span class="pull-right">
-										{{ Helpers::getStringDate($res['to'], 'Y-m-d H:i:s', 'd M Y h:i a') }}
-									</span>
-                                </div>
-                                <div class="padd-bot-10">Days of parking
-                                    <span class="pull-right">
-										{{ $res['number_of_days'] }}
-									</span>
-                                </div>
-                                @if(isset($types->cost->warning))
-                                    <div class="text text-red">
-                                        <b>Note: {{ $types->cost->warning }}</b>
-                                    </div>
-                                @endif
-
-                                <hr>
-                                <div class="padd-bot-10">
-                                    {{-- {{ $currency."".$types->price }} <span class="text-blue">x</span> {{ $types->number_of_days }} days --}}
-                                    Subtotal
-                                    <span class="pull-right">
-										{{ $currency."".$types->cost->reservation->sub_total }}
-									</span>
-                                </div>
-                                @foreach($types->cost->reservation->fees as $fee)
-                                    @if($fee->id!=25)
-                                        <div class="padd-bot-10">{{ $fee->name }}
-                                            <span class="pull-right">
-										{{ $currency."".$fee->total }}
-									</span>
-                                        </div>
-                                    @endif
-                                @endforeach
-
-                                <div class="padd-bot-10">Service Fee
-                                    <span class="pull-right">
-										{{ $currency . number_format($res['service_fee'] ?? 0, 2) }}
-									</span>
-                                </div>
-                                @if($types->cost->reservation->tax_total!=0)
-                                    <div class="padd-bot-10">Taxes
-                                        <span class="pull-right">
-										{{ $currency."".$types->cost->reservation->tax_total }}
-									</span>
-                                    </div>
-                                @endif
-                                <hr>
-                                <div class="padd-bot-10">Due at Location
-                                    <span class="pull-right">
-									 {{ $currency."".$types->cost->reservation->due_at_location }}
-									</span>
-                                </div>
-                                <div class="padd-bot-10 font-20 text-blue">Due Now
-                                    <span class="pull-right">
-										{{ $currency."".$res['pay_now'] }}
-									</span>
-                                </div>
-                                <hr>
-
-                                <div class="total text-blue">Grand Total
-                                    <span class="pull-right">
-										{{ $currency."".$res['grand_total'] }}
-									</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-
-
                     <div class="col-md-8 col-sm-8">
                         <div class="location-box">
                             <h4 class="header-box">Your Selected
@@ -212,6 +124,92 @@
                                         </a>
                                     </div>
                                 @endforeach
+                            </div>
+                        </div>
+
+                        {{-- Price summary to only show on mobile devices--}}
+                        <div class="mrg-top-15 booking-sidebar hidden-lg hidden-md hidden-sm">
+                            <div class="sidebar-item" style="margin-bottom: 15px;">
+                                <h4>
+                                    <i class="fa fa-bookmark"></i>Price Summary
+                                    <a class="pull-right btn btn-sm btn-success" onclick="showModal();">Edit</a>
+                                </h4>
+                                <div class="sidebar-body">
+                                    @if($sold_out==1)
+                                        <div class="text-center text-red">
+                                            <p><b style="font-size: 18px;">Sold Out in selected dates</b></p>
+                                        </div>
+                                    @endif
+                                    <div class="padd-bot-10">Check In
+                                        <span class="pull-right">
+                                            {{ Helpers::getStringDate($res['from'], 'Y-m-d H:i:s', 'd M Y h:i a') }}
+                                        </span>
+                                    </div>
+                                    <div class="padd-bot-10">Check Out
+                                        <span class="pull-right">
+                                            {{ Helpers::getStringDate($res['to'], 'Y-m-d H:i:s', 'd M Y h:i a') }}
+                                        </span>
+                                    </div>
+                                    <div class="padd-bot-10">Days of parking
+                                        <span class="pull-right">
+                                            {{ $res['number_of_days'] }}
+                                        </span>
+                                    </div>
+                                    @if(isset($types->cost->warning))
+                                        <div class="text text-red">
+                                            <b>Note: {{ $types->cost->warning }}</b>
+                                        </div>
+                                    @endif
+
+                                    <hr>
+                                    <div class="padd-bot-10">
+                                        {{-- {{ $currency."".$types->price }} <span class="text-blue">x</span> {{ $types->number_of_days }} days --}}
+                                        Subtotal
+                                        <span class="pull-right">
+                                            {{ $currency."".$types->cost->reservation->sub_total }}
+                                        </span>
+                                    </div>
+                                    @foreach($types->cost->reservation->fees as $fee)
+                                        @if($fee->id!=25)
+                                            <div class="padd-bot-10">{{ $fee->name }}
+                                                <span class="pull-right">
+                                            {{ $currency."".$fee->total }}
+                                        </span>
+                                            </div>
+                                        @endif
+                                    @endforeach
+
+                                    <div class="padd-bot-10">Service Fee
+                                        <span class="pull-right">
+                                            {{ $currency . number_format($res['service_fee'] ?? 0, 2) }}
+                                        </span>
+                                    </div>
+                                    @if($types->cost->reservation->tax_total!=0)
+                                        <div class="padd-bot-10">Taxes
+                                            <span class="pull-right">
+                                            {{ $currency."".$types->cost->reservation->tax_total }}
+                                        </span>
+                                        </div>
+                                    @endif
+                                    <hr>
+                                    <div class="padd-bot-10">Due at Location
+                                        <span class="pull-right">
+                                        {{ $currency."".$types->cost->reservation->due_at_location }}
+                                        </span>
+                                    </div>
+                                    <div class="padd-bot-10 font-20 text-blue">Due Now
+                                        <span class="pull-right">
+                                            {{ $currency."".$res['pay_now'] }}
+                                        </span>
+                                    </div>
+                                    <hr>
+
+                                    <div class="total text-blue">Grand Total
+                                        <span class="pull-right">
+                                            {{ $currency."".$res['grand_total'] }}
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
