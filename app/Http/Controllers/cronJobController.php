@@ -128,7 +128,7 @@ class cronJobController extends Controller
                     $photo = $item->photos[0]->filename;
                 }
 
-                $location = Location::where('location_id', $item->id)->first();
+                $location = Location::withTrashed()->where('location_id', $item->id)->first();
                 if (! $location) {
                     Location::create([
                         'location_id' => $item->id,
