@@ -204,7 +204,7 @@ jQuery(document).ready(function($) {
 //check in
 function checkInPicker(check_in, check_out, dateToShow) {
 	$('#'+check_in).daterangepicker({
-			 autoUpdateInput: false,
+			autoUpdateInput: true,
 		    timePicker: true,
 		    minDate:dateToShow,
 		    autoApply: true,
@@ -216,12 +216,20 @@ function checkInPicker(check_in, check_out, dateToShow) {
 	}).on("apply.daterangepicker", function (e, picker) {
         picker.element.val(picker.startDate.format(picker.locale.format));
         checkOutPicker(check_out, picker.startDate.format(picker.locale.format));
-   });
+    });
+
+    // CSS to hide Apply and Cancel buttons
+    $('<style>')
+	.prop('type', 'text/css')
+	.html(`
+		.daterangepicker .drp-buttons { display: none !important; }
+	`)
+	.appendTo('head');
 }
 function checkOutPicker(check_out, dateToShow) {
 	//$('#'+check_out).val('');
 	$('#'+check_out).daterangepicker({
-			 autoUpdateInput: false,
+			autoUpdateInput: true,
 		    timePicker: true,
 		    minDate:dateToShow,
 		    autoApply: true,
