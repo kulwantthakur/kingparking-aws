@@ -42,29 +42,54 @@
                         
         });
         function showModal(id, sold_out, go_to, api){
+            if(sold_out==1){
+                alert('Sold out');
+                return false;
+            }
             if(sold_out==0){
                 $('#location_id').val(id);
                 $('#go_to').val(go_to);
                 $('#api_location').val(api);
-                {{--if(go_to=='detail'){--}}
-                {{--    let from_date=$('#modal_check_in').val()!="" ? $('#modal_check_in').val():'<?= \Carbon\Carbon::now()->addDays(7)->format('m-d-Y') ?>';--}}
-                {{--    let to_date=$('#modal_check_out').val()!="" ? $('#modal_check_out').val():'<?= \Carbon\Carbon::now()->addDays(12)->format('m-d-Y') ?>';--}}
-                {{--    --}}
-                {{--    let from_time=$('#from_time').val()!="" ? $('#from_time').val():'<?= $check_in_time ?>';--}}
-                {{--    let to_time=$('#to_time').val()!="" ? $('#to_time').val():'<?= $check_out_time ?>';--}}
-                {{--    --}}
-                {{--    let check_in=from_date+' '+from_time;--}}
-                {{--    let check_out=to_date+' '+to_time;--}}
+                
+                /* Undo the go_to == detail commented block and removed openModal('dateModal') in else block start */
+                if(go_to=='detail'){
+                    let from_date=$('#modal_check_in').val()!="" ? $('#modal_check_in').val():'<?= \Carbon\Carbon::now()->addDays(7)->format('m-d-Y') ?>';
+                    let to_date=$('#modal_check_out').val()!="" ? $('#modal_check_out').val():'<?= \Carbon\Carbon::now()->addDays(12)->format('m-d-Y') ?>';
+                
+                    let from_time=$('#from_time').val()!="" ? $('#from_time').val():'<?= $check_in_time ?>';
+                    let to_time=$('#to_time').val()!="" ? $('#to_time').val():'<?= $check_out_time ?>';
+                    
+                    let check_in=from_date;
+                    let check_out=to_date;
 
-                {{--    let queryString='location='+$('#location_id').val()+'&check_in='+check_in+'&check_out='+check_out+'&type=parking&go_to='+$('#go_to').val();--}}
-                {{--    let link=base_url+'/reservation/detail?'+queryString;--}}
-                {{--    if(api==0){--}}
-                {{--        link=base_url+'/reservation/parking-detail?'+queryString;--}}
-                {{--    }--}}
-                {{--    window.location.href=link;--}}
-                {{--}else{--}}
-                    openModal('dateModal');
-                // }
+                    let queryString='location='+$('#location_id').val()+'&check_in='+check_in+'&check_out='+check_out+'&type=parking&go_to='+$('#go_to').val();
+                    let link=base_url+'/reservation/detail?'+queryString;
+                        if(api==0){
+                            link=base_url+'/reservation/parking-detail?'+queryString;
+                        }
+                        window.location.href=link;
+                }
+                /* Undo the go_to == detail commented block and removed openModal('dateModal') in else block end */
+
+                /* Added to skip the again modal popup confirmation of datepicker from filtered results start */
+                if(go_to=='summary'){
+                    let from_date=$('#modal_check_in').val()!="" ? $('#modal_check_in').val():'<?= \Carbon\Carbon::now()->addDays(7)->format('m-d-Y') ?>';
+                    let to_date=$('#modal_check_out').val()!="" ? $('#modal_check_out').val():'<?= \Carbon\Carbon::now()->addDays(12)->format('m-d-Y') ?>';
+                    
+                    let from_time=$('#from_time').val()!="" ? $('#from_time').val():'<?= $check_in_time ?>';
+                    let to_time=$('#to_time').val()!="" ? $('#to_time').val():'<?= $check_out_time ?>';
+                    
+                    let check_in=from_date;
+                    let check_out=to_date;   
+                    
+                    let queryString='location='+$('#location_id').val()+'&check_in='+check_in+'&check_out='+check_out+'&type=parking&go_to='+$('#go_to').val();
+                    let link=base_url+'/reservation/detail?'+queryString;
+                    if(api==0){
+                        link=base_url+'/reservation/parking-detail?'+queryString;
+                    }
+                    window.location.href=link;
+                }
+                /* Added to skip the again modal popup confirmation of datepicker from filtered results end */
             }
         }
 
