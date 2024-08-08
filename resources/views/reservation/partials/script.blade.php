@@ -42,10 +42,6 @@
                         
         });
         function showModal(id, sold_out, go_to, api){
-            if(sold_out==1){
-                alert('Sold out');
-                return false;
-            }
             if(sold_out==0){
                 $('#location_id').val(id);
                 $('#go_to').val(go_to);
