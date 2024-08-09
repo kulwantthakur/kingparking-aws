@@ -202,6 +202,14 @@ jQuery(document).ready(function($) {
 ***************************************************************/
 
 document.addEventListener('DOMContentLoaded', function() {
+	
+	// Initialize the time picker
+	flatpickr("#parking_check_in_time, #parking_check_out_time, #cruise_check_in_time, #cruise_check_out_time, #modal_check_in_time", {
+		noCalendar: true,
+		enableTime: true,
+		dateFormat: 'h:i K',
+	});
+
 	// Initialize the date picker
 	flatpickr("#parking_check_in_date, #cruise_check_in_date, #modal_check_in_date", {
 		enableTime: false,
