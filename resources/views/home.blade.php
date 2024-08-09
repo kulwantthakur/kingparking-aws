@@ -6,11 +6,11 @@
 <div style="display: none;"><h1>Affordable, Safe, Secure, & Reliable Airport Parking</h1></div>
 <section>
   <div class="row full-width-search">
-    <div class="container clear-padding" style="min-width: 1268px !important;">
+    <div class="container clear-padding">
       <div class="col-md-12 search-section">
         <h1 style="color: #FFCE45;"><b>Affordable Airport Parking Free Shuttle <br>to the Airport</b></h1>
         <p class="hidden visible-lg visible-md" style="color: white; margin-bottom: 40px;">Find the perfect parking spot for your next trip, Whether you are travelling by air or by sea, King Parking is here to help you. Worry less about your parking during your travels. Always An Available Space, with Lowest Price.</p>
-        <div role="tabpanel">
+        <div role="tabpanel" class="row">
           <!-- BEGIN: CATEGORY TAB -->
           <ul class="nav nav-tabs search-top" role="tablist" id="searchTab">
             <li role="presentation" id="tab-flight" class="active text-center text-tab">

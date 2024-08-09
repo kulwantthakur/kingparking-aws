@@ -208,13 +208,14 @@ document.addEventListener('DOMContentLoaded', function() {
 		noCalendar: true,
 		enableTime: true,
 		dateFormat: 'h:i K',
+		defaultMinute: 0,
 		minuteIncrement: 30,
 	});
 
 	// Initialize the date picker
 	flatpickr("#parking_check_in_date, #cruise_check_in_date, #modal_check_in_date", {
 		enableTime: false,
-		dateFormat: 'Y-m-d',
+		dateFormat: 'm-d-Y',
 		minDate: "today",
 		onChange: function(selectedDates, dateStr, instance) {
 			// Get the selected date
@@ -226,6 +227,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				noCalendar: true,
 				enableTime: true,
 				dateFormat: 'h:i K',
+				defaultMinute: 0,
 				minuteIncrement: 30,
 				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
 			});
@@ -234,7 +236,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 	flatpickr("#parking_check_out_date, #cruise_check_out_date", {
 		enableTime: false,
-		dateFormat: 'Y-m-d',
+		dateFormat: 'm-d-Y',
 		minDate: "today",
 		onChange: function(selectedDates, dateStr, instance) {
 			// Get the selected date
@@ -246,6 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				noCalendar: true,
 				enableTime: true,
 				dateFormat: 'h:i K',
+				defaultMinute: 0,
 				minuteIncrement: 30,
 				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
 			});
