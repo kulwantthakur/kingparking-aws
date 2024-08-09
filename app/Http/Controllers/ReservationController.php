@@ -177,8 +177,8 @@ class ReservationController extends Controller
         // $from = Helpers::formatDateTime($request->check_in);
         // $to = Helpers::formatDateTime($request->check_out);
 
-        $from = Carbon::createFromFormat('Y-m-d h:i A', $request->check_in)->toDateTimeString();
-        $to = Carbon::createFromFormat('Y-m-d h:i A', $request->check_out)->toDateTimeString();
+        $from = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
+        $to = Carbon::createFromFormat('m-d-Y H:i A', $request->check_out)->format('Y-m-d H:i:s');
 
         $res = [];
         $res['location_id'] = $location_id;
