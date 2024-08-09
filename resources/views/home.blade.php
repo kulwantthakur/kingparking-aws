@@ -6,8 +6,8 @@
 <div style="display: none;"><h1>Affordable, Safe, Secure, & Reliable Airport Parking</h1></div>
 <section>
   <div class="row full-width-search">
-    <div class="container clear-padding">
-      <div class="col-md-10 search-section">
+    <div class="container clear-padding" style="min-width: 1268px !important;">
+      <div class="col-md-12 search-section">
         <h1 style="color: #FFCE45;"><b>Affordable Airport Parking Free Shuttle <br>to the Airport</b></h1>
         <p class="hidden visible-lg visible-md" style="color: white; margin-bottom: 40px;">Find the perfect parking spot for your next trip, Whether you are travelling by air or by sea, King Parking is here to help you. Worry less about your parking during your travels. Always An Available Space, with Lowest Price.</p>
         <div role="tabpanel">
@@ -65,7 +65,7 @@
               <form action="{{ url('reservation') }}" method="GET">
                 {{-- <div class="col-md-12 product-search-title">Airport Parking</div> --}}
                 <div class="clearfix"></div>
-                <div class="col-md-3 col-sm-12 search-col-padding">
+                <div class="col-md-2 col-sm-12 search-col-padding">
                   <label>Departing Airport</label>
                   <select name="location" class="selectpicker" data-live-search="true">
                     @foreach($airport as $ap)
@@ -74,21 +74,47 @@
                   </select>
                 </div>
 
-                <div class="col-md-3 col-sm-12 search-col-padding">
-                  <label>Check in</label>
+                <div class="col-md-2 col-sm-12 search-col-padding">
+                  <label>Check In Date</label>
                   <div class="input-group">
-                    <input type="text" required="required" name="check_in" autocomplete="off" class="form-control" id="parking_check_in" placeholder="MM/DD/YYYY">
-                    {{-- <span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span> --}}
+                    <input type="text" required="required" name="check_in_date" autocomplete="off" class="form-control" id="parking_check_in_date" placeholder="MM/DD/YYYY">
+                  </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-12 search-col-padding">
+                  <label>Check In Time</label>
+                  <div class="input-group">
+                    <input type="text" required="required" name="check_in_time" autocomplete="off" class="form-control" id="parking_check_in_time" placeholder="hh:mm A">
+                  </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-12 search-col-padding">
+                  <label>Check Out Date</label>
+                  <div class="input-group">
+                    <input type="text" required="required" name="check_out_date" autocomplete="off" class="form-control" id="parking_check_out_date" placeholder="MM/DD/YYYY">
+                  </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-12 search-col-padding">
+                  <label>Check Out Time</label>
+                  <div class="input-group">
+                    <input type="text" required="required" name="check_out_time" autocomplete="off" class="form-control" id="parking_check_out_time" placeholder="hh:mm A">
                   </div>
                 </div>
 
-                <div class="col-md-3 col-sm-12 search-col-padding">
+                {{-- <div class="col-md-3 col-sm-12 search-col-padding" style="display: none;">
+                  <label>Check in</label>
+                  <div class="input-group">
+                    <input type="text" required="required" name="check_in" autocomplete="off" class="form-control" id="parking_check_in" placeholder="MM/DD/YYYY">
+                  </div>
+                </div>
+
+                <div class="col-md-3 col-sm-12 search-col-padding" style="display: none;">
                   <label>Check out</label>
                   <div class="input-group">
                     <input type="text" required="required" name="check_out" autocomplete="off" class="form-control" id="parking_check_out" placeholder="MM/DD/YYYY">
-                    {{-- <span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span> --}}
                   </div>
-                </div>
+                </div> --}}
 
                 {{-- <div class="col-md-2 col-sm-12 search-col-padding">
                   <label>Spots</label><br>
@@ -117,7 +143,7 @@
               <form action="{{ url('reservation') }}" method="GET">
                 {{-- <div class="col-md-12 product-search-title">Cruise Parking</div> --}}
                 <div class="clearfix"></div>
-                <div class="col-md-3 col-sm-12 search-col-padding">
+                <div class="col-md-2 col-sm-12 search-col-padding">
                   <label>Departing Cruise Port</label>
                   <select name="location" class="selectpicker" data-live-search="true">
                     @foreach($cruise_port as $cp)
@@ -126,19 +152,31 @@
                   </select>
                 </div>
 
-                <div class="col-md-3 col-sm-12 search-col-padding">
-                  <label>Check in</label>
+                <div class="col-md-2 col-sm-12 search-col-padding">
+                  <label>Check In Date</label>
                   <div class="input-group">
-                    <input type="text" required="required" name="check_in" autocomplete="off" class="form-control" id="cruise_check_in" placeholder="MM/DD/YYYY">
-                    {{-- <span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span> --}}
+                    <input type="text" required="required" name="check_in_date" autocomplete="off" class="form-control" id="cruise_check_in_date" placeholder="MM/DD/YYYY">
                   </div>
                 </div>
-
-                <div class="col-md-3 col-sm-12 search-col-padding">
-                  <label>Check out</label>
+                
+                <div class="col-md-2 col-sm-12 search-col-padding">
+                  <label>Check In Time</label>
                   <div class="input-group">
-                    <input type="text" required="required" name="check_out" autocomplete="off" class="form-control" id="cruise_check_out" placeholder="MM/DD/YYYY">
-                    {{-- <span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span> --}}
+                    <input type="text" required="required" name="check_in_time" autocomplete="off" class="form-control" id="cruise_check_in_time" placeholder="hh:mm A">
+                  </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-12 search-col-padding">
+                  <label>Check Out Date</label>
+                  <div class="input-group">
+                    <input type="text" required="required" name="check_out_date" autocomplete="off" class="form-control" id="cruise_check_out_date" placeholder="MM/DD/YYYY">
+                  </div>
+                </div>
+                
+                <div class="col-md-2 col-sm-12 search-col-padding">
+                  <label>Check Out Time</label>
+                  <div class="input-group">
+                    <input type="text" required="required" name="check_out_time" autocomplete="off" class="form-control" id="cruise_check_out_time" placeholder="hh:mm A">
                   </div>
                 </div>
 

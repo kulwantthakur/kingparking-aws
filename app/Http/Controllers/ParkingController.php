@@ -35,8 +35,12 @@ class ParkingController extends Controller
     public function parkingSummary(Request $request)
     {
         Log::info('own location parking summary page Url: '.url()->full());
-        $from = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
-        $to = Carbon::createFromFormat('m-d-Y H:i A', $request->check_out)->format('Y-m-d H:i:s');
+        // $from = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
+        // $to = Carbon::createFromFormat('m-d-Y H:i A', $request->check_out)->format('Y-m-d H:i:s');
+
+        $from = Carbon::createFromFormat('Y-m-d h:i A', $request->check_in)->toDateTimeString();
+        $to = Carbon::createFromFormat('Y-m-d h:i A', $request->check_out)->toDateTimeString();
+
         $daysDifference = Carbon::parse($from)->diffInDays(Carbon::parse($to)) + 1;
         $location = Location::find($request->location);
         $data['from'] = $from;

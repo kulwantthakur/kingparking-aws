@@ -201,6 +201,48 @@ jQuery(document).ready(function($) {
 		BEGIN: VARIOUS DATEPICKER & SPINNER INITIALIZATION
 ***************************************************************/
 
+document.addEventListener('DOMContentLoaded', function() {
+	// Initialize the date picker
+	flatpickr("#parking_check_in_date, #cruise_check_in_date, #modal_check_in_date", {
+		enableTime: false,
+		dateFormat: 'Y-m-d',
+		minDate: "today",
+		onChange: function(selectedDates, dateStr, instance) {
+			// Get the selected date
+			const selectedDate = new Date(dateStr);
+			const today = new Date();
+			
+			// Initialize the time picker with minTime based on the selected date
+			flatpickr("#parking_check_in_time, #cruise_check_in_time, #modal_check_in_time", {
+				noCalendar: true,
+				enableTime: true,
+				dateFormat: 'h:i K',
+				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
+			});
+		}
+	});
+
+	flatpickr("#parking_check_out_date, #cruise_check_out_date", {
+		enableTime: false,
+		dateFormat: 'Y-m-d',
+		minDate: "today",
+		onChange: function(selectedDates, dateStr, instance) {
+			// Get the selected date
+			const selectedDate = new Date(dateStr);
+			const today = new Date();
+			
+			// Initialize the time picker with minTime based on the selected date
+			flatpickr("#parking_check_out_time, #cruise_check_out_time", {
+				noCalendar: true,
+				enableTime: true,
+				dateFormat: 'h:i K',
+				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
+			});
+		}
+	});
+});
+
+
 //check in
 function checkInPicker(check_in, check_out, dateToShow) {
 	$('#'+check_in).daterangepicker({
