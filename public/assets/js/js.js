@@ -208,6 +208,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		noCalendar: true,
 		enableTime: true,
 		dateFormat: 'h:i K',
+		minuteIncrement: 30,
 	});
 
 	// Initialize the date picker
@@ -225,6 +226,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				noCalendar: true,
 				enableTime: true,
 				dateFormat: 'h:i K',
+				minuteIncrement: 30,
 				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
 			});
 		}
@@ -244,6 +246,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				noCalendar: true,
 				enableTime: true,
 				dateFormat: 'h:i K',
+				minuteIncrement: 30,
 				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
 			});
 		}
