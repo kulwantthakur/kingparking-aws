@@ -210,6 +210,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		dateFormat: 'h:i K',
 		defaultMinute: 0,
 		minuteIncrement: 30,
+		disableMobile:true,
 	});
 
 	// Initialize the date picker
@@ -217,6 +218,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		enableTime: false,
 		dateFormat: 'm-d-Y',
 		minDate: "today",
+		disableMobile:true,
 		onChange: function(selectedDates, dateStr, instance) {
 			// Get the selected date
 			const selectedDate = new Date(dateStr);
@@ -229,6 +231,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				dateFormat: 'h:i K',
 				defaultMinute: 0,
 				minuteIncrement: 30,
+				disableMobile:true,
 				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
 			});
 		}
@@ -238,6 +241,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		enableTime: false,
 		dateFormat: 'm-d-Y',
 		minDate: "today",
+		disableMobile:true,
 		onChange: function(selectedDates, dateStr, instance) {
 			// Get the selected date
 			const selectedDate = new Date(dateStr);
@@ -250,6 +254,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				dateFormat: 'h:i K',
 				defaultMinute: 0,
 				minuteIncrement: 30,
+				disableMobile:true,
 				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
 			});
 		}
