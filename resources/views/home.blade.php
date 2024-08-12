@@ -83,9 +83,62 @@
                 
                 <div class="col-md-2 col-sm-12 search-col-padding">
                   <label>Check In Time</label>
-                  <div class="input-group">
-                    <input type="text" required="required" name="check_in_time" autocomplete="off" class="form-control" id="parking_check_in_time" placeholder="hh:mm A">
-                  </div>
+                  {{-- <div class="input-group">
+                    <input type="select" required="required" name="check_in_time" autocomplete="off" class="form-control" id="parking_check_in_time" placeholder="hh:mm A">
+                  </div> --}}
+                    <div class="input-group">
+                        <select name="check_in_time" required id="parking_check_in_time" class="form-control" placeholder="hh:mm A">
+                            <option value="default" disabled>hh:mm A</option>
+                            <option value="12:00 AM" selected>12:00 AM</option>
+                            <option value="12:30 AM">12:30 AM</option>
+                            <option value="1:00 AM">1:00 AM</option>
+                            <option value="1:30 AM">1:30 AM</option>
+                            <option value="2:00 AM">2:00 AM</option>
+                            <option value="2:30 AM">2:30 AM</option>
+                            <option value="3:00 AM">3:00 AM</option>
+                            <option value="3:30 AM">3:30 AM</option>
+                            <option value="4:00 AM">4:00 AM</option>
+                            <option value="4:30 AM">4:30 AM</option>
+                            <option value="5:00 AM">5:00 AM</option>
+                            <option value="5:30 AM">5:30 AM</option>
+                            <option value="6:00 AM">6:00 AM</option>
+                            <option value="6:30 AM">6:30 AM</option>
+                            <option value="7:00 AM">7:00 AM</option>
+                            <option value="7:30 AM">7:30 AM</option>
+                            <option value="8:00 AM">8:00 AM</option>
+                            <option value="8:30 AM">8:30 AM</option>
+                            <option value="9:00 AM">9:00 AM</option>
+                            <option value="9:30 AM">9:30 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="11:30 AM">11:30 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="12:30 PM">12:30 PM</option>
+                            <option value="1:00 PM">1:00 PM</option>
+                            <option value="1:30 PM">1:30 PM</option>
+                            <option value="2:00 PM">2:00 PM</option>
+                            <option value="2:30 PM">2:30 PM</option>
+                            <option value="3:00 PM">3:00 PM</option>
+                            <option value="3:30 PM">3:30 PM</option>
+                            <option value="4:00 PM">4:00 PM</option>
+                            <option value="4:30 PM">4:30 PM</option>
+                            <option value="5:00 PM">5:00 PM</option>
+                            <option value="5:30 PM">5:30 PM</option>
+                            <option value="6:00 PM">6:00 PM</option>
+                            <option value="6:30 PM">6:30 PM</option>
+                            <option value="7:00 PM">7:00 PM</option>
+                            <option value="7:30 PM">7:30 PM</option>
+                            <option value="8:00 PM">8:00 PM</option>
+                            <option value="8:30 PM">8:30 PM</option>
+                            <option value="9:00 PM">9:00 PM</option>
+                            <option value="9:30 PM">9:30 PM</option>
+                            <option value="10:00 PM">10:00 PM</option>
+                            <option value="10:30 PM">10:30 PM</option>
+                            <option value="11:00 PM">11:00 PM</option>
+                            <option value="11:30 PM">11:30 PM</option>
+                        </select>
+                    </div>
                 </div>
                 
                 <div class="col-md-2 col-sm-12 search-col-padding">
@@ -97,9 +150,62 @@
                 
                 <div class="col-md-2 col-sm-12 search-col-padding">
                   <label>Check Out Time</label>
-                  <div class="input-group">
+                  {{-- <div class="input-group">
                     <input type="text" required="required" name="check_out_time" autocomplete="off" class="form-control" id="parking_check_out_time" placeholder="hh:mm A">
-                  </div>
+                  </div> --}}
+                    <div class="input-group">
+                        <select name="check_out_time" required id="parking_check_out_time" class="form-control" placeholder="hh:mm A">
+                            <option value="default" disabled>hh:mm A</option>
+                            <option value="12:00 AM" selected>12:00 AM</option>
+                            <option value="12:30 AM">12:30 AM</option>
+                            <option value="1:00 AM">1:00 AM</option>
+                            <option value="1:30 AM">1:30 AM</option>
+                            <option value="2:00 AM">2:00 AM</option>
+                            <option value="2:30 AM">2:30 AM</option>
+                            <option value="3:00 AM">3:00 AM</option>
+                            <option value="3:30 AM">3:30 AM</option>
+                            <option value="4:00 AM">4:00 AM</option>
+                            <option value="4:30 AM">4:30 AM</option>
+                            <option value="5:00 AM">5:00 AM</option>
+                            <option value="5:30 AM">5:30 AM</option>
+                            <option value="6:00 AM">6:00 AM</option>
+                            <option value="6:30 AM">6:30 AM</option>
+                            <option value="7:00 AM">7:00 AM</option>
+                            <option value="7:30 AM">7:30 AM</option>
+                            <option value="8:00 AM">8:00 AM</option>
+                            <option value="8:30 AM">8:30 AM</option>
+                            <option value="9:00 AM">9:00 AM</option>
+                            <option value="9:30 AM">9:30 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="11:30 AM">11:30 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="12:30 PM">12:30 PM</option>
+                            <option value="1:00 PM">1:00 PM</option>
+                            <option value="1:30 PM">1:30 PM</option>
+                            <option value="2:00 PM">2:00 PM</option>
+                            <option value="2:30 PM">2:30 PM</option>
+                            <option value="3:00 PM">3:00 PM</option>
+                            <option value="3:30 PM">3:30 PM</option>
+                            <option value="4:00 PM">4:00 PM</option>
+                            <option value="4:30 PM">4:30 PM</option>
+                            <option value="5:00 PM">5:00 PM</option>
+                            <option value="5:30 PM">5:30 PM</option>
+                            <option value="6:00 PM">6:00 PM</option>
+                            <option value="6:30 PM">6:30 PM</option>
+                            <option value="7:00 PM">7:00 PM</option>
+                            <option value="7:30 PM">7:30 PM</option>
+                            <option value="8:00 PM">8:00 PM</option>
+                            <option value="8:30 PM">8:30 PM</option>
+                            <option value="9:00 PM">9:00 PM</option>
+                            <option value="9:30 PM">9:30 PM</option>
+                            <option value="10:00 PM">10:00 PM</option>
+                            <option value="10:30 PM">10:30 PM</option>
+                            <option value="11:00 PM">11:00 PM</option>
+                            <option value="11:30 PM">11:30 PM</option>
+                        </select>
+                    </div>
                 </div>
 
                 {{-- <div class="col-md-3 col-sm-12 search-col-padding" style="display: none;">
@@ -698,6 +804,11 @@
 
 @endsection
 @push('script')
+{{-- <script  type="text/javascript">
+  document.querySelector('input[name="check_in_time"]').addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+});
+</script> --}}
 <script type="text/javascript">  
   /* SLIDER SETTINGS */
   jQuery(function($){

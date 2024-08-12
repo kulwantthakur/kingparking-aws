@@ -204,14 +204,14 @@ jQuery(document).ready(function($) {
 document.addEventListener('DOMContentLoaded', function() {
 	
 	// Initialize the time picker
-	flatpickr("#parking_check_in_time, #parking_check_out_time, #cruise_check_in_time, #cruise_check_out_time, #modal_check_in_time", {
-		noCalendar: true,
-		enableTime: true,
-		dateFormat: 'h:i K',
-		defaultMinute: 0,
-		minuteIncrement: 30,
-		disableMobile:true,
-	});
+	// flatpickr("#parking_check_in_time, #parking_check_out_time, #cruise_check_in_time, #cruise_check_out_time, #modal_check_in_time", {
+	// 	noCalendar: true,
+	// 	enableTime: true,
+	// 	dateFormat: 'h:i K',
+	// 	defaultMinute: 0,
+	// 	minuteIncrement: 30,
+	// 	disableMobile:true,
+	// });
 
 	// Initialize the date picker
 	flatpickr("#parking_check_in_date, #cruise_check_in_date, #modal_check_in_date", {
@@ -225,15 +225,15 @@ document.addEventListener('DOMContentLoaded', function() {
 			const today = new Date();
 			
 			// Initialize the time picker with minTime based on the selected date
-			flatpickr("#parking_check_in_time, #cruise_check_in_time, #modal_check_in_time", {
-				noCalendar: true,
-				enableTime: true,
-				dateFormat: 'h:i K',
-				defaultMinute: 0,
-				minuteIncrement: 30,
-				disableMobile:true,
-				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
-			});
+			// flatpickr("#parking_check_in_time, #cruise_check_in_time, #modal_check_in_time", {
+			// 	noCalendar: true,
+			// 	enableTime: true,
+			// 	dateFormat: 'h:i K',
+			// 	defaultMinute: 0,
+			// 	minuteIncrement: 30,
+			// 	disableMobile:true,
+			// 	minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
+			// });
 		}
 	});
 
@@ -248,15 +248,15 @@ document.addEventListener('DOMContentLoaded', function() {
 			const today = new Date();
 			
 			// Initialize the time picker with minTime based on the selected date
-			flatpickr("#parking_check_out_time, #cruise_check_out_time", {
-				noCalendar: true,
-				enableTime: true,
-				dateFormat: 'h:i K',
-				defaultMinute: 0,
-				minuteIncrement: 30,
-				disableMobile:true,
-				minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
-			});
+			// flatpickr("#parking_check_out_time, #cruise_check_out_time", {
+			// 	noCalendar: true,
+			// 	enableTime: true,
+			// 	dateFormat: 'h:i K',
+			// 	defaultMinute: 0,
+			// 	minuteIncrement: 30,
+			// 	disableMobile:true,
+			// 	minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
+			// });
 		}
 	});
 });
