@@ -78,7 +78,7 @@
 						<option value="11:00 AM" {{ old('check_in_time', Request::query('check_in_time')) == '11:00 AM' ? 'selected' : '' }}>11:00 AM</option>
 						<option value="11:30 AM" {{ old('check_in_time', Request::query('check_in_time')) == '11:30 AM' ? 'selected' : '' }}>11:30 AM</option>
 						<option value="12:00 PM" {{ old('check_in_time', Request::query('check_in_time')) == '12:00 PM' ? 'selected' : '' }}>12:00 PM</option>
-						<option value="12:30 PM" {{ old('check_in_time', Request::query('check_in_time')) == '12:00 PM' ? 'selected' : '' }}>12:30 PM</option>
+						<option value="12:30 PM" {{ old('check_in_time', Request::query('check_in_time')) == '12:30 PM' ? 'selected' : '' }}>12:30 PM</option>
 						<option value="1:00 PM" {{ old('check_in_time', Request::query('check_in_time')) == '1:00 PM' ? 'selected' : '' }}>1:00 PM</option>
 						<option value="1:30 PM" {{ old('check_in_time', Request::query('check_in_time')) == '1:30 PM' ? 'selected' : '' }}>1:30 PM</option>
 						<option value="2:00 PM" {{ old('check_in_time', Request::query('check_in_time')) == '2:00 PM' ? 'selected' : '' }}>2:00 PM</option>
