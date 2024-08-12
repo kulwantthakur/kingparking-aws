@@ -8,7 +8,7 @@
   <div class="row full-width-search">
     <div class="container clear-padding">
       <div class="col-md-10 search-section">
-        <h1 style="color: #FFCE45;"><b>Affordable Airport Parking Free Shuttle <br>to the Airport</b></h1>
+        <h2 style="color: #FFCE45;"><b>Affordable Airport Parking Free Shuttle <br>to the Airport</b></h2>
         <p class="hidden visible-lg visible-md" style="color: white; margin-bottom: 40px;">Find the perfect parking spot for your next trip, Whether you are travelling by air or by sea, King Parking is here to help you. Worry less about your parking during your travels. Always An Available Space, with Lowest Price.</p>
         <div role="tabpanel">
           <!-- BEGIN: CATEGORY TAB -->
@@ -439,15 +439,15 @@
 </section>
 <!-- END: Top Airports -->
 
-<div class="text-center embed-youtube" style="background-color: white;">
-  {{-- <video width="100%" height="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+<!-- <div class="text-center embed-youtube" style="background-color: white;">
+  <video width="100%" height="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
   controls="controls" preload="metadata" style="max-height: 500px; max-width: 800px;">
   <source src="https://youtu.be/0nSKd5srELM" type="video/mp4">
     Your browser does not support the video tag.
-  </video> --}}
+  </video>
   
-{{-- <iframe style="max-height: 500px; max-width: 800px;" width="853" height="480" src="https://www.youtube.com/embed/0nSKd5srELM" title="Airport Parking" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> --}}
-</div>
+<iframe style="max-height: 500px; max-width: 800px;" width="853" height="480" src="https://www.youtube.com/embed/0nSKd5srELM" title="Airport Parking" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div> -->
 
 <!-- BEGIN: HOW IT WORK -->
 <section id="how-it-work">
