@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	// });
 
 	// Initialize the date picker
-	flatpickr("#parking_check_in_date, #cruise_check_in_date, #modal_check_in_date", {
+	flatpickr("#parking_check_in_date, #cruise_check_in_date, #check_in_date", {
 		enableTime: false,
 		dateFormat: 'm-d-Y',
 		minDate: "today",
@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		}
 	});
 
-	flatpickr("#parking_check_out_date, #cruise_check_out_date", {
+	flatpickr("#parking_check_out_date, #cruise_check_out_date, #check_out_date", {
 		enableTime: false,
 		dateFormat: 'm-d-Y',
 		minDate: "today",
