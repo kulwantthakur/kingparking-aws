@@ -5,7 +5,7 @@
 		<input type="hidden" name="go_to" id="go_to">
 		<input type="hidden" name="api_location" id="api_location">
 		<form method="GET" action="{{ url('reservation') }}">
-			<div class="col-md-2 col-sm-6 col-xs-6">
+			<div class="col-md-2 col-sm-12 col-xs-12">
 				<div class="form-gp">
 					<label>Departure Airport</label>
 					<select name="location" class="selectpicker" data-live-search="true">
@@ -46,10 +46,6 @@
 			  
 			  <div class="col-md-2 col-sm-6 col-xs-6">
 				<label>Check In Time</label>
-				{{-- <div class="input-group">
-				  <input type="text" required="required" name="check_in_time" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_in_time')) }}" class="form-control" id="parking_check_in_time" placeholder="hh:mm A">
-				  <span class="input-group-addon"><i class="fa fa-clock-o fa-fw"></i></span>
-				</div> --}}
 				<div class="input-group">
 					<select name="check_in_time" required id="parking_check_in_time" class="form-control" placeholder="hh:mm A">
 						<option value="default" disabled>hh:mm A</option>
@@ -116,10 +112,6 @@
 			  
 			  <div class="col-md-2 col-sm-6 col-xs-6">
 				<label>Check Out Time</label>
-				{{-- <div class="input-group">
-				  <input type="text" required="required" name="check_out_time" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_out_time')) }}" class="form-control" id="parking_check_out_time" placeholder="hh:mm A">
-				  <span class="input-group-addon"><i class="fa fa-clock-o fa-fw"></i></span>
-				</div> --}}
 				<div class="input-group">
 					<select name="check_out_time" required id="parking_check_out_time" class="form-control" placeholder="hh:mm A">
 						<option value="default" disabled>hh:mm A</option>
@@ -211,7 +203,7 @@
 			<input type="hidden" name="cruise" value="{{ $airport->cruise }}">
 			<input type="hidden" name="type" id="type" value="{{ Request::get('type')==""? "parking" : Request::get('type') }}">
 			
-			<div class="col-md-1 col-sm-6 col-xs-6">
+			<div class="col-md-2 col-sm-12 col-xs-12">
 				<div class="form-gp">
 					<button type="submit" id="modifySearch" class="modify-search-button btn transition-effect">SEARCH</button>
 				</div>

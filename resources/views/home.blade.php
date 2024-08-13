@@ -8,9 +8,9 @@
   <div class="row full-width-search">
     <div class="container clear-padding">
       <div class="col-md-12 search-section">
-        <h1 style="color: #FFCE45;"><b>Affordable Airport Parking Free Shuttle <br>to the Airport</b></h1>
+        <h1 style="color: #FFCE45; font-size:25px"><b>Affordable Airport Parking Free Shuttle to the Airport</b></h1>
         <p class="hidden visible-lg visible-md" style="color: white; margin-bottom: 40px;">Find the perfect parking spot for your next trip, Whether you are travelling by air or by sea, King Parking is here to help you. Worry less about your parking during your travels. Always An Available Space, with Lowest Price.</p>
-        <div role="tabpanel" class="row">
+        <div role="tabpanel" class="row" style="padding-top: 10px">
           <!-- BEGIN: CATEGORY TAB -->
           <ul class="nav nav-tabs search-top" role="tablist" id="searchTab">
             <li role="presentation" id="tab-flight" class="active text-center text-tab">
@@ -74,18 +74,15 @@
                   </select>
                 </div>
 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding">
                   <label>Check In Date</label>
                   <div class="input-group">
                     <input type="text" required="required" name="check_in_date" autocomplete="off" class="form-control" id="parking_check_in_date" placeholder="MM/DD/YYYY">
                   </div>
                 </div>
                 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding">
                   <label>Check In Time</label>
-                  {{-- <div class="input-group">
-                    <input type="select" required="required" name="check_in_time" autocomplete="off" class="form-control" id="parking_check_in_time" placeholder="hh:mm A">
-                  </div> --}}
                     <div class="input-group">
                         <select name="check_in_time" required id="parking_check_in_time" class="form-control" placeholder="hh:mm A">
                             <option value="default" disabled>hh:mm A</option>
@@ -141,18 +138,15 @@
                     </div>
                 </div>
                 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding">
                   <label>Check Out Date</label>
                   <div class="input-group">
                     <input type="text" required="required" name="check_out_date" autocomplete="off" class="form-control" id="parking_check_out_date" placeholder="MM/DD/YYYY">
                   </div>
                 </div>
                 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding">
                   <label>Check Out Time</label>
-                  {{-- <div class="input-group">
-                    <input type="text" required="required" name="check_out_time" autocomplete="off" class="form-control" id="parking_check_out_time" placeholder="hh:mm A">
-                  </div> --}}
                     <div class="input-group">
                         <select name="check_out_time" required id="parking_check_out_time" class="form-control" placeholder="hh:mm A">
                             <option value="default" disabled>hh:mm A</option>
@@ -236,8 +230,10 @@
                 <input type="hidden" name="cruise" value="0">
                 <input type="hidden" name="type" value="parking">
                 
-                <div class="col-md-2 col-sm-12">
-                  <button type="submit" class="search-button btn transition-effect">Find Parking</button>
+                <div class="col-xs-12 col-md-2 col-sm-12">
+                    <div class="input-group">
+                        <button type="submit" class="search-button btn transition-effect">Find Parking</button>
+                    </div>
                 </div>
                 <div class="clearfix"></div>
               </form>
@@ -258,32 +254,132 @@
                   </select>
                 </div>
 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding">
                   <label>Check In Date</label>
                   <div class="input-group">
                     <input type="text" required="required" name="check_in_date" autocomplete="off" class="form-control" id="cruise_check_in_date" placeholder="MM/DD/YYYY">
                   </div>
                 </div>
                 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding">
                   <label>Check In Time</label>
-                  <div class="input-group">
-                    <input type="text" required="required" name="check_in_time" autocomplete="off" class="form-control" id="cruise_check_in_time" placeholder="hh:mm A">
-                  </div>
+                    <div class="input-group">
+                        <select name="check_in_time" required id="cruise_check_in_time" class="form-control" placeholder="hh:mm A">
+                            <option value="default" disabled>hh:mm A</option>
+                            <option value="12:00 AM" selected>12:00 AM</option>
+                            <option value="12:30 AM">12:30 AM</option>
+                            <option value="1:00 AM">1:00 AM</option>
+                            <option value="1:30 AM">1:30 AM</option>
+                            <option value="2:00 AM">2:00 AM</option>
+                            <option value="2:30 AM">2:30 AM</option>
+                            <option value="3:00 AM">3:00 AM</option>
+                            <option value="3:30 AM">3:30 AM</option>
+                            <option value="4:00 AM">4:00 AM</option>
+                            <option value="4:30 AM">4:30 AM</option>
+                            <option value="5:00 AM">5:00 AM</option>
+                            <option value="5:30 AM">5:30 AM</option>
+                            <option value="6:00 AM">6:00 AM</option>
+                            <option value="6:30 AM">6:30 AM</option>
+                            <option value="7:00 AM">7:00 AM</option>
+                            <option value="7:30 AM">7:30 AM</option>
+                            <option value="8:00 AM">8:00 AM</option>
+                            <option value="8:30 AM">8:30 AM</option>
+                            <option value="9:00 AM">9:00 AM</option>
+                            <option value="9:30 AM">9:30 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="11:30 AM">11:30 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="12:30 PM">12:30 PM</option>
+                            <option value="1:00 PM">1:00 PM</option>
+                            <option value="1:30 PM">1:30 PM</option>
+                            <option value="2:00 PM">2:00 PM</option>
+                            <option value="2:30 PM">2:30 PM</option>
+                            <option value="3:00 PM">3:00 PM</option>
+                            <option value="3:30 PM">3:30 PM</option>
+                            <option value="4:00 PM">4:00 PM</option>
+                            <option value="4:30 PM">4:30 PM</option>
+                            <option value="5:00 PM">5:00 PM</option>
+                            <option value="5:30 PM">5:30 PM</option>
+                            <option value="6:00 PM">6:00 PM</option>
+                            <option value="6:30 PM">6:30 PM</option>
+                            <option value="7:00 PM">7:00 PM</option>
+                            <option value="7:30 PM">7:30 PM</option>
+                            <option value="8:00 PM">8:00 PM</option>
+                            <option value="8:30 PM">8:30 PM</option>
+                            <option value="9:00 PM">9:00 PM</option>
+                            <option value="9:30 PM">9:30 PM</option>
+                            <option value="10:00 PM">10:00 PM</option>
+                            <option value="10:30 PM">10:30 PM</option>
+                            <option value="11:00 PM">11:00 PM</option>
+                            <option value="11:30 PM">11:30 PM</option>
+                        </select>
+                    </div>
                 </div>
                 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding">
                   <label>Check Out Date</label>
                   <div class="input-group">
                     <input type="text" required="required" name="check_out_date" autocomplete="off" class="form-control" id="cruise_check_out_date" placeholder="MM/DD/YYYY">
                   </div>
                 </div>
                 
-                <div class="col-md-2 col-sm-12 search-col-padding">
+                <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding">
                   <label>Check Out Time</label>
                   <div class="input-group">
-                    <input type="text" required="required" name="check_out_time" autocomplete="off" class="form-control" id="cruise_check_out_time" placeholder="hh:mm A">
-                  </div>
+                        <select name="check_out_time" required id="cruise_check_out_time" class="form-control" placeholder="hh:mm A">
+                            <option value="default" disabled>hh:mm A</option>
+                            <option value="12:00 AM" selected>12:00 AM</option>
+                            <option value="12:30 AM">12:30 AM</option>
+                            <option value="1:00 AM">1:00 AM</option>
+                            <option value="1:30 AM">1:30 AM</option>
+                            <option value="2:00 AM">2:00 AM</option>
+                            <option value="2:30 AM">2:30 AM</option>
+                            <option value="3:00 AM">3:00 AM</option>
+                            <option value="3:30 AM">3:30 AM</option>
+                            <option value="4:00 AM">4:00 AM</option>
+                            <option value="4:30 AM">4:30 AM</option>
+                            <option value="5:00 AM">5:00 AM</option>
+                            <option value="5:30 AM">5:30 AM</option>
+                            <option value="6:00 AM">6:00 AM</option>
+                            <option value="6:30 AM">6:30 AM</option>
+                            <option value="7:00 AM">7:00 AM</option>
+                            <option value="7:30 AM">7:30 AM</option>
+                            <option value="8:00 AM">8:00 AM</option>
+                            <option value="8:30 AM">8:30 AM</option>
+                            <option value="9:00 AM">9:00 AM</option>
+                            <option value="9:30 AM">9:30 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="11:30 AM">11:30 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="12:30 PM">12:30 PM</option>
+                            <option value="1:00 PM">1:00 PM</option>
+                            <option value="1:30 PM">1:30 PM</option>
+                            <option value="2:00 PM">2:00 PM</option>
+                            <option value="2:30 PM">2:30 PM</option>
+                            <option value="3:00 PM">3:00 PM</option>
+                            <option value="3:30 PM">3:30 PM</option>
+                            <option value="4:00 PM">4:00 PM</option>
+                            <option value="4:30 PM">4:30 PM</option>
+                            <option value="5:00 PM">5:00 PM</option>
+                            <option value="5:30 PM">5:30 PM</option>
+                            <option value="6:00 PM">6:00 PM</option>
+                            <option value="6:30 PM">6:30 PM</option>
+                            <option value="7:00 PM">7:00 PM</option>
+                            <option value="7:30 PM">7:30 PM</option>
+                            <option value="8:00 PM">8:00 PM</option>
+                            <option value="8:30 PM">8:30 PM</option>
+                            <option value="9:00 PM">9:00 PM</option>
+                            <option value="9:30 PM">9:30 PM</option>
+                            <option value="10:00 PM">10:00 PM</option>
+                            <option value="10:30 PM">10:30 PM</option>
+                            <option value="11:00 PM">11:00 PM</option>
+                            <option value="11:30 PM">11:30 PM</option>
+                        </select>
+                    </div>
                 </div>
 
                 {{-- <div class="col-md-2 col-sm-3 search-col-padding">
@@ -300,7 +396,7 @@
                 <input type="hidden" name="cruise" value="1">
                 <input type="hidden" name="type" value="parking">
                 
-                <div class="col-md-2">
+                <div class="col-xs-12 col-md-2 col-sm-12">
                   <button type="submit" class="search-button btn transition-effect">Find Parking</button>
                 </div>
                 <div class="clearfix"></div>
