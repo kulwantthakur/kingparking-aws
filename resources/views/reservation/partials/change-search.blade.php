@@ -36,7 +36,7 @@
 				</div>
 			</div> --}}
 
-			<div class="col-md-2 col-sm-6 col-xs-6">
+			<div class="col-md-2 col-sm-6 col-xs-6 sm-pa-right">
 				<label>Check In Date</label>
 				<div class="input-group">
 					<input type="text" required="required" name="check_in_date" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_in_date')) }}" class="form-control" id="parking_check_in_date" placeholder="MM/DD/YYYY">
@@ -44,7 +44,7 @@
 				</div>
 			</div>
 			  
-			  <div class="col-md-2 col-sm-6 col-xs-6">
+			  <div class="col-md-2 col-sm-6 col-xs-6 sm-pa-left">
 				<label>Check In Time</label>
 				<div class="input-group">
 					<select name="check_in_time" required id="parking_check_in_time" class="form-control" placeholder="hh:mm A">
@@ -102,7 +102,7 @@
 				</div>
 			  </div>
 			  
-			  <div class="col-md-2 col-sm-6 col-xs-6">
+			  <div class="col-md-2 col-sm-6 col-xs-6 sm-pa-right">
 				<label>Check Out Date</label>
 				<div class="input-group">
 				  <input type="text" required="required" name="check_out_date" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_out_date')) }}" class="form-control" id="parking_check_out_date" placeholder="MM/DD/YYYY">
@@ -110,7 +110,7 @@
 				</div>
 			  </div>
 			  
-			  <div class="col-md-2 col-sm-6 col-xs-6">
+			  <div class="col-md-2 col-sm-6 col-xs-6 sm-pa-left">
 				<label>Check Out Time</label>
 				<div class="input-group">
 					<select name="check_out_time" required id="parking_check_out_time" class="form-control" placeholder="hh:mm A">

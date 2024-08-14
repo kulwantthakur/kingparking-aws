@@ -1127,7 +1127,7 @@ h5 {
 }
 .vertical-search,
 .full-width-search {
-	padding: 20px 0px 100px 0px; 
+	padding: 0px 0px 100px 0px; 
 }
 .tran-search-box .tab-content {
 	background: rgba(10, 49, 82, 0.5);
@@ -7585,4 +7585,17 @@ h5 {
 	font-size: 18px;
     font-weight: bold;
     padding-left: 4px;
+}
+
+@media (max-width: 355px) {
+	.search-section .form-control {
+		font-size: 14px;
+	}
+	.sm-pa-right {
+		padding-right: 5px;
+	}
+
+	.sm-pa-left {
+		padding-left: 5px;
+	}
 }
