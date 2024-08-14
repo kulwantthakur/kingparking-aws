@@ -2,13 +2,22 @@
 
 @section('content')
 
+<style>
+  /* add media for mobile screen */
+  @media only screen and (max-width: 800px) {
+    .main-heading{
+      font-size: 16px !important;
+    }
+  }
+</style>
+
 <!-- BEGIN: SEARCH SECTION -->
 <div style="display: none;"><h1>Affordable, Safe, Secure, & Reliable Airport Parking</h1></div>
 <section>
   <div class="row full-width-search">
     <div class="container clear-padding">
-      <div class="col-md-12 search-section">
-        <h1 style="color: #FFCE45; font-size:25px"><b>Affordable Airport Parking Free Shuttle to the Airport</b></h1>
+      <div class="col-md-10 search-section">
+        <h1 style="color: #FFCE45;" class="main-heading"><b>Affordable Airport Parking - Free shuttle</b></h1>
         <p class="hidden visible-lg visible-md" style="color: white; margin-bottom: 40px;">Find the perfect parking spot for your next trip, Whether you are travelling by air or by sea, King Parking is here to help you. Worry less about your parking during your travels. Always An Available Space, with Lowest Price.</p>
         <div role="tabpanel" class="row" style="padding-top: 10px">
           <!-- BEGIN: CATEGORY TAB -->
@@ -679,15 +688,15 @@
 </section>
 <!-- END: Top Airports -->
 
-<div class="text-center embed-youtube" style="background-color: white;">
-  {{-- <video width="100%" height="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+<!-- <div class="text-center embed-youtube" style="background-color: white;">
+  <video width="100%" height="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
   controls="controls" preload="metadata" style="max-height: 500px; max-width: 800px;">
   <source src="https://youtu.be/0nSKd5srELM" type="video/mp4">
     Your browser does not support the video tag.
-  </video> --}}
+  </video>
   
-{{-- <iframe style="max-height: 500px; max-width: 800px;" width="853" height="480" src="https://www.youtube.com/embed/0nSKd5srELM" title="Airport Parking" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> --}}
-</div>
+<iframe style="max-height: 500px; max-width: 800px;" width="853" height="480" src="https://www.youtube.com/embed/0nSKd5srELM" title="Airport Parking" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div> -->
 
 <!-- BEGIN: HOW IT WORK -->
 <section id="how-it-work">
