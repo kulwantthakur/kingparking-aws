@@ -9,8 +9,8 @@ if(isset($data['api']->status_code)){
 }else{
 	$dates=$data['api']->history[0]->dates[0];
 }
-$from_time = $dates->from_date ? \Carbon\Carbon::parse($dates->from_date)->format('H:i') : '';
-$to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('H:i') : '';
+$from_time = $dates->from_date ? \Carbon\Carbon::parse($dates->from_date)->format('h:i A') : '';
+$to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i A') : '';
 @endphp
 <div class="row user-profile">
 	<div class="container">
