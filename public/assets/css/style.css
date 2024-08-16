@@ -829,7 +829,7 @@ h5 {
 .search-section .tab-content {
 	color: #07253F;
 	background: #fff;
-	padding: 22px 5px;
+	padding: 22px 0;
 	border-top-right-radius: 7px;
     border-bottom-right-radius: 7px;
     border-bottom-left-radius: 7px;
