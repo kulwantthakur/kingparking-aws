@@ -18,7 +18,7 @@
         </div>
     </div>
 
-    <div class="row booking-detail">
+    <div class="row booking-detail padd-top-10">
         <div class="container clear-padding">
             <div class="tab-content">
                 <div id="review-booking" class="tab-pane fade in active">
@@ -29,7 +29,7 @@
                             <div class="booking-summary-v2">
                                 <div class="col-md-3 col-sm-6 clear-padding">
                                     @if($location->image)
-                                        <img src="{{ asset('assets/images/location')."/".$location->image }}"
+                                        <img style="max-height: 100px" src="{{ asset('assets/images/location')."/".$location->image }}"
                                              alt="cruise">
                                     @endif
                                 </div>
@@ -96,9 +96,8 @@
                                             <b>Note: Minimum {{ $location->minimum_booking_days }} Booking days</b>
                                         </div>
                                     @endif
-
-                                    <hr>
-                                    <div class="padd-bot-10 font-20 text-blue">Due Now
+                                    
+                                    <div class="font-20 text-blue">Due Now
                                         <span class="pull-right">
                                         {{ $currency."".$grand_total }}
                                     </span>

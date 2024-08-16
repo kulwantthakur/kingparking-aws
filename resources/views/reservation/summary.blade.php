@@ -41,7 +41,7 @@
         </div>
     </div>
 
-    <div class="row booking-detail">
+    <div class="row booking-detail padd-top-10">
         <div class="container clear-padding">
             <div class="tab-content">
                 <div id="review-booking" class="tab-pane fade in active">
@@ -52,7 +52,7 @@
                             <div class="booking-summary-v2">
                                 <div class="col-md-3 col-sm-6 clear-padding">
                                     @if($location->photos)
-                                        <img src="{{ $location->photos[0]->filename }}" alt="cruise">
+                                        <img style="max-height: 100px" src="{{ $location->photos[0]->filename }}" alt="cruise">
                                     @endif
                                 </div>
                                 <div class="col-md-7 col-sm-6">
@@ -191,13 +191,13 @@
                                         </span>
                                         </div>
                                     @endif
-                                    <hr>
+
                                     <div class="padd-bot-10">Due at Location
                                         <span class="pull-right">
                                         {{ $currency."".$types->cost->reservation->due_at_location }}
                                         </span>
                                     </div>
-                                    <div class="padd-bot-10 font-20 text-blue">Due Now
+                                    <div class="font-20 text-blue">Due Now
                                         <span class="pull-right">
                                             {{ $currency."".$res['pay_now'] }}
                                         </span>
