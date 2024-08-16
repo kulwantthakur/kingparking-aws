@@ -33,7 +33,7 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('H:i
 							<input type="hidden" name="id" value="{{ $data['api']->reservation_number }}">
 							<div>
 								<label>Check in date</label>
-								<input type="text" required="required" id="check_in" name="check_in" autocomplete="off" value="{{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s", "m-d-Y H:i:s")  }}" class="form-control check_in_update" placeholder="DD/MM/YYYY">
+								<input type="text" required="required" id="check_in_date" name="check_in" autocomplete="off" value="{{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control" placeholder="DD/MM/YYYY">
 							</div>
 							<div>
 								<label>Check in time</label>
@@ -91,7 +91,7 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('H:i
 							</div>
 							<div>
 								<label>Check out date</label>
-								<input type="text" required="required" id="check_out" name="check_out" autocomplete="off" value="{{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s", "m-d-Y H:i:s")  }}" class="form-control check_out_update" placeholder="DD/MM/YYYY">
+								<input type="text" required="required" id="check_out_date" name="check_out" autocomplete="off" value="{{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control" placeholder="DD/MM/YYYY">
 							</div>
 							<div>
 								<label>Check out time</label>
@@ -252,8 +252,8 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('H:i
         var combinedCheckIn = checkInDate + ' ' + checkInTime;
         var combinedCheckOut = checkOutDate + ' ' + checkOutTime;
         // Set the combined value in the hidden input
-        $('#check_in').val(combinedCheckIn);
-		$('#check_out').val(combinedCheckOut);
+        $('#check_in_date').val(combinedCheckIn);
+		$('#check_out_date').val(combinedCheckOut);
 
 
 		var formData = $("#form").serialize();
@@ -283,8 +283,8 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('H:i
 			error: function(response) {
 			},
 		});
-		$('#check_in').val(checkInDate);
-		$('#check_out').val(checkOutDate);
+		$('#check_in_date').val(checkInDate);
+		$('#check_out_date').val(checkOutDate);
 	});
 	function confirmUpdate(el){
 		$(el).attr('disabled', true).text('Updating...');
