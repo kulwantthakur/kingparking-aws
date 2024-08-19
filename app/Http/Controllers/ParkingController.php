@@ -371,7 +371,7 @@ class ParkingController extends Controller
 
         $checkin = $res->check_in;
         //2022-03-15 21:41:00
-        $new_checkin = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
+        $new_checkin = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in_date)->format('Y-m-d H:i:s');
         //03-15-2022 11:33 PM
         $today = date('Y-m-d H:i:s');
         //03-15-2022 06:03 PM
@@ -381,7 +381,7 @@ class ParkingController extends Controller
             $refundable = false;
         }
         $from = $new_checkin;
-        $to = Carbon::createFromFormat('m-d-Y H:i a', $request->check_out)->format('Y-m-d H:i:s');
+        $to = Carbon::createFromFormat('m-d-Y H:i a', $request->check_out_date)->format('Y-m-d H:i:s');
 
         $spots = 1;
         $response = $this->authorizeTransactionByID($res->transaction_id);
