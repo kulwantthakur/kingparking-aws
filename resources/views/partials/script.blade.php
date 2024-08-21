@@ -15,5 +15,6 @@
 <script src="{{ asset('assets/plugins/sweetalert/sweetalert2.all.min.js') }}"></script>
 <script src="{{ asset('assets/js/js.js') }}?v=1"></script>
 <script src="{{ asset('assets/js/main.js') }}"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 @stack('script')
 <!-- End Scripts -->

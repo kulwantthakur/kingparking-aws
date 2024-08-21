@@ -201,10 +201,71 @@ jQuery(document).ready(function($) {
 		BEGIN: VARIOUS DATEPICKER & SPINNER INITIALIZATION
 ***************************************************************/
 
+document.addEventListener('DOMContentLoaded', function() {
+	
+	// Initialize the time picker
+	// flatpickr("#parking_check_in_time, #parking_check_out_time, #cruise_check_in_time, #cruise_check_out_time, #modal_check_in_time", {
+	// 	noCalendar: true,
+	// 	enableTime: true,
+	// 	dateFormat: 'h:i K',
+	// 	defaultMinute: 0,
+	// 	minuteIncrement: 30,
+	// 	disableMobile:true,
+	// });
+
+	// Initialize the date picker
+	flatpickr("#parking_check_in_date, #cruise_check_in_date, #check_in_date", {
+		enableTime: false,
+		dateFormat: 'm-d-Y',
+		minDate: "today",
+		disableMobile:true,
+		onChange: function(selectedDates, dateStr, instance) {
+			// Get the selected date
+			const selectedDate = new Date(dateStr);
+			const today = new Date();
+			
+			// Initialize the time picker with minTime based on the selected date
+			// flatpickr("#parking_check_in_time, #cruise_check_in_time, #modal_check_in_time", {
+			// 	noCalendar: true,
+			// 	enableTime: true,
+			// 	dateFormat: 'h:i K',
+			// 	defaultMinute: 0,
+			// 	minuteIncrement: 30,
+			// 	disableMobile:true,
+			// 	minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
+			// });
+		}
+	});
+
+	flatpickr("#parking_check_out_date, #cruise_check_out_date, #check_out_date", {
+		enableTime: false,
+		dateFormat: 'm-d-Y',
+		minDate: "today",
+		disableMobile:true,
+		onChange: function(selectedDates, dateStr, instance) {
+			// Get the selected date
+			const selectedDate = new Date(dateStr);
+			const today = new Date();
+			
+			// Initialize the time picker with minTime based on the selected date
+			// flatpickr("#parking_check_out_time, #cruise_check_out_time", {
+			// 	noCalendar: true,
+			// 	enableTime: true,
+			// 	dateFormat: 'h:i K',
+			// 	defaultMinute: 0,
+			// 	minuteIncrement: 30,
+			// 	disableMobile:true,
+			// 	minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
+			// });
+		}
+	});
+});
+
+
 //check in
 function checkInPicker(check_in, check_out, dateToShow) {
 	$('#'+check_in).daterangepicker({
-			 autoUpdateInput: false,
+			autoUpdateInput: true,
 		    timePicker: true,
 		    minDate:dateToShow,
 		    autoApply: true,
@@ -216,12 +277,20 @@ function checkInPicker(check_in, check_out, dateToShow) {
 	}).on("apply.daterangepicker", function (e, picker) {
         picker.element.val(picker.startDate.format(picker.locale.format));
         checkOutPicker(check_out, picker.startDate.format(picker.locale.format));
-   });
+    });
+
+    // CSS to hide Apply and Cancel buttons
+    $('<style>')
+	.prop('type', 'text/css')
+	.html(`
+		.daterangepicker .drp-buttons { display: none !important; }
+	`)
+	.appendTo('head');
 }
 function checkOutPicker(check_out, dateToShow) {
 	//$('#'+check_out).val('');
 	$('#'+check_out).daterangepicker({
-			 autoUpdateInput: false,
+			autoUpdateInput: true,
 		    timePicker: true,
 		    minDate:dateToShow,
 		    autoApply: true,

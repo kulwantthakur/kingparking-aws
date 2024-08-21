@@ -107,11 +107,11 @@
                                         Guest
                                         @endif
                                     </td>
-                                    <td><a href="#">{{ $r->reservation_number }}</a></td>
+                                    <td><a href="{{ url('reservation/manage-parking/'.base64_encode($r->reservation_number)) }}">{{ $r->reservation_number }}</a></td>
                                     <td>{{ $r->type }}</td>
                                     <td>{{ $r->transaction_id }}</td>
                                     @php
-
+                                    $badge="";
                                     if($r->status === "failed"){
                                         $badge="badge-danger";
                                     }

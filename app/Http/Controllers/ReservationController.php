@@ -53,9 +53,14 @@ class ReservationController extends Controller
         $airports = Airport::where('cruise', $cruise)->orderBy('name')->get();
         $airport = Airport::where('id', $airport_id)->first();
 
+        $check_in = date('m-d-Y h:i A', strtotime($request->input('check_in_date').' '.$request->input('check_in_time')));
+        $check_out = date('m-d-Y h:i A', strtotime($request->input('check_out_date').' '.$request->input('check_out_time')));
+
+
         // Get 'check_in' and 'check_out' from the request with defaults if not provided
-        $check_in = $request->input('check_in', date('m-d-Y H:i A'));
-        $check_out = $request->input('check_out', date('m-d-Y H:i A'));
+        // $check_in = $request->input('check_in', date('m-d-Y H:i A'));
+        // $check_out = $request->input('check_out', date('m-d-Y H:i A'));
+        
 
         // Split 'check_in' and 'check_out' into date and time parts
         $check_in_parts = explode(' ', $check_in, 2);
@@ -169,8 +174,11 @@ class ReservationController extends Controller
         $guests = $request->guests;
         $reservation_type = $request->type;
 
-        $from = Helpers::formatDateTime($request->check_in);
-        $to = Helpers::formatDateTime($request->check_out);
+        // $from = Helpers::formatDateTime($request->check_in);
+        // $to = Helpers::formatDateTime($request->check_out);
+
+        $from = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
+        $to = Carbon::createFromFormat('m-d-Y H:i A', $request->check_out)->format('Y-m-d H:i:s');
 
         $res = [];
         $res['location_id'] = $location_id;

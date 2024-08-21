@@ -10,7 +10,21 @@
                 <div class="form-group">
                     <label for="from_date">Check-in Date/Time</label>
                     <div class="date-time-group">
-                        <input type="text" required name="modal_check_in" id="modal_check_in" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_in')) }}" class="form-control date hasDatepicker check_in" placeholder="DD/MM/YYYY">
+                        <input type="text" required name="modal_check_in_date" id="modal_check_in_date" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_in_date')) }}" class="form-control date hasDatepicker check_in_date" placeholder="DD/MM/YYYY">
+{{--                        <div class="time">--}}
+{{--                            <select id="from_time" class="form-control">--}}
+{{--                                @include('dropdown.time')--}}
+{{--                            </select>--}}
+{{--                        </div>--}}
+                    </div>
+                    <div class="red text-danger" id="check_in_msg"></div>
+                    <!---->
+                    <!---->
+                </div>
+                <div class="form-group">
+                    <label for="from_time">Check-in Date/Time</label>
+                    <div class="date-time-group">
+                        <input type="text" required name="modal_check_in_time" id="modal_check_in_time" autocomplete="off" value="{{ Request::query('check_in_time') }}" class="form-control date hasDatepicker check_in_time" placeholder="DD/MM/YYYY">
 {{--                        <div class="time">--}}
 {{--                            <select id="from_time" class="form-control">--}}
 {{--                                @include('dropdown.time')--}}
@@ -24,7 +38,19 @@
                 <div class="form-group">
                     <label for="to_date">Check-out Date/Time</label>
                     <div class="date-time-group">
-                        <input type="text" required name="modal_check_out" id="modal_check_out" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_out')) }}" class="form-control date hasDatepicker check_out" placeholder="DD/MM/YYYY">
+                        <input type="text" required name="modal_check_out_date" id="modal_check_out_date" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_out_date')) }}" class="form-control date hasDatepicker check_out_date" placeholder="DD/MM/YYYY">
+{{--                        <div class="time">--}}
+{{--                            <select id="to_time" class="form-control">--}}
+{{--                                @include('dropdown.time')--}}
+{{--                            </select>--}}
+{{--                        </div>--}}
+                    </div>
+                    <div class="red text-danger" id="check_out_msg"></div>
+                </div>
+                <div class="form-group">
+                    <label for="to_date">Check-out Date/Time</label>
+                    <div class="date-time-group">
+                        <input type="text" required name="modal_check_out_time" id="modal_check_out_time" autocomplete="off" value="{{ Request::query('check_out_time') }}" class="form-control date hasDatepicker check_out_time" placeholder="DD/MM/YYYY">
 {{--                        <div class="time">--}}
 {{--                            <select id="to_time" class="form-control">--}}
 {{--                                @include('dropdown.time')--}}
