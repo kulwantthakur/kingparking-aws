@@ -515,8 +515,8 @@
                 }
 
                 // Compare dates
-                if (toDate <= fromDate) {
-                    $('#check_in_msg').text('Please choose a check-out date after the check-in date.');
+                if (toDate < fromDate) {
+                    $('#check_in_msg').text('Please choose a check-out date same or after the check-in date.');
                     return false;
                 }
                 $("#continue").attr('disabled', true);
