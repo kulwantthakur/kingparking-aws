@@ -53,9 +53,16 @@ class ReservationController extends Controller
         $airports = Airport::where('cruise', $cruise)->orderBy('name')->get();
         $airport = Airport::where('id', $airport_id)->first();
 
-        $check_in = $request->input('check_in_date').' '.$request->input('check_in_time');
-        $check_out = $request->input('check_out_date').' '.$request->input('check_out_time');
+        if($request->check_in_date == null && $request->check_out_date == null) {
+            $checkIn = date('m-d-Y');
+            $checkOut = date('m-d-Y');
+        } else {
+            $checkIn = $request->input('check_in_date');
+            $checkOut = $request->input('check_out_date');
+        }        
 
+        $check_in = $checkIn.' '.$request->input('check_in_time');
+        $check_out = $checkOut.' '.$request->input('check_out_time');
 
         // Get 'check_in' and 'check_out' from the request with defaults if not provided
         // $check_in = $request->input('check_in', date('m-d-Y H:i A'));
