@@ -7,6 +7,7 @@
 <script src="{{ asset('assets/plugins/owl.carousel.min.js') }}"></script>
 <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('assets/js/jquery-ui.min.js') }}"></script>
+<script src="{{ asset('assets/js/select2.min.js') }}"></script>
 <script src="{{ asset('assets/js/bootstrap-select.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/wow.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/daterangepicker/moment.min.js') }}"></script>

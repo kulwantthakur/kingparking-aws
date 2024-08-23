@@ -76,7 +76,7 @@
                 <div class="clearfix"></div>
                 <div class="col-md-2 col-sm-12 search-col-padding">
                   <label>Departing Airport</label>
-                  <select name="location" class="selectpicker" data-live-search="true">
+                  <select name="location" class="selectpicker" id="location" data-live-search="true">
                     @foreach($airport as $ap)
                     <option value="{{ $ap->id }}">{{ $ap->name }}</option>
                     @endforeach
@@ -150,7 +150,7 @@
                 <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding sm-pa-right">
                   <label>Check Out Date</label>
                   <div class="input-group">
-                    <input type="text" required="required" name="check_out_date" autocomplete="off" class="form-control" id="parking_check_out_date" placeholder="MM/DD/YYYY">
+                    <input type="text" required name="check_out_date" autocomplete="off" class="form-control" id="parking_check_out_date" placeholder="MM/DD/YYYY">
                   </div>
                 </div>
                 
@@ -256,7 +256,7 @@
                 <div class="clearfix"></div>
                 <div class="col-md-2 col-sm-12 search-col-padding">
                   <label>Departing Cruise Port</label>
-                  <select name="location" class="selectpicker" data-live-search="true">
+                  <select name="location" class="selectpicker" id="cruse_location" data-live-search="true">
                     @foreach($cruise_port as $cp)
                     <option value="{{ $cp->id }}">{{ $cp->name }}</option>
                     @endforeach

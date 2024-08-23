@@ -8,7 +8,7 @@
 			<div class="col-md-2 col-sm-12 col-xs-12">
 				<div class="form-gp">
 					<label>Departure Airport</label>
-					<select name="location" class="selectpicker" data-live-search="true">
+					<select name="location" class="selectpicker" id="location" data-live-search="true">
 						@foreach($airports as $ap)
 						<option @if(Request::get('location')==$ap->id || Request::segment(1)==$ap->slug) {{ "selected" }} @endif value="{{ $ap->id }}">{{ $ap->name }}</option>
 						@endforeach
