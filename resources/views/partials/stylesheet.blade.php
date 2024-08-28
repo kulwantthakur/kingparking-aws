@@ -2,6 +2,7 @@
     
     <!-- plugins -->
     <link href="{{ asset('assets/plugins/sweetalert/sweetalert2.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/select2.min.css') }}" rel="stylesheet" />
     <!--style-->
     <link href="{{ asset('assets/css/animate.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/bootstrap-select.min.css') }}" rel="stylesheet">

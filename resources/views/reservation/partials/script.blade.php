@@ -52,8 +52,8 @@
                     let from_date=$('#modal_check_in_date').val()!="" ? $('#modal_check_in_date').val():'<?= \Carbon\Carbon::now()->addDays(7)->format('m-d-Y') ?>';
                     let to_date=$('#modal_check_out_date').val()!="" ? $('#modal_check_out_date').val():'<?= \Carbon\Carbon::now()->addDays(12)->format('m-d-Y') ?>';
 
-                    let from_time=$('#modal_check_in_time').val()!="" ? $('#modal_check_in_time').val():'<?= $check_in_time ?>';
-                    let to_time=$('#modal_check_out_time').val()!="" ? $('#modal_check_out_time').val():'<?= $check_out_time ?>';
+                    let from_time=$('#modal_check_in_time').val()!="" ? $('#modal_check_in_time').val():'12:00 AM';
+                    let to_time=$('#modal_check_out_time').val()!="" ? $('#modal_check_out_time').val():'11:59 PM';
                     
                     let check_in=from_date+' '+from_time;
                     let check_out=to_date+' '+to_time;   
@@ -72,8 +72,8 @@
                     let from_date=$('#modal_check_in_date').val()!="" ? $('#modal_check_in_date').val():'<?= \Carbon\Carbon::now()->addDays(7)->format('m-d-Y') ?>';
                     let to_date=$('#modal_check_out_date').val()!="" ? $('#modal_check_out_date').val():'<?= \Carbon\Carbon::now()->addDays(12)->format('m-d-Y') ?>';
 
-                    let from_time=$('#modal_check_in_time').val()!="" ? $('#modal_check_in_time').val():'<?= $check_in_time ?>';
-                    let to_time=$('#modal_check_out_time').val()!="" ? $('#modal_check_out_time').val():'<?= $check_out_time ?>';
+                    let from_time=$('#modal_check_in_time').val()!="" ? $('#modal_check_in_time').val():'12:00 AM';
+                    let to_time=$('#modal_check_out_time').val()!="" ? $('#modal_check_out_time').val():'11:59 PM';
                     
                     let check_in=from_date+' '+from_time;
                     let check_out=to_date+' '+to_time;   

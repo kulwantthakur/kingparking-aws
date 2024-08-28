@@ -203,16 +203,10 @@ jQuery(document).ready(function($) {
 
 document.addEventListener('DOMContentLoaded', function() {
 	
-	// Initialize the time picker
-	// flatpickr("#parking_check_in_time, #parking_check_out_time, #cruise_check_in_time, #cruise_check_out_time, #modal_check_in_time", {
-	// 	noCalendar: true,
-	// 	enableTime: true,
-	// 	dateFormat: 'h:i K',
-	// 	defaultMinute: 0,
-	// 	minuteIncrement: 30,
-	// 	disableMobile:true,
-	// });
-
+	$('#parking_check_in_time, #parking_check_out_time, #cruise_check_in_time,#cruise_check_out_time, #check_in_time, #check_out_time').select2({
+		minimumResultsForSearch: Infinity
+	});
+		    
 	// Initialize the date picker
 	flatpickr("#parking_check_in_date, #cruise_check_in_date, #check_in_date", {
 		enableTime: false,
@@ -223,18 +217,21 @@ document.addEventListener('DOMContentLoaded', function() {
 			// Get the selected date
 			const selectedDate = new Date(dateStr);
 			const today = new Date();
-			
-			// Initialize the time picker with minTime based on the selected date
-			// flatpickr("#parking_check_in_time, #cruise_check_in_time, #modal_check_in_time", {
-			// 	noCalendar: true,
-			// 	enableTime: true,
-			// 	dateFormat: 'h:i K',
-			// 	defaultMinute: 0,
-			// 	minuteIncrement: 30,
-			// 	disableMobile:true,
-			// 	minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
-			// });
-		}
+		},
+		onValueUpdate: function(selectedDates, dateStr, instance) {
+            $('#parking_check_in_date').on('change', function() {
+				$('#parking_check_in_time').select2('focus');
+				$('#parking_check_in_time').select2('open');
+			});
+			$('#cruise_check_in_date').on('change', function() {
+				$('#cruise_check_in_time').select2('focus');
+				$('#cruise_check_in_time').select2('open');
+			});
+			$('#check_in_date').on('change', function() {
+				$('#check_in_time').select2('focus');
+				$('#check_in_time').select2('open');
+			});
+        }
 	});
 
 	flatpickr("#parking_check_out_date, #cruise_check_out_date, #check_out_date", {
@@ -246,19 +243,54 @@ document.addEventListener('DOMContentLoaded', function() {
 			// Get the selected date
 			const selectedDate = new Date(dateStr);
 			const today = new Date();
-			
-			// Initialize the time picker with minTime based on the selected date
-			// flatpickr("#parking_check_out_time, #cruise_check_out_time", {
-			// 	noCalendar: true,
-			// 	enableTime: true,
-			// 	dateFormat: 'h:i K',
-			// 	defaultMinute: 0,
-			// 	minuteIncrement: 30,
-			// 	disableMobile:true,
-			// 	minTime: selectedDate.toDateString() === today.toDateString() ? today : "00:00"
-			// });
-		}
+		},
+        onValueUpdate: function(selectedDates, dateStr, instance) {
+            $('#parking_check_out_date').on('change', function() {
+				$('#parking_check_out_time').select2('focus');
+				$('#parking_check_out_time').select2('open');
+			});
+			$('#cruise_check_out_date').on('change', function() {
+				$('#cruise_check_out_time').select2('focus');
+				$('#cruise_check_out_time').select2('open');
+			});
+			$('#check_out_date').on('change', function() {
+				$('#check_out_time').select2('focus');
+				$('#check_out_time').select2('open');
+			});
+        }
 	});
+
+	// airport change field
+	$('#location').on('change', function() {
+		setTimeout(function() {
+            $('#parking_check_in_date').focus();
+        }, 0);
+    });
+
+	$('#parking_check_in_time').on('change', function() {
+		setTimeout(function() {
+            $('#parking_check_out_date').focus();
+        }, 0);
+    });
+
+	$('#check_in_time').on('change', function() {
+		setTimeout(function() {
+            $('#check_out_date').focus();
+        }, 0);
+    });
+
+	// cruse change field
+	$('#cruse_location').on('change', function() {
+		setTimeout(function() {
+            $('#cruise_check_in_date').focus();
+        }, 0);
+    });
+
+	$('#cruise_check_in_time').on('change', function() {
+		setTimeout(function() {
+            $('#cruise_check_out_date').focus();
+        }, 0);
+    });
 });
 
 

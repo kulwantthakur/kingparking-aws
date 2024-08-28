@@ -2078,8 +2078,9 @@ h5 {
 }
 .modify-search .form-control {
 	border-radius: 0;
-	height: 45px;
-	padding: 10px;
+	height: 40px;
+	padding: 6px 12px;
+	background-color: #fff;
 }
 .modify-search label {
 	color: #ffffff;
@@ -2095,7 +2096,7 @@ h5 {
 .modify-search .custom-select-button {
 	background: #ffffff;
     border-radius: 0;
-    height: 45px;
+    height: 40px;
 }
 .modify-search .modify-search-button {
 	height: 45px;
@@ -7600,4 +7601,48 @@ h5 {
 	.sm-pa-left {
 		padding-left: 5px;
 	}
+}
+
+ /* Match the height of the Bootstrap .form-control */
+ .select2-container--default .select2-selection--single {
+    border: 1px solid #BEC4C8;
+    border-radius: 8px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.075) inset;
+    font-size: 15px;
+    height: 40px;
+    line-height: 1.42857;
+    padding: 6px 12px;
+    transition: border-color 0.15s ease-in-out 0s, box-shadow 0.15s ease-in-out 0s;
+    width: 100%;
+  }
+  
+  /* Center the text vertically */
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+	line-height: 24px; /* Adjust line height to match the height */
+  }
+
+  /* Adjust the dropdown arrow */
+  .select2-container--default .select2-selection--single .select2-selection__arrow {
+	height: 36px; /* slightly less than container height to avoid overflow */
+	right: 8px; /* Ensure it aligns properly */
+  }
+  .select2-container  {
+	width: 100% !important;
+  }
+  .search-col-padding .form-control {
+	border: 1px solid #BEC4C8;
+    border-radius: 8px !important;
+  }	
+
+  .modify-search .search-col-padding .form-control {
+	border: 1px solid #BEC4C8;
+    border-radius: 0px !important;
+  }	
+
+  .modify-search .select2-container--default .select2-selection--single {
+	border-radius: 0px;
+  }
+
+.modify-search button .btn.dropdown-toggle .custom-select-button {
+    border-radius: 0px !important;
 }

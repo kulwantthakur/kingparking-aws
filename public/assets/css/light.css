@@ -96,3 +96,7 @@ button.btn.dropdown-toggle.custom-select-button {
 input.form-control.check_in, input.form-control.check_out{
     border-radius: 8px !important;
 }
+
+.modify-search button.btn.dropdown-toggle.custom-select-button {
+    border-radius: 0px !important;
+}
