@@ -28,10 +28,15 @@
                                 location <?= $sold_out == 1 ? 'is <b class="text-danger">Sold Out</b>' : "" ?></h4>
                             <div class="booking-summary-v2">
                                 <div class="col-md-3 col-sm-6 clear-padding">
-                                    @if($location->image)
+                                    @if(Str::startsWith($location->image, ['http://', 'https://']))
+                                        <img src="{{ $location->image }}" alt="cruise">
+                                    @else
+                                        <img src="{{ asset('assets/images/location')."/".$location->image }}" alt="cruise">
+                                    @endif
+                                    {{-- @if($location->image)
                                         <img src="{{ asset('assets/images/location')."/".$location->image }}"
                                              alt="cruise">
-                                    @endif
+                                    @endif --}}
                                 </div>
                                 <div class="col-md-7 col-sm-6">
                                     <h4 class="text-blue">KING PARKING - {{ $location->name }}</h4>
