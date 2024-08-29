@@ -18,7 +18,7 @@
         </div>
     </div>
 
-    <div class="row booking-detail">
+    <div class="row booking-detail padd-top-10">
         <div class="container clear-padding">
             <div class="tab-content">
                 <div id="review-booking" class="tab-pane fade in active">
@@ -101,9 +101,8 @@
                                             <b>Note: Minimum {{ $location->minimum_booking_days }} Booking days</b>
                                         </div>
                                     @endif
-
-                                    <hr>
-                                    <div class="padd-bot-10 font-20 text-blue">Due Now
+                                    
+                                    <div class="font-20 text-blue">Due Now
                                         <span class="pull-right">
                                         {{ $currency."".$grand_total }}
                                     </span>
