@@ -94,8 +94,8 @@
                   <label>Check In Time</label>
                     <div class="input-group">
                         <select name="check_in_time" required id="parking_check_in_time" class="form-control" placeholder="hh:mm A">
-                            <option value="default" disabled>hh:mm A</option>
-                            <option value="12:00 AM" selected>12:00 AM</option>
+                            <option value="default">hh:mm A</option>
+                            <option value="12:00 AM">12:00 AM</option>
                             <option value="12:30 AM">12:30 AM</option>
                             <option value="01:00 AM">1:00 AM</option>
                             <option value="01:30 AM">1:30 AM</option>
@@ -158,8 +158,8 @@
                   <label>Check Out Time</label>
                     <div class="input-group">
                         <select name="check_out_time" required id="parking_check_out_time" class="form-control" placeholder="hh:mm A">
-                            <option value="default" disabled>hh:mm A</option>
-                            <option value="12:00 AM" selected>12:00 AM</option>
+                            <option value="default">hh:mm A</option>
+                            <option value="12:00 AM">12:00 AM</option>
                             <option value="12:30 AM">12:30 AM</option>
                             <option value="01:00 AM">1:00 AM</option>
                             <option value="01:30 AM">1:30 AM</option>
@@ -274,8 +274,8 @@
                   <label>Check In Time</label>
                     <div class="input-group">
                         <select name="check_in_time" required id="cruise_check_in_time" class="form-control" placeholder="hh:mm A">
-                            <option value="default" disabled>hh:mm A</option>
-                            <option value="12:00 AM" selected>12:00 AM</option>
+                            <option value="default">hh:mm A</option>
+                            <option value="12:00 AM">12:00 AM</option>
                             <option value="12:30 AM">12:30 AM</option>
                             <option value="1:00 AM">1:00 AM</option>
                             <option value="1:30 AM">1:30 AM</option>
@@ -338,8 +338,8 @@
                   <label>Check Out Time</label>
                   <div class="input-group">
                         <select name="check_out_time" required id="cruise_check_out_time" class="form-control" placeholder="hh:mm A">
-                            <option value="default" disabled>hh:mm A</option>
-                            <option value="12:00 AM" selected>12:00 AM</option>
+                            <option value="default">hh:mm A</option>
+                            <option value="12:00 AM">12:00 AM</option>
                             <option value="12:30 AM">12:30 AM</option>
                             <option value="1:00 AM">1:00 AM</option>
                             <option value="1:30 AM">1:30 AM</option>
