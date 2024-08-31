@@ -27,7 +27,7 @@
                             <h4 class="header-box">Your Selected
                                 location <?= $sold_out == 1 ? 'is <b class="text-danger">Sold Out</b>' : "" ?></h4>
                             <div class="booking-summary-v2">
-                                <div class="col-md-3 col-sm-6 clear-padding">
+                                <div class="col-md-3 col-sm-6 clear-padding hidden-xs">
                                     @if(Str::startsWith($location->image, ['http://', 'https://']))
                                         <img src="{{ $location->image }}" alt="cruise">
                                     @else

@@ -10,7 +10,8 @@ class Constant
             'militello@militellocapital.com',
             'marianosky011@gmail.com',
             'vdarisier@gmail.com',
-            'sanjana147singh@gmail.com'
+            'sanjana147singh@gmail.com',
+            'redmonbelair@gmail.com'
             //            'lisaegi@yahoo.com'
         ];
 
@@ -18,7 +19,8 @@ class Constant
         [
             '2124700216',
             '9542700314',
-            '7654280802'
+            '7654280802',
+            '3434224221'
         ];
 
     const BLOCKED_NAME =
