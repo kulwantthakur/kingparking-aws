@@ -32,7 +32,7 @@
 								<div>
 									<label>Check in time</label>
 									<select name="check_in_time" required id="check_in_time" class="form-control check_in_time" placeholder="hh:mm A">
-										<option value="default" disabled>hh:mm A</option>
+										<option value="" disabled>hh:mm A</option>
 										<option value="12:00 AM" {{ old('check_in_time', $from_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 										<option value="12:30 AM" {{ old('check_in_time', $from_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
 										<option value="1:00 AM" {{ old('check_in_time', $from_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
@@ -90,7 +90,7 @@
 								<div>
 									<label>Check Out Time </label>
 									<select name="check_out_time" required id="check_out_time" class="form-control check_out_time" placeholder="hh:mm A">
-										<option value="default" disabled>hh:mm A</option>
+										<option value="" disabled>hh:mm A</option>
 										<option value="12:00 AM" {{ old('check_out_time', $to_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 										<option value="12:30 AM" {{ old('check_out_time', $to_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
 										<option value="1:00 AM" {{ old('check_out_time', $to_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
