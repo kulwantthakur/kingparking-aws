@@ -38,7 +38,7 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i
 							<div>
 								<label>Check in time</label>
 								<select required id="check_in_time" class="form-control" placeholder="hh:mm A">
-									<option value="default" disabled>hh:mm A</option>
+									<option value="" disabled>hh:mm A</option>
 									<option value="12:00 AM" {{ old('check_in_time', $from_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 									<option value="12:30 AM" {{ old('check_in_time', $from_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
 									<option value="1:00 AM" {{ old('check_in_time', $from_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
@@ -96,7 +96,7 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i
 							<div>
 								<label>Check out time</label>
 								<select required id="check_out_time" class="form-control" placeholder="hh:mm A">
-									<option value="default" disabled>hh:mm A</option>
+									<option value="" disabled>hh:mm A</option>
 									<option value="12:00 AM" {{ old('check_out_time', $to_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 									<option value="12:30 AM" {{ old('check_out_time', $to_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
 									<option value="1:00 AM" {{ old('check_out_time', $to_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>

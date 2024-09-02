@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	function filterTimeOptions(selector, baseTimeMinutes, enableAll) {
 		$(selector + ' option').each(function () {
 			const optionText = $(this).val();
-			if (optionText !== "default") {
+			if (optionText !== "") {
 				const [hours, minutes] = optionText.match(/(\d+):(\d+) (\wM)/).slice(1, 3);
 				let hours24 = parseInt(hours);
 				const period = optionText.slice(-2);
@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		const selectedTime = $(checkInTimeSelector).val();
 	
 		// Convert selected check-in time to minutes
-		if(selectedTime != 'default') {
+		if(selectedTime != "") {
 			const [hours, minutes] = selectedTime.match(/(\d+):(\d+) (\wM)/).slice(1, 3);
 			let hours24 = parseInt(hours);
 			const period = selectedTime.slice(-2);
@@ -254,17 +254,17 @@ document.addEventListener('DOMContentLoaded', function() {
 	}	
 
 	$('#parking_check_in_time').on('change', function() {
-		$('#parking_check_out_time').val('default').trigger('change');
+		$('#parking_check_out_time').val(null).trigger('change');
 		futureTime('#parking_check_in_date', '#parking_check_out_date', '#parking_check_out_time', '#parking_check_in_time');
 	});
 	
 	$('#cruise_check_in_time').on('change', function() {
-		$('#cruise_check_out_time').val('default').trigger('change');
+		$('#cruise_check_out_time').val(null).trigger('change');
 		futureTime('#cruise_check_in_date', '#cruise_check_out_date', '#cruise_check_out_time', '#cruise_check_in_time');
 	});
 	
 	$('#check_in_time').on('change', function() {
-		$('#check_out_time').val('default').trigger('change');
+		$('#check_out_time').val(null).trigger('change');
 		futureTime('#check_in_date', '#check_out_date', '#check_out_time', '#check_in_time');
 	});
 		    
@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				filterTimeOptions("#parking_check_in_time", isToday ? currentTime : null);
 				$('#parking_check_in_time').select2('focus');
 				$('#parking_check_in_time').select2('open');
-				$('#parking_check_in_time').val('default').trigger('change');
+				$('#parking_check_in_time').val(null).trigger('change');
 			}
 			else if(instance.element.id === "cruise_check_in_date") {
 				$('#cruise_check_out_date').val(dateStr);
@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				filterTimeOptions("#cruise_check_in_time", isToday ? currentTime : null);
 				$('#cruise_check_in_time').select2('focus');
 				$('#cruise_check_in_time').select2('open');
-				$('#cruise_check_in_time').val('default').trigger('change');
+				$('#cruise_check_in_time').val(null).trigger('change');
 			} 
 			else if(instance.element.id === "check_in_date") {
 				$('#check_out_date').val(dateStr);
@@ -332,7 +332,7 @@ document.addEventListener('DOMContentLoaded', function() {
 				filterTimeOptions("#check_in_time", isToday ? currentTime : null);
 				$('#check_in_time').select2('focus');
 				$('#check_in_time').select2('open');
-				$('#check_in_time').val('default').trigger('change');
+				$('#check_in_time').val(null).trigger('change');
 			}
 		},
 	});
@@ -378,7 +378,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 	$('#parking_check_out_date').on('change', function() {		
 		setTimeout(function() {
-			$('#parking_check_out_time').val('default').trigger('change');			
+			$('#parking_check_out_time').val(null).trigger('change');			
 			$('#parking_check_out_time').select2('focus');
 			$('#parking_check_out_time').select2('open');
 			futureTime('#parking_check_in_date', '#parking_check_out_date', '#parking_check_out_time', '#parking_check_in_time');
@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 	$('#cruise_check_out_date').on('change', function() {
 		setTimeout(function() {
-			$('#cruise_check_out_time').val('default').trigger('change');
+			$('#cruise_check_out_time').val(null).trigger('change');
 			$('#cruise_check_out_time').select2('focus');
 			$('#cruise_check_out_time').select2('open');
 			futureTime('#cruise_check_in_date', '#cruise_check_out_date', '#cruise_check_out_time', '#cruise_check_in_time');
@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 	$('#check_out_date').on('change', function() {
 		setTimeout(function() {
-			$('#check_out_time').val('default').trigger('change');
+			$('#check_out_time').val(null).trigger('change');
 			$('#check_out_time').select2('focus');
 			$('#check_out_time').select2('open');
 			futureTime('#check_in_date', '#check_out_date', '#check_out_time', '#check_in_time');
