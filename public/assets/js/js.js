@@ -326,6 +326,13 @@ document.addEventListener('DOMContentLoaded', function() {
 		},
 	});
 
+	flatpickr("#parking_check_out_date, #cruise_check_out_date, #check_out_date", {
+        enableTime: false,
+        dateFormat: 'm-d-Y',
+        minDate: "today",
+        disableMobile: true        
+    });
+
 	$('#parking_check_out_date').on('change', function() {		
 		setTimeout(function() {						
 			$('#parking_check_out_time').select2('focus');

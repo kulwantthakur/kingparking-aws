@@ -42,7 +42,7 @@ class ParkingController extends Controller
         $to = Carbon::createFromFormat('m-d-Y H:i A', $request->check_out)->toDateTimeString();
 
         $daysDifference = Carbon::parse($from)->diffInDays(Carbon::parse($to)) + 1;
-        $location = Location::find($request->location);
+        $location = Location::findOrFail($request->location);
         $data['from'] = $from;
         $data['to'] = $to;
         $data['number_of_days'] = $daysDifference;
