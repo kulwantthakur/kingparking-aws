@@ -81,24 +81,35 @@ trait Payment
     {
         Log::info('Authorize customer refund init');
         $refId = 'ref'.time();
+
+        // Set up credit card details
         $creditCard = new AnetAPI\CreditCardType();
         $creditCard->setCardNumber($card);
         $creditCard->setExpirationDate($expiry);
+
         $paymentOne = new AnetAPI\PaymentType();
         $paymentOne->setCreditCard($creditCard);
-        //create a transaction
+
+        // Create an order object and set the description to "Refund"
+        $order = new AnetAPI\OrderType();
+        $order->setDescription('Refund');
+
+        // Create a transaction request
         $transactionRequest = new AnetAPI\TransactionRequestType();
         $transactionRequest->setTransactionType('refundTransaction');
         $transactionRequest->setAmount($amount);
         $transactionRequest->setPayment($paymentOne);
         $transactionRequest->setRefTransId($refTransId);
+        $transactionRequest->setOrder($order); // Add the order with description
 
         $request = new AnetAPI\CreateTransactionRequest();
         $request->setMerchantAuthentication($this->merchantAuth());
         $request->setRefId($refId);
         $request->setTransactionRequest($transactionRequest);
+
         $controller = new AnetController\CreateTransactionController($request);
         $response = $controller->executeWithApiResponse($this->getEnv());
+
         Log::info('Authorize customer refund complete of Amount: '.$amount.'');
 
         return $response;
@@ -108,22 +119,30 @@ trait Payment
     public function authorizeVoidTransaction($transactionId)
     {
         Log::info('Authorize customer void transaction init');
+    
+        // Create an order object and set the description to "voided"
+        $order = new AnetAPI\OrderType();
+        $order->setDescription('Void');
+    
+        // Create a transaction request for a void
         $transactionRequest = new AnetAPI\TransactionRequestType();
         $transactionRequest->setTransactionType('voidTransaction');
         $transactionRequest->setRefTransId($transactionId);
-
+        $transactionRequest->setOrder($order); // Add the order with description
+    
         $request = new AnetAPI\CreateTransactionRequest();
         $request->setMerchantAuthentication($this->merchantAuth());
         $refId = 'ref'.time();
         $request->setRefId($refId);
         $request->setTransactionRequest($transactionRequest);
+    
         $controller = new AnetController\CreateTransactionController($request);
         $response = $controller->executeWithApiResponse($this->getEnv());
-
+    
         Log::info('Authorize customer void complete');
-
+    
         return $response;
-    }
+    }    
 
     public function authorizeCreateCustomerProfile(User $user, $card, $expiry, $cvc)
     {
