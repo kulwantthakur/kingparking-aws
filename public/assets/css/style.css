@@ -1195,7 +1195,6 @@ h5 {
 }
 .section-title h4 {
 	font-weight: bold;
-	position: relative;
 }
 .section-title p {
 	line-height: 2;
@@ -7585,4 +7584,7 @@ h5 {
 	font-size: 18px;
     font-weight: bold;
     padding-left: 4px;
+}
+.position-unset{
+	position: unset !important;
 }

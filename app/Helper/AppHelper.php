@@ -64,14 +64,32 @@ class Helpers
 
     public static function convertTo($from, $amount, $to = 'USD')
     {
+        // Handle case when amount is 0 directly
+        if ($amount == 0) {
+            return sprintf('%.2f', 0);
+        }
+    
         if ($from == 'USD' && $to == 'USD') {
             return sprintf('%.2f', $amount);
         } else {
-            $url = 'https://api.exchangeratesapi.io/v1/convert?access_key=2ed4e282240f53a61426fca770c32ad3&from='.$from.'&to='.$to.'&amount='.$amount;
-            $response = Http::GET($url);
-            $response = json_decode($response);
-
-            return sprintf('%.2f', $response->result);
+            $url = 'https://api.exchangeratesapi.io/v1/convert?access_key=2ed4e282240f53a61426fca770c32ad3&from=' . $from . '&to=' . $to . '&amount=' . $amount;
+            $response = Http::get($url);
+    
+            // Check if the response was successful
+            if ($response->successful()) {
+                $responseData = json_decode($response);
+    
+                // Check if the response contains the result property
+                if (isset($responseData->result)) {
+                    return sprintf('%.2f', $responseData->result);
+                } else {
+                    // Handle the case where the result is not present
+                    throw new Exception("Error: Missing 'result' in API response.");
+                }
+            } else {
+                // Handle unsuccessful response
+                throw new Exception("Error: API request failed with status " . $response->status());
+            }
         }
     }
 
