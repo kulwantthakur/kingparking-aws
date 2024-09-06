@@ -1195,7 +1195,6 @@ h5 {
 }
 .section-title h4 {
 	font-weight: bold;
-	position: relative;
 }
 .section-title p {
 	line-height: 2;
@@ -7645,4 +7644,8 @@ h5 {
 
 .modify-search button .btn.dropdown-toggle .custom-select-button {
     border-radius: 0px !important;
+}
+
+.position-unset{
+	position: unset !important;
 }

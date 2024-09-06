@@ -641,7 +641,7 @@
       </div>
       
     <div class="row mrg-top-5">
-      <div class="col-lg-3 col-md-6 col-12 mb-3">
+      <div class="col-lg-3 col-md-6 col-12 mb-3 position-unset">
           <div class="card room-grid-view mrg-bot-15">
             <a href="{{ url('new-york-kennedy-airport-parking') }}">
              <img src="{{ url('assets/images/jfk_airport.webp') }}" class="card-img-top" alt="New York, Kennedy (JFK) Airport" width="100%" height="200">
@@ -651,7 +651,7 @@
           </a>
         </div>
       </div>
-      <div class="col-lg-3 col-md-6 col-12 mb-3">
+      <div class="col-lg-3 col-md-6 col-12 mb-3 position-unset">
         <div class="card room-grid-view mrg-bot-15">
           <a href="{{ url('fll-airport-parking-ft-lauderdale') }}">
            <img src="{{ url('assets/images/fort_lauderdale.webp') }}" class="card-img-top" alt="Fort Lauderdale Airport" width="100%" height="200">
@@ -661,7 +661,7 @@
          </a>
        </div>
      </div>
-     <div class="col-lg-3 col-md-6 col-12 mb-3">
+     <div class="col-lg-3 col-md-6 col-12 mb-3 position-unset">
       <div class="card room-grid-view mrg-bot-15">
         <a href="{{ url('sea-airport-parking-seattle') }}">
          <img src="{{ url('assets/images/seattle_tacoma.webp') }}" class="card-img-top" alt="Seattle Tacoma (SEA) Airport" width="100%" height="200">
@@ -671,7 +671,7 @@
        </a>
      </div>
    </div>
-   <div class="col-lg-3 col-md-6 col-12 mb-3">
+   <div class="col-lg-3 col-md-6 col-12 mb-3 position-unset">
     <div class="card room-grid-view mrg-bot-15">
       <a href="{{ url('atl-airport-parking-atlanta') }}">
        <img src="{{ url('assets/images/atlanta_airport.webp') }}" class="card-img-top" alt="Atlanta (ATL) Airport" width="100%" height="200">

@@ -10,8 +10,8 @@
     <link href="{{ asset('assets/css/owl-carousel-theme.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/bootstrap.min.css') }} " rel="stylesheet" media="screen">
     <link href="{{ asset('assets/css/flexslider.css') }} " rel="stylesheet" media="screen">
-    <link href="{{ asset('assets/css/style.css') }}?v=1" rel="stylesheet" media="screen">
-    <link href="{{ asset('assets/css/custom.css') }}?v=1" rel="stylesheet" media="screen">
+    <link href="{{ asset('assets/css/style.css') }}?v=2" rel="stylesheet" media="screen">
+    <link href="{{ asset('assets/css/custom.css') }}?v=2" rel="stylesheet" media="screen">
 
     <link href="{{ asset('assets/plugins/daterangepicker/daterangepicker.css') }}" rel="stylesheet" media="screen">
     <!-- LIGHT -->
