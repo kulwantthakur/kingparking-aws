@@ -79,7 +79,7 @@
                     let check_out=to_date+' '+to_time;   
                     
                     let queryString='location='+$('#location_id').val()+'&check_in='+check_in+'&check_out='+check_out+'&type=parking&go_to='+$('#go_to').val();
-                    let link=base_url+'/reservation/parking?'+queryString;
+                    let link=base_url+'/reservation/detail?'+queryString;
                     if(api==0){
                         link=base_url+'/reservation/parking-detail?'+queryString;
                     }
