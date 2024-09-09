@@ -86,7 +86,7 @@
                                     <div class="padd-bot-10">
                                         Subtotal
                                         <span class="pull-right">
-                                        {{ $currency."".$sub_total }}
+                                        {{ $currency . number_format($sub_total, 2) }}
                                     </span>
                                     </div>
                                     <div class="padd-bot-10">
@@ -104,14 +104,14 @@
                                     
                                     <div class="font-20 text-blue">Due Now
                                         <span class="pull-right">
-                                        {{ $currency."".$grand_total }}
+                                        {{ $currency . number_format($grand_total, 2) }}
                                     </span>
                                     </div>
                                     <hr>
 
                                     <div class="total text-blue">Grand Total
                                         <span class="pull-right">
-                                        {{ $currency."".$grand_total }}
+                                        {{ $currency . number_format($grand_total, 2) }}
                                     </span>
                                     </div>
                                 </div>
@@ -249,7 +249,7 @@
                                 <div class="padd-bot-10">
                                     Subtotal
                                     <span class="pull-right">
-									{{ $currency."".$sub_total }}
+                                    {{ $currency . number_format($sub_total, 2) }}
 								</span>
                                 </div>
                                 <div class="padd-bot-10">
@@ -268,14 +268,14 @@
                                 <hr>
                                 <div class="padd-bot-10 font-20 text-blue">Due Now
                                     <span class="pull-right">
-									{{ $currency."".$grand_total }}
+                                        {{ $currency . number_format($grand_total, 2) }}
 								</span>
                                 </div>
                                 <hr>
 
                                 <div class="total text-blue">Grand Total
                                     <span class="pull-right">
-									{{ $currency."".$grand_total }}
+                                        {{ $currency . number_format($grand_total, 2) }}
 								</span>
                                 </div>
                             </div>
