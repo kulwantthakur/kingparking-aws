@@ -166,7 +166,7 @@
                                         {{-- {{ $currency."".$types->price }} <span class="text-blue">x</span> {{ $types->number_of_days }} days --}}
                                         Subtotal
                                         <span class="pull-right">
-                                            {{ $currency."".$types->cost->reservation->sub_total }}
+                                            {{ $currency . number_format($types->cost->reservation->sub_total, 2) }}
                                         </span>
                                     </div>
                                     @foreach($types->cost->reservation->fees as $fee)
@@ -199,14 +199,14 @@
                                     </div>
                                     <div class="font-20 text-blue">Due Now
                                         <span class="pull-right">
-                                            {{ $currency."".$res['pay_now'] }}
+                                            {{ $currency . number_format($res['pay_now'], 2) }}
                                         </span>
                                     </div>
                                     <hr>
 
                                     <div class="total text-blue">Grand Total
                                         <span class="pull-right">
-                                            {{ $currency."".$res['grand_total'] }}
+                                            {{ $currency . number_format($res['grand_total'], 2) }}
                                         </span>
                                     </div>
                                 </div>
@@ -350,14 +350,14 @@
                                     {{-- {{ $currency."".$types->price }} <span class="text-blue">x</span> {{ $types->number_of_days }} days --}}
                                     Subtotal
                                     <span class="pull-right">
-										{{ $currency."".$types->cost->reservation->sub_total }}
+                                        {{ $currency . number_format($types->cost->reservation->sub_total, 2) }}
 									</span>
                                 </div>
                                 @foreach($types->cost->reservation->fees as $fee)
                                     @if($fee->id!=25)
                                         <div class="padd-bot-10">{{ $fee->name }}
                                             <span class="pull-right">
-										{{ $currency."".$fee->total }}
+                                        {{ $currency . number_format($fee->total, 2) }}
 									</span>
                                         </div>
                                     @endif
@@ -371,7 +371,7 @@
                                 @if($types->cost->reservation->tax_total!=0)
                                     <div class="padd-bot-10">Taxes
                                         <span class="pull-right">
-										{{ $currency."".$types->cost->reservation->tax_total }}
+                                        {{ $currency."".$types->cost->reservation->tax_total }}
 									</span>
                                     </div>
                                 @endif
@@ -383,14 +383,14 @@
                                 </div>
                                 <div class="padd-bot-10 font-20 text-blue">Due Now
                                     <span class="pull-right">
-										{{ $currency."".$res['pay_now'] }}
+                                        {{ $currency . number_format($res['pay_now'], 2) }}
 									</span>
                                 </div>
                                 <hr>
 
                                 <div class="total text-blue">Grand Total
                                     <span class="pull-right">
-										{{ $currency."".$res['grand_total'] }}
+                                        {{ $currency . number_format($res['grand_total'], 2) }}
 									</span>
                                 </div>
                             </div>
