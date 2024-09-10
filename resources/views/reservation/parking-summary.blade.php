@@ -303,7 +303,7 @@
                     <div class="col-sm-12 col-xs-12" style="padding-top: 10px">
                         <label>Check In Date</label>
                         <div class="input-group">
-                            <input type="text" required="required" name="check_in_date" autocomplete="off" value="{{ Helpers::getStringDate($from, 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control" id="check_in_date" placeholder="MM/DD/YYYY">
+                            <input type="text" required name="check_in_date" autocomplete="off" value="{{ Helpers::getStringDate($from, 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control" id="check_in_date" placeholder="MM/DD/YYYY">
                             <span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span>
                         </div>
                         <div class="red text-danger" id="check_in_date_msg"></div>
@@ -313,7 +313,7 @@
                         <label>Check In Time </label>
                         <div class="input-group">
                             <select name="check_in_time" required id="check_in_time" class="form-control" placeholder="hh:mm A">
-                                <option value="" disabled>hh:mm A</option>
+                                <option value="">hh:mm A</option>
                                 <option value="12:00 AM" {{ old('check_in_time', $from_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
                                 <option value="12:30 AM" {{ old('check_in_time', $from_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
                                 <option value="1:00 AM" {{ old('check_in_time', $from_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
@@ -371,7 +371,7 @@
                     <div class="col-sm-12 col-xs-12" style="padding-top: 10px">
                         <label>Check Out Date</label>
                         <div class="input-group">
-                            <input type="text" required="required" name="check_out_date" autocomplete="off" value="{{ Helpers::getStringDate($to, 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control" id="check_out_date" placeholder="MM/DD/YYYY">
+                            <input type="text" required name="check_out_date" autocomplete="off" value="{{ Helpers::getStringDate($to, 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control" id="check_out_date" placeholder="MM/DD/YYYY">
                             <span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span>
                         </div>
                         <div class="red text-danger" id="check_out_date_msg"></div>
@@ -381,7 +381,7 @@
                         <label>Check Out Time </label>
                         <div class="input-group">
                             <select name="check_out_time" required id="check_out_time" class="form-control" placeholder="hh:mm A">
-                                <option value="" disabled>hh:mm A</option>
+                                <option value="">hh:mm A</option>
                                 <option value="12:00 AM" {{ old('check_out_time', $to_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
                                 <option value="12:30 AM" {{ old('check_out_time', $to_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
                                 <option value="1:00 AM" {{ old('check_out_time', $to_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>

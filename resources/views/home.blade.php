@@ -266,7 +266,7 @@
                 <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding sm-pa-right">
                   <label>Check In Date</label>
                   <div class="input-group">
-                    <input type="text" required="required" name="check_in_date" autocomplete="off" class="form-control" id="cruise_check_in_date" placeholder="MM/DD/YYYY">
+                    <input type="text" required name="check_in_date" autocomplete="off" class="form-control" id="cruise_check_in_date" placeholder="MM/DD/YYYY">
                   </div>
                 </div>
                 
@@ -330,7 +330,7 @@
                 <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding sm-pa-right">
                   <label>Check Out Date</label>
                   <div class="input-group">
-                    <input type="text" required="required" name="check_out_date" autocomplete="off" class="form-control" id="cruise_check_out_date" placeholder="MM/DD/YYYY">
+                    <input type="text" required name="check_out_date" autocomplete="off" class="form-control" id="cruise_check_out_date" placeholder="MM/DD/YYYY">
                   </div>
                 </div>
                 
