@@ -27,12 +27,12 @@
                                 <input type="hidden" name="id" value="{{ $res->id }}">
                                 <div>
 									<label>Check in date</label>
-									<input type="text" required="required" name="check_in_date" autocomplete="off" value="{{ Helpers::getStringDate($res->check_in, 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control check_in_date" id="check_in_date" placeholder="MM/DD/YYYY">
+									<input type="text" required name="check_in_date" autocomplete="off" value="{{ Helpers::getStringDate($res->check_in, 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control check_in_date" id="check_in_date" placeholder="MM/DD/YYYY">
                                 </div>
 								<div>
 									<label>Check in time</label>
 									<select name="check_in_time" required id="check_in_time" class="form-control check_in_time" placeholder="hh:mm A">
-										<option value="" disabled>hh:mm A</option>
+										<option value="">hh:mm A</option>
 										<option value="12:00 AM" {{ old('check_in_time', $from_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 										<option value="12:30 AM" {{ old('check_in_time', $from_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
 										<option value="1:00 AM" {{ old('check_in_time', $from_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
@@ -85,12 +85,12 @@
 								</div>
                                 <div>
                                     <label>Check out date</label>
-									<input type="text" required="required" name="check_out_date" autocomplete="off" value="{{ Helpers::getStringDate($res->check_out, 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control check_out_date" id="check_out_date" placeholder="MM/DD/YYYY">
+									<input type="text" name="check_out_date" autocomplete="off" value="{{ Helpers::getStringDate($res->check_out, 'Y-m-d H:i:s', 'm-d-Y') }}" class="form-control check_out_date" id="check_out_date" placeholder="MM/DD/YYYY">
                                 </div>
 								<div>
 									<label>Check Out Time </label>
 									<select name="check_out_time" required id="check_out_time" class="form-control check_out_time" placeholder="hh:mm A">
-										<option value="" disabled>hh:mm A</option>
+										<option value="" >hh:mm A</option>
 										<option value="12:00 AM" {{ old('check_out_time', $to_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 										<option value="12:30 AM" {{ old('check_out_time', $to_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
 										<option value="1:00 AM" {{ old('check_out_time', $to_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
@@ -143,7 +143,7 @@
 								</div>
                                 <div>
                                     <label>Name</label>
-                                    <input type="text" required="required" name="name" autocomplete="off" value="{{ $res->user->full_name }}" class="form-control name" placeholder="Customer name">
+                                    <input type="text" name="name" autocomplete="off" value="{{ $res->user->full_name }}" class="form-control name" placeholder="Customer name">
                                 </div>
                                 <div>
                                     <button id="btn_aval" class="btn btn-primary">Check Availability</button>

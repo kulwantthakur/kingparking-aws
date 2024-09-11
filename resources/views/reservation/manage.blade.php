@@ -33,12 +33,12 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i
 							<input type="hidden" name="id" value="{{ $data['api']->reservation_number }}">
 							<div>
 								<label>Check in date</label>
-								<input type="text" required="required" id="check_in_date" name="check_in" autocomplete="off" value="{{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control" placeholder="DD/MM/YYYY">
+								<input type="text" required id="check_in_date" name="check_in" autocomplete="off" value="{{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control" placeholder="DD/MM/YYYY">
 							</div>
 							<div>
 								<label>Check in time</label>
 								<select required id="check_in_time" class="form-control" placeholder="hh:mm A">
-									<option value="" disabled>hh:mm A</option>
+									<option value="" >hh:mm A</option>
 									<option value="12:00 AM" {{ old('check_in_time', $from_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 									<option value="12:30 AM" {{ old('check_in_time', $from_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
 									<option value="1:00 AM" {{ old('check_in_time', $from_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
@@ -91,12 +91,12 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i
 							</div>
 							<div>
 								<label>Check out date</label>
-								<input type="text" required="required" id="check_out_date" name="check_out" autocomplete="off" value="{{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control" placeholder="DD/MM/YYYY">
+								<input type="text" required id="check_out_date" name="check_out" autocomplete="off" value="{{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control" placeholder="DD/MM/YYYY">
 							</div>
 							<div>
 								<label>Check out time</label>
 								<select required id="check_out_time" class="form-control" placeholder="hh:mm A">
-									<option value="" disabled>hh:mm A</option>
+									<option value="">hh:mm A</option>
 									<option value="12:00 AM" {{ old('check_out_time', $to_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 									<option value="12:30 AM" {{ old('check_out_time', $to_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
 									<option value="1:00 AM" {{ old('check_out_time', $to_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
@@ -149,7 +149,7 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i
 							</div>
 							<div>
 								<label>Name</label>
-								<input type="text" required="required" name="name" autocomplete="off" value="{{ $data['api']->history[0]->reserved_for }}" class="form-control name" placeholder="Customer name">
+								<input type="text" required name="name" autocomplete="off" value="{{ $data['api']->history[0]->reserved_for }}" class="form-control name" placeholder="Customer name">
 							</div>
 							<div>
 								<button id="btn_aval" class="btn btn-primary">Check Availability</button>

@@ -71,7 +71,7 @@
           <div class="tab-content">
             <!-- BEGIN: FLIGHT SEARCH -->
             <div role="tabpanel" class="tab-pane active" id="flight">
-              <form action="{{ url('reservation') }}" method="GET">
+              <form action="{{ url('reservation') }}" method="GET" id="searchform1">
                 {{-- <div class="col-md-12 product-search-title">Airport Parking</div> --}}
                 <div class="clearfix"></div>
                 <div class="col-md-2 col-sm-12 search-col-padding">
@@ -87,6 +87,7 @@
                   <label>Check In Date</label>
                   <div class="input-group">
                     <input type="text" required name="check_in_date" autocomplete="off" class="form-control" id="parking_check_in_date" placeholder="MM/DD/YYYY">
+                    <span class="error-message" id="error-parking_check_in_date" style="color: red; display: none;">This field is required.</span>
                   </div>
                 </div>
                 
@@ -151,6 +152,7 @@
                   <label>Check Out Date</label>
                   <div class="input-group">
                     <input type="text" required name="check_out_date" autocomplete="off" class="form-control" id="parking_check_out_date" placeholder="MM/DD/YYYY">
+                    <span class="error-message" id="error-parking_check_out_date" style="color: red; display: none;">This field is required.</span>
                   </div>
                 </div>
                 
@@ -251,7 +253,7 @@
 
             <!-- START: CRUISE SEARCH -->
             <div role="tabpanel" class="tab-pane" id="cruise">
-              <form action="{{ url('reservation') }}" method="GET">
+              <form action="{{ url('reservation') }}" method="GET" id="searchform2">
                 {{-- <div class="col-md-12 product-search-title">Cruise Parking</div> --}}
                 <div class="clearfix"></div>
                 <div class="col-md-2 col-sm-12 search-col-padding">
@@ -266,7 +268,8 @@
                 <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding sm-pa-right">
                   <label>Check In Date</label>
                   <div class="input-group">
-                    <input type="text" required="required" name="check_in_date" autocomplete="off" class="form-control" id="cruise_check_in_date" placeholder="MM/DD/YYYY">
+                    <input type="text" required name="check_in_date" autocomplete="off" class="form-control" id="cruise_check_in_date" placeholder="MM/DD/YYYY">
+                    <span class="error-message" id="error-cruise_check_in_date" style="color: red; display: none;">This field is required.</span>
                   </div>
                 </div>
                 
@@ -330,7 +333,8 @@
                 <div class="col-xs-6 col-md-2 col-sm-6 search-col-padding sm-pa-right">
                   <label>Check Out Date</label>
                   <div class="input-group">
-                    <input type="text" required="required" name="check_out_date" autocomplete="off" class="form-control" id="cruise_check_out_date" placeholder="MM/DD/YYYY">
+                    <input type="text" required name="check_out_date" autocomplete="off" class="form-control" id="cruise_check_out_date" placeholder="MM/DD/YYYY">
+                    <span class="error-message" id="error-cruise_check_out_date" style="color: red; display: none;">This field is required.</span>
                   </div>
                 </div>
                 
@@ -957,6 +961,39 @@
         $(".search-button").css("opacity", "0.7");
         $('.search-button').text('Finding...');
       });
+  });
+
+  function validateDatePickers(formId, datePickerIds) {
+      const form = document.getElementById(formId);
+      let valid = true;
+
+      datePickerIds.forEach(function (id) {
+          const datePicker = form.querySelector(`#${id}`);
+          const errorMessage = document.getElementById('error-' + id);
+
+          if (!datePicker.value) {
+              errorMessage.style.display = 'inline';
+              valid = false;
+          } else {
+              errorMessage.style.display = 'none';
+          }
+      });
+
+      return valid;
+  }
+
+  document.getElementById('searchform1').addEventListener('submit', function (event) {
+      const datePickerIds = ['parking_check_in_date', 'parking_check_out_date',];
+      if (!validateDatePickers('searchform1', datePickerIds)) {
+          event.preventDefault(); // Prevent form submission if validation fails
+      }
+  });
+
+  document.getElementById('searchform2').addEventListener('submit', function (event) {
+      const datePickerIds = [ 'cruise_check_in_date', 'cruise_check_out_date'];
+      if (!validateDatePickers('searchform2', datePickerIds)) {
+          event.preventDefault(); // Prevent form submission if validation fails
+      }
   });
 </script>
 @endpush
