@@ -37,9 +37,9 @@ class HomeController extends Controller
         if (Auth::check() && Auth::user()->role == 'admin') {
             return redirect('admin/dashboard');
         }
-        $airports = Airport::all();
-        $data['airport'] = $airports->where('cruise', false)->sortBy('name');
-        $data['cruise_port'] = $airports->where('cruise', true)->sortBy('name');
+        $airports = Airport::orderBy('name')->get();
+        $data['airport'] = $airports->where('cruise', false);
+        $data['cruise_port'] = $airports->where('cruise', true);
         $data['airports'] = $airports;
 
         return view('home', $data);

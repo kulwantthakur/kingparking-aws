@@ -783,10 +783,10 @@
   $usa_cruise=$airports->where('country', 'USA')->where('cruise', 1);
   $can_airports=$airports->where('country', 'CAN')->where('cruise', 0);
   
-  $first_column=$usa_airports->take(16);
-  $second_column=$usa_airports->skip(16)->take(16);
-  $third_column=$usa_airports->skip(32)->take(15);
-  $fourth_column=$usa_airports->skip(47)->take(15);
+  $first_column=$usa_airports->take(18);
+  $second_column=$usa_airports->skip(18)->take(18);
+  $third_column=$usa_airports->skip(36)->take(18);
+  $fourth_column=$usa_airports->skip(54)->take(18);
 @endphp
 <!-- BEGIN: HOW IT WORK -->
 <section id="how-it-work">
