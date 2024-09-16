@@ -107,7 +107,13 @@
                                         Guest
                                         @endif
                                     </td>
-                                    <td><a href="{{ url('reservation/manage-parking/'.base64_encode($r->reservation_number)) }}">{{ $r->reservation_number }}</a></td>
+                                    <td>
+                                        @if($r->api_data)
+                                            <a href="{{ route('reservation.manage',base64_encode($r->reservation_number)) }}">{{ $r->reservation_number }}</a>
+                                        @else
+                                            <a href="{{ route('reservation.manage-parking',base64_encode($r->reservation_number)) }}">{{ $r->reservation_number }}</a>
+                                        @endif
+                                    </td>
                                     <td>{{ $r->type }}</td>
                                     <td>{{ $r->transaction_id }}</td>
                                     @php
