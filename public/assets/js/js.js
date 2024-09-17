@@ -207,8 +207,22 @@ document.addEventListener('DOMContentLoaded', function() {
 		minimumResultsForSearch: Infinity
 	});
 
+	//Function to round time to the nearest future time
+	function getNearestFutureTime(minutesToAdd = 0) {
+		const now = new Date();
+		now.setMinutes(Math.ceil(now.getMinutes() / 30) * 30); // Round to nearest 30 minutes
+		now.setMinutes(now.getMinutes() + minutesToAdd); // Add extra minutes if needed
+		const hours = now.getHours();
+		const minutes = now.getMinutes();
+		const period = hours >= 12 ? "PM" : "AM";
+		const hours12 = hours % 12 === 0 ? 12 : hours % 12; // Convert to 12-hour format
+		const formattedTime = `${("0" + hours12).slice(-2)}:${("0" + minutes).slice(-2)} ${period}`;
+		return formattedTime;
+	}
+
 	//Function to filter time options
-	function filterTimeOptions(selector, baseTimeMinutes, enableAll) {
+	function filterTimeOptions(selector, baseTimeMinutes, enableAll, autoSelect) {
+		let autoSelected = false;
 		$(selector + ' option').each(function () {
 			const optionText = $(this).val();
 			if (optionText !== "") {
@@ -225,6 +239,11 @@ document.addEventListener('DOMContentLoaded', function() {
 					$(this).prop('disabled', true); // Disable past time options
 				} else {
 					$(this).prop('disabled', false); // Enable valid time options
+					if (autoSelect && !autoSelected) {
+						// Auto-select the nearest future time
+						$(selector).val(optionText).trigger('change');
+						autoSelected = true; // Mark that we auto-selected a time
+					}
 				}
 			}
 		});
@@ -246,27 +265,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
 			// Filter check-out time options based on check-in time
 			if (selectedDate.toDateString() === checkOutDate.toDateString()) {
-				filterTimeOptions(checkOutTimeSelector, checkInTimeMinutes, false);
+				filterTimeOptions(checkOutTimeSelector, checkInTimeMinutes, false, true);
 			} else {
-				filterTimeOptions(checkOutTimeSelector, null, true); // Enable all options if the date is different
+				filterTimeOptions(checkOutTimeSelector, null, true, true); // Enable all options if the date is different
 			}
 		}
 	}	
-
-	$('#parking_check_in_time').on('change', function() {
-		$('#parking_check_out_time').val(null).trigger('change');
-		futureTime('#parking_check_in_date', '#parking_check_out_date', '#parking_check_out_time', '#parking_check_in_time');
-	});
-	
-	$('#cruise_check_in_time').on('change', function() {
-		$('#cruise_check_out_time').val(null).trigger('change');
-		futureTime('#cruise_check_in_date', '#cruise_check_out_date', '#cruise_check_out_time', '#cruise_check_in_time');
-	});
-	
-	$('#check_in_time').on('change', function() {
-		$('#check_out_time').val(null).trigger('change');
-		futureTime('#check_in_date', '#check_out_date', '#check_out_time', '#check_in_time');
-	});
 		    
 	// Initialize the date picker
 	flatpickr("#parking_check_in_date, #cruise_check_in_date, #check_in_date", {
@@ -295,10 +299,10 @@ document.addEventListener('DOMContentLoaded', function() {
 					}
 				});	
 
-				filterTimeOptions("#parking_check_in_time", isToday ? currentTime : null);
+				filterTimeOptions("#parking_check_in_time", isToday ? currentTime : null, true, true);
 				$('#parking_check_in_time').select2('focus');
 				$('#parking_check_in_time').select2('open');
-				$('#parking_check_in_time').val(null).trigger('change');
+				// $('#parking_check_in_time').val(null).trigger('change');
 			}
 			else if(instance.element.id === "cruise_check_in_date") {
 				$('#cruise_check_out_date').val(dateStr);
@@ -312,10 +316,10 @@ document.addEventListener('DOMContentLoaded', function() {
 					}
 				});
 
-				filterTimeOptions("#cruise_check_in_time", isToday ? currentTime : null);
+				filterTimeOptions("#cruise_check_in_time", isToday ? currentTime : null, true, true);
 				$('#cruise_check_in_time').select2('focus');
 				$('#cruise_check_in_time').select2('open');
-				$('#cruise_check_in_time').val(null).trigger('change');
+				// $('#cruise_check_in_time').val(null).trigger('change');
 			} 
 			else if(instance.element.id === "check_in_date") {
 				$('#check_out_date').val(dateStr);
@@ -329,12 +333,27 @@ document.addEventListener('DOMContentLoaded', function() {
 					}
 				});
 				
-				filterTimeOptions("#check_in_time", isToday ? currentTime : null);
+				filterTimeOptions("#check_in_time", isToday ? currentTime : null, true, true);
 				$('#check_in_time').select2('focus');
 				$('#check_in_time').select2('open');
-				$('#check_in_time').val(null).trigger('change');
+				// $('#check_in_time').val(null).trigger('change');
 			}
 		},
+	});
+
+	$('#parking_check_in_time').on('change', function() {
+		// $('#parking_check_out_time').val(null).trigger('change');
+		futureTime('#parking_check_in_date', '#parking_check_out_date', '#parking_check_out_time', '#parking_check_in_time');
+	});
+	
+	$('#cruise_check_in_time').on('change', function() {
+		// $('#cruise_check_out_time').val(null).trigger('change');
+		futureTime('#cruise_check_in_date', '#cruise_check_out_date', '#cruise_check_out_time', '#cruise_check_in_time');
+	});
+	
+	$('#check_in_time').on('change', function() {
+		// $('#check_out_time').val(null).trigger('change');
+		futureTime('#check_in_date', '#check_out_date', '#check_out_time', '#check_in_time');
 	});
 
 	var parkCheckInDate = $('#parking_check_in_date').val();
@@ -377,7 +396,7 @@ document.addEventListener('DOMContentLoaded', function() {
 			minDate:new Date($('#check_in_date').val()),
 			disableMobile: true,
 			onOpen: function(selectedDates, dateStr, instance) {
-					futureTime('#check_in_date', '#check_out_date', '#check_out_time', '#check_in_time');
+				futureTime('#check_in_date', '#check_out_date', '#check_out_time', '#check_in_time');
 			},
 			onClose: function(selectedDates, dateStr, instance) {            
 				futureTime('#check_in_date', '#check_out_date', '#check_out_time', '#check_in_time');            
@@ -439,7 +458,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 0);
     });
 
-	$('#cruise_check_in_time').on('change', function() {
+	$('#cruise_check_in_time').on('input', function() {
 		setTimeout(function() {
             $('#cruise_check_out_date').focus();
         }, 0);
