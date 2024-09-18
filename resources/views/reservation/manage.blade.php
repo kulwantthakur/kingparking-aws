@@ -33,11 +33,11 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i
 							<input type="hidden" name="id" value="{{ $data['api']->reservation_number }}">
 							<div>
 								<label>Check in date</label>
-								<input type="text" required id="check_in_date" name="check_in" autocomplete="off" value="{{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control" placeholder="DD/MM/YYYY">
+								<input type="text" required id="check_in_date" name="check_in_date" autocomplete="off" value="{{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control check_in_date" placeholder="DD/MM/YYYY">
 							</div>
 							<div>
 								<label>Check in time</label>
-								<select required id="check_in_time" class="form-control" placeholder="hh:mm A">
+								<select required name="check_in_time" id="check_in_time" class="form-control check_in_time" placeholder="hh:mm A">
 									<option value="" >hh:mm A</option>
 									<option value="12:00 AM" {{ old('check_in_time', $from_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 									<option value="12:30 AM" {{ old('check_in_time', $from_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
@@ -91,11 +91,11 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i
 							</div>
 							<div>
 								<label>Check out date</label>
-								<input type="text" required id="check_out_date" name="check_out" autocomplete="off" value="{{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control" placeholder="DD/MM/YYYY">
+								<input type="text" required id="check_out_date" name="check_out_date" autocomplete="off" value="{{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control check_in_out" placeholder="DD/MM/YYYY">
 							</div>
 							<div>
 								<label>Check out time</label>
-								<select required id="check_out_time" class="form-control" placeholder="hh:mm A">
+								<select name="check_out_time" required id="check_out_time" class="form-control check_out_time" placeholder="hh:mm A">
 									<option value="">hh:mm A</option>
 									<option value="12:00 AM" {{ old('check_out_time', $to_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
 									<option value="12:30 AM" {{ old('check_out_time', $to_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
