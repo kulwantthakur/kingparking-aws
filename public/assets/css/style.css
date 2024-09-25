@@ -7542,7 +7542,7 @@ h5 {
     background-color: darkblue;
     color: white;
     border-radius: 8px;
-    margin: 15px;
+    margin: 15px 0px;
     padding: 10px;
 }
 .select_type_button small{

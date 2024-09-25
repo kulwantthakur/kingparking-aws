@@ -4,7 +4,7 @@
 		<input type="hidden" name="location_id" id="location_id">
 		<input type="hidden" name="go_to" id="go_to">
 		<input type="hidden" name="api_location" id="api_location">
-		<form method="GET" action="{{ url('reservation') }}">
+		<form method="GET" action="{{ url('reservation') }}" id="changeform">
 			<div class="col-md-2 col-sm-12 col-xs-12">
 				<div class="form-gp">
 					<label>Departure Airport</label>
@@ -39,9 +39,10 @@
 			<div class="col-md-2 col-sm-6 col-xs-6 sm-pa-right">
 				<label>Check In Date</label>
 				<div class="input-group">
-					<input type="text" required="required" name="check_in_date" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_in_date')) }}" class="form-control" id="parking_check_in_date" placeholder="MM/DD/YYYY">
+					<input type="text" required name="check_in_date" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_in_date')) }}" class="form-control" id="parking_check_in_date" placeholder="MM/DD/YYYY">
 					<span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span>
 				</div>
+				<span class="error-message" id="error-parking_check_in_date" style="color: red; display: none;">This field is required.</span>
 			</div>
 			  
 			  <div class="col-md-2 col-sm-6 col-xs-6 sm-pa-left">
@@ -105,9 +106,10 @@
 			  <div class="col-md-2 col-sm-6 col-xs-6 sm-pa-right">
 				<label>Check Out Date</label>
 				<div class="input-group">
-				  <input type="text" required="required" name="check_out_date" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_out_date')) }}" class="form-control" id="parking_check_out_date" placeholder="MM/DD/YYYY">
+				  <input type="text" required name="check_out_date" autocomplete="off" value="{{ Helpers::formatDate(Request::query('check_out_date')) }}" class="form-control" id="parking_check_out_date" placeholder="MM/DD/YYYY">
 				  <span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span>
 				</div>
+				<span class="error-message" id="error-parking_check_out_date" style="color: red; display: none;">This field is required.</span>
 			  </div>
 			  
 			  <div class="col-md-2 col-sm-6 col-xs-6 sm-pa-left">
@@ -212,3 +214,30 @@
 	</div>
 </div>
 <!-- END: MODIFY SEARCH -->
+<script type="text/javascript">  
+	function validateDatePickers(formId, datePickerIds) {
+		const form = document.getElementById(formId);
+		let valid = true;
+
+		datePickerIds.forEach(function (id) {
+			const datePicker = form.querySelector(`#${id}`);
+			const errorMessage = document.getElementById('error-' + id);
+
+			if (!datePicker.value) {
+				errorMessage.style.display = 'inline';
+				valid = false;
+			} else {
+				errorMessage.style.display = 'none';
+			}
+		});
+
+		return valid;
+	}
+
+	document.getElementById('changeform').addEventListener('submit', function (event) {
+		const datePickerIds = ['parking_check_in_date', 'parking_check_out_date',];
+		if (!validateDatePickers('changeform', datePickerIds)) {
+			event.preventDefault(); // Prevent form submission if validation fails
+		}
+	});
+</script>
