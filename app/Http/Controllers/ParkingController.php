@@ -150,12 +150,11 @@ class ParkingController extends Controller
             $expiry = $request->expiry_month.'-'.$request->expiry_year;
             $user = User::find($user_id);
 
-            Log::info('User ID : '.$user_id);
-
             if (! empty($user->customer_profile_id) && ! empty($user->payment_profile_id)) {
                 $this->authorizeUpdateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
             } else {
                 $response = $this->authorizeCreateCustomerProfile($user, $request->card_number, $expiry, $request->cvc);
+
                 if (($response != null) && ($response->getMessages()->getResultCode() == 'Ok')) {
                     $paymentProfiles = $response->getCustomerPaymentProfileIdList();
                     $user->customer_profile_id = $response->getCustomerProfileId();
@@ -174,18 +173,23 @@ class ParkingController extends Controller
             $pay_now = $res['grand_total'];
 
             //coupon
-            $coupon_applied = 0;
-            if ($request->has('coupon')) {
-                $coupon = Coupon::where('coupon', $request->coupon)->where('status', false)->first();
-                if ($coupon && $coupon->status == 0) {
-                    $pay_now = (float) $pay_now - (float) $res['service_fee'];
-                    $res['pay_now'] = $pay_now;
-                    $res['grand_total'] = (float) $res['grand_total'] - (float) $res['service_fee'];
+            $couponApplied = false;
+            if ($request->filled('coupon')) {
+                $coupon = Coupon::where('coupon', $request->coupon)
+                                ->where('status', false)
+                                ->first();
+
+                if ($coupon && (!$coupon->location_id || $coupon->location_id == $res['location']->id)) {
+                    $payNow = (float) $pay_now - $coupon->price;
+                    $res['pay_now'] = $payNow;
+                    $res['grand_total'] -= $coupon->price;
                     $res['coupon'] = $request->coupon;
+
                     Session::put('booking', $res);
-                    $coupon_applied = 1;
+                    $couponApplied = true;
                 }
             }
+
 
             $convertedAmount = Helpers::convertTo($res['location']->currency_code, (string) $pay_now);
 
@@ -205,7 +209,7 @@ class ParkingController extends Controller
                 return back()->withInput();
             }
 
-            if ($coupon_applied == 1) {
+            if ($couponApplied) {
                 $coupon->status = true;
                 $coupon->reservation_id = $reservation->id;
                 $coupon->save();
@@ -392,12 +396,12 @@ class ParkingController extends Controller
         $daysDifference = $numberOfDays - (Carbon::parse($res->check_in)->diffInDays(Carbon::parse($res->check_out)) + 1);
         $sub_total = number_format($numberOfDays * $location->price * $spots, 2);
 
-        $grand_total = (float) $sub_total;
-        if (is_null($res->coupon)) {
-            $grand_total += (float) Helpers::getServiceFee($location->currency_code);
+        $grand_total = (float)$sub_total + (float)Helpers::getServiceFee($location->currency_code);
+        if (!is_null($res->coupon)) {
+            $grand_total = $grand_total - $res->coupon->price;
         }
 
-        $pay_now = number_format($grand_total - (float) $res->paid, 2);
+        $pay_now = number_format($grand_total - (float)$res->paid, 2);
 
         if ($refundable == false && $pay_now < 0) {
             $pay_now = 0;

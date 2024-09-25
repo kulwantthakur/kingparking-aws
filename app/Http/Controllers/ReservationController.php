@@ -304,7 +304,7 @@ class ReservationController extends Controller
         }
 
         try {
-            //DB::beginTransaction();
+            DB::beginTransaction();
             $res = Session::get('reservation');
             $res['card_number'] = $request->card_number;
             Session::put('reservation', $res);
@@ -333,13 +333,13 @@ class ReservationController extends Controller
             //create reservation
             $data = $this->repo->confirmReservation($request->all());
 
-            //DB::commit();
+            DB::commit();
 
             return view('reservation/thankyou', $data);
 
         } catch (\Exception $e) {
-            //DB::rollBack();
-            report($e);
+            DB::rollBack();
+            //report($e);
             Session::flash('msg', ['error', $e->getMessage()]);
             Log::info('Reservation Exception error: '.$e->getMessage().' on Line: '.$e->getLine());
 

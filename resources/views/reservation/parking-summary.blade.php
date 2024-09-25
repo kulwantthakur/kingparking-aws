@@ -534,11 +534,11 @@
             let coupon = $('#coupon').val();
             $.ajax({
                 type: "GET",
-                url: "{{ url('verify-coupon') }}/" + coupon,
-                success: function (res) {
-                    if (res == 0) {
+                url: "{{ url('verify-coupon') }}/" + coupon + "?location_id={{ Request::get('location') }}",
+                success: function (response) {
+                    if (response.status == 0) {
                         $('#btn-coupon').text('Verified');
-                        $('#coupon_msg').html('<lable class="text-success">Congratulations! You will save $5 on your reservation.</label>');
+                        $('#coupon_msg').html('<lable class="text-success">Congratulations! You will save <b>$' + response.price + '</b> on your reservation.</label>');
                     } else {
                         $('#btn-coupon').text('Try Again!');
                         $('#coupon_msg').html('<lable class="text-danger">Sorry, The coupon code is not valid.</label>');
