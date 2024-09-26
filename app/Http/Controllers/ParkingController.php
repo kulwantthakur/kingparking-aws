@@ -170,9 +170,6 @@ class ParkingController extends Controller
             //end customer profile
 
             //charge customer
-            $pay_now = $res['grand_total'];
-
-            //coupon
             $couponApplied = false;
             if ($request->filled('coupon')) {
                 $coupon = Coupon::where('coupon', $request->coupon)
@@ -180,8 +177,6 @@ class ParkingController extends Controller
                                 ->first();
 
                 if ($coupon && (!$coupon->location_id || $coupon->location_id == $res['location']->id)) {
-                    $payNow = (float) $pay_now - $coupon->price;
-                    $res['pay_now'] = $payNow;
                     $res['grand_total'] -= $coupon->price;
                     $res['coupon'] = $request->coupon;
 
@@ -191,7 +186,7 @@ class ParkingController extends Controller
             }
 
 
-            $convertedAmount = Helpers::convertTo($res['location']->currency_code, (string) $pay_now);
+            $convertedAmount = Helpers::convertTo($res['location']->currency_code, $res['grand_total']);
 
             $transaction_id = 0;
             $charge_response = $this->chargeCustomer($user, $convertedAmount, $reservation->id);
@@ -224,7 +219,7 @@ class ParkingController extends Controller
                     [
                         'reservation_number' => $reservation_number,
                         'total_price' => $res['grand_total'],
-                        'paid' => $pay_now,
+                        'paid' => $res['grand_total'],
                         'paid_usd' => $convertedAmount,
                         'transaction_id' => $transaction_id,
                         'email_data' => '',
@@ -232,7 +227,7 @@ class ParkingController extends Controller
                     ]
                 );
 
-                $emailData = $this->transformConfirmParkingEmailData($reservation->refresh(), $pay_now, $res['sub_total']);
+                $emailData = $this->transformConfirmParkingEmailData($reservation->refresh(), $res['sub_total'], $res['grand_total']);
 
                 Mail::to(env('KP_EMAIL'))
                     ->cc($email)
@@ -428,7 +423,6 @@ class ParkingController extends Controller
 
     public function update(Request $request)
     {
-
         try {
             DB::beginTransaction();
             $reservation = Reservation::with('user', 'ownLocation')
