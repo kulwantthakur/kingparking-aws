@@ -501,7 +501,7 @@ class ReservationController extends Controller
 
         $checkin = $res->check_in;
         //2022-03-15 21:41:00
-        $new_checkin = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in)->format('Y-m-d H:i:s');
+        $new_checkin = Carbon::createFromFormat('m-d-Y H:i A', $request->check_in_date)->format('Y-m-d H:i:s');
         //03-15-2022 11:33 PM
         $today = date('Y-m-d H:i:s');
         //03-15-2022 06:03 PM
@@ -512,7 +512,7 @@ class ReservationController extends Controller
         }
         $guest_array = Helpers::guestsArray($rooms, $dates->number_of_guests);
         $from = $new_checkin;
-        $to = Carbon::createFromFormat('m-d-Y H:i a', $request->check_out)->format('Y-m-d H:i:s');
+        $to = Carbon::createFromFormat('m-d-Y H:i a', $request->check_out_date)->format('Y-m-d H:i:s');
 
         $data['items'][0]['type'] = $dates->type_type;
         $data['items'][0]['from_date'] = $from;
