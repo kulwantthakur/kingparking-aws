@@ -304,7 +304,7 @@ class ReservationController extends Controller
         }
 
         try {
-            //DB::beginTransaction();
+            DB::beginTransaction();
             $res = Session::get('reservation');
             $res['card_number'] = $request->card_number;
             Session::put('reservation', $res);
@@ -333,13 +333,13 @@ class ReservationController extends Controller
             //create reservation
             $data = $this->repo->confirmReservation($request->all());
 
-            //DB::commit();
+            DB::commit();
 
             return view('reservation/thankyou', $data);
 
         } catch (\Exception $e) {
-            //DB::rollBack();
-            report($e);
+            DB::rollBack();
+            //report($e);
             Session::flash('msg', ['error', $e->getMessage()]);
             Log::info('Reservation Exception error: '.$e->getMessage().' on Line: '.$e->getLine());
 
@@ -695,49 +695,50 @@ class ReservationController extends Controller
         }
     }
 
+    // Thank you page for the ads manager testing purpose
     public function thankyou(Request $request)
     {
-        if (! $request->has('code') && $request->code !== 'P27032E') {
-            return redirect('/');
-        }
-        // Function to generate a random email address
-        function generateRandomEmail()
-        {
-            $domains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'example.com'];
-            $randomString = substr(md5(mt_rand()), 0, 7);
-            $randomDomain = $domains[array_rand($domains)];
+        // if (! $request->has('code') && $request->code !== 'P27032E') {
+        //     return redirect('/');
+        // }
+        // // Function to generate a random email address
+        // function generateRandomEmail()
+        // {
+        //     $domains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'example.com'];
+        //     $randomString = substr(md5(mt_rand()), 0, 7);
+        //     $randomDomain = $domains[array_rand($domains)];
 
-            return $randomString.'@'.$randomDomain;
-        }
+        //     return $randomString.'@'.$randomDomain;
+        // }
 
-        // Function to generate a random phone number
-        function generateRandomPhone()
-        {
-            $digits = '0123456789';
-            $phoneNumber = '';
-            for ($i = 0; $i < 10; $i++) {
-                $phoneNumber .= $digits[rand(0, 9)];
-            }
+        // // Function to generate a random phone number
+        // function generateRandomPhone()
+        // {
+        //     $digits = '0123456789';
+        //     $phoneNumber = '';
+        //     for ($i = 0; $i < 10; $i++) {
+        //         $phoneNumber .= $digits[rand(0, 9)];
+        //     }
 
-            return $phoneNumber;
-        }
+        //     return $phoneNumber;
+        // }
 
-        // Function to generate a unique reservation number
-        function generateUniqueReservationNumber()
-        {
-            $prefix = 'RKP';
-            $uniqueString = substr(md5(uniqid(mt_rand(), true)), 0, 6);
+        // // Function to generate a unique reservation number
+        // function generateUniqueReservationNumber()
+        // {
+        //     $prefix = 'RKP';
+        //     $uniqueString = substr(md5(uniqid(mt_rand(), true)), 0, 6);
 
-            return $prefix.$uniqueString;
-        }
+        //     return $prefix.$uniqueString;
+        // }
 
-        $data = [
-            'reservation_number' => generateUniqueReservationNumber(),
-            'email' => generateRandomEmail(),
-            'phone' => generateRandomPhone(),
-            'grand_total' => rand(1, 100),
-        ];
+        // $data = [
+        //     'reservation_number' => generateUniqueReservationNumber(),
+        //     'email' => generateRandomEmail(),
+        //     'phone' => generateRandomPhone(),
+        //     'grand_total' => rand(1, 100),
+        // ];
 
-        return view('reservation/thankyou', $data);
+        return view('reservation/thankyou');
     }
 }

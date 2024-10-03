@@ -705,8 +705,8 @@
             $.ajax({
                 type: "GET",
                 url: "{{ url('verify-coupon') }}/" + coupon,
-                success: function (res) {
-                    if (res == 0) {
+                success: function (response) {
+                    if (response.status == 0) {
                         $('#btn-coupon').text('Verified');
                         $('#coupon_msg').html('<lable class="text-success">Congratulations! You will save $5 on your reservation.</label>');
                     } else {

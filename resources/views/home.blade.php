@@ -736,6 +736,12 @@
 </section>
 <!--END: HOW IT WORK -->
 
+<!-- START: Packages Section -->
+
+@include('partials.packages')
+
+<!-- END: Packages Section -->
+
 <!-- START: WHY CHOOSE US SECTION -->
 <section id="why-choose-us">
   <div class="row choose-us-row">

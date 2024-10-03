@@ -43,7 +43,7 @@ if($data['action']=="create"){
 			<th style="color: green;">
 				Coupon Code: {{ $data['coupon']['coupon'] }}
 			</th>
-			<td style="color: green;">-{{ $currency . number_format($data['reservation']['service_fee'] ?? 0, 2) }}</td>
+			<td style="color: green;">-{{ $currency . number_format($data['coupon']['price'] ?? 0, 2) }}</td>
 		</tr>
 		@endif
 		<tr>

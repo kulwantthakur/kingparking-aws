@@ -78,8 +78,8 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 
     //common route
     Route::middleware('throttle:20,1')->group(function () {
-        Route::post('confirm', 'ReservationController@confirmReservation');
-        Route::post('confirm-booking', 'ParkingController@confirmReservation');
+        Route::post('confirm', 'ReservationController@confirmReservation')->name('confirm');
+        Route::post('confirm-booking', 'ParkingController@confirmReservation')->name('confirm-booking');
 
         //        Route::get('confirm', 'ReservationController@thankyou');
         //        Route::get('confirm-booking', 'ReservationController@thankyou');
