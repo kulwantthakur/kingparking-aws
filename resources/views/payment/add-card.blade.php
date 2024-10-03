@@ -40,8 +40,8 @@
         @else
         <input required name="agree" {{ old('agree') == 'on' ? 'checked' : '' }} type="checkbox">
         <label for="agree">I agree to reservation <a class="text-blue" href="#" onclick="openModal('cancelPolicy')">cancellation policy</a></label>
-        {{-- <div class="g-recaptcha" data-sitekey="6LdMTiwpAAAAADBSLZ3MGk3iMD5ugX3kQyR3knp7"></div>
-        <div class="re-captcha text-danger">Please Verify the reCaptcha and then click "Confirm Booking"</div> --}}
+        <div class="g-recaptcha" data-sitekey="6LdMTiwpAAAAADBSLZ3MGk3iMD5ugX3kQyR3knp7"></div>
+        <div class="re-captcha text-danger">Please Verify the reCaptcha and then click "Confirm Booking"</div>
         <input type="hidden" value="" name="ozi_code">
         <button id="confirm_booking" type="submit">CONFIRM BOOKING <i class="fa fa-chevron-right"></i></button>
         <p id="confirm_text"></p>
