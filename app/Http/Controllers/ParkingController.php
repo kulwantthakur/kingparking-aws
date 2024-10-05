@@ -394,6 +394,9 @@ class ParkingController extends Controller
         $grand_total = (float)$sub_total + (float)Helpers::getServiceFee($location->currency_code);
         if (!is_null($res->coupon)) {
             $grand_total = $grand_total - $res->coupon->price;
+            if($numberOfDays < $res->coupon->day) {
+                return response()->json(['status' => 0, 'message' => 'Booking days should be equal or greater than coupon days.']);
+            }
         }
 
         $pay_now = number_format($grand_total - (float)$res->paid, 2);
@@ -418,7 +421,7 @@ class ParkingController extends Controller
         $data['refundable'] = $refundable;
         Session::put('booking_update', $data);
 
-        return $data;
+        return response()->json(['status' => 1, 'data' => $data]);
     }
 
     public function update(Request $request)

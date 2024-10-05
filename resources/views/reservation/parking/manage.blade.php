@@ -154,7 +154,7 @@
                         <div class="col-lg-6">
                             <div class="mrg-top-30">
                                 <h3>Calculations</h3>
-                                <div id="msg">Check availability to see calculations</div>
+                                <div id="msg" class="text-danger">Check availability to see calculations</div>
                                 <table class="table" id="table">
                                 </table>
                                 <div id="continue" class="hidden text-right"><hr> <button data-toggle="modal" data-target="#confirm" href="#" class="btn btn-primary">
@@ -258,10 +258,14 @@
 			data : formData,
 			success: function(res) {
 				$("#msg").empty();
-				if(res){
-					confirmModal(res);
-					$("#table").html(makeCalculation(res));
+				if(res.status){
+					confirmModal(res.data);
+					$("#table").html(makeCalculation(res.data));
 					$("#continue").removeClass('hidden');
+				}else{
+					$("#table").empty();
+					$("#continue").addClass('hidden');
+					$("#msg").html(res.message);
 				}
 				$("#btn_aval").attr('disabled', false);
 			},
