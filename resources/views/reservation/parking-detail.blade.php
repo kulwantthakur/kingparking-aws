@@ -103,16 +103,16 @@
 							</div> --}}
 						</div>	
 
-						<div id="ammenties" class="tab-pane fade">
+						{{-- <div id="ammenties" class="tab-pane fade">
 							<div class="ammenties-4">
 								<h4 class="tab-heading">Ammenties</h4>
-								{{-- @foreach($location->amenities as $am)
+								@foreach($location->amenities as $am)
 								@if($am->type!="room")
 								<div class="col-md-4 col-xs-6">
 									<p><i class="fa fa-check-square-o"></i>{{ $am->display_name }}</p>
 								</div>
 								@endif
-								@endforeach --}}
+								@endforeach
 							</div>
 						</div>
 
@@ -130,10 +130,16 @@
 									<button type="submit" class="btn btn-default submit-review">Submit</button>
 								</div>
 							</form>
-						</div>
+						</div> --}}
 
 					</div>
 				</div>
+
+				<div>
+					<h3 class="tab-heading">Direction on Map</h3><hr>
+					<div id="google-map"></div>
+				</div>
+				
 			</div>
 			<div class="col-md-4 hotel-detail-sidebar">
 				<div class="col-md-12 sidebar-wrapper clear-padding">
@@ -166,5 +172,27 @@
 		</div>
 	</div>
 <!-- END: ROOM GALLERY -->
-
 @endsection
+
+@push('script')
+<script>
+	$(document).ready(function() {
+			let latitude = '{{ $location->latitude }}';
+			let longitude = '{{ $location->longitude }}';
+			
+			// Generate the Google Maps iframe URL
+			let googleMapIframe = `
+				<iframe 
+					width="100%" 
+					height="400" 
+					frameborder="0" 
+					style="border:0" 
+					src="https://www.google.com/maps?q=${latitude},${longitude}&hl=es;z=14&output=embed" 
+					allowfullscreen>
+				</iframe>`;
+			
+			// Insert the iframe into the div
+			$('#google-map').html(googleMapIframe);
+	});
+</script>
+@endpush

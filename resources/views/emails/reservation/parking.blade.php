@@ -101,6 +101,8 @@ if($data['action']=="create"){
 </p>
 <hr>
 <p>{!! $data['location']['description'] !!}</p>
+<h4>Map Directions</h4>
+<p>Direction to the parking facility, <a href="https://www.google.com/maps?q={{$data['location']['latitude']}},{{$data['location']['longitude']}}" target="_blank">Click Here</a>. For help with directions, please contact the parking facility at the phone number above</p>
 <p>Thank you for using King Parking Services</p>
 </div>
 @endcomponent
