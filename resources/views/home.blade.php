@@ -738,7 +738,6 @@
 
 <!-- START: Packages Section -->
 
-@include('partials.packages')
 
 <!-- END: Packages Section -->
 
