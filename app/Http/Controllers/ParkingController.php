@@ -29,6 +29,13 @@ class ParkingController extends Controller
         Log::info('own location detail page Url: '.url()->full());
         $data['location'] = Location::find($request->location);
 
+        if ($request->has('go_to') && $request->go_to == 'summary') {
+            $queryParams = $request->query();
+            
+            $urlWithQuery = url('reservation/parking') . '?' . http_build_query($queryParams);
+            return redirect($urlWithQuery);
+        }
+        
         return view('reservation.parking-detail', $data);
     }
 
