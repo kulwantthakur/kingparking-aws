@@ -132,6 +132,7 @@
                         @else
                            <li><a href="{{ route('login') }}">Login</a></li>
                            <li><a href="{{ route('register') }}"><i class="fa fa-sign-in"></i>Register</a></li>
+                           <li><a href="{{ route('otp.login') }}"><i class="fa fa-sign-in"></i>Guest</a></li>
                         @endif
                         </ul>
                         </li>

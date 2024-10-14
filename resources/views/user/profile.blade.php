@@ -139,7 +139,12 @@
 							<h3>All Bookings</h3><hr>
 							@foreach($data[0]->reservation as $d)
 							<div class="item-entry">
-							<span>Reservation #: {{ $d->reservation_number }}</span>
+							{{-- <span>Reservation #: {{ $d->reservation_number }}</span> --}}
+							@if($d->api_data)
+								<span><a href="{{ route('reservation.manage',base64_encode($d->reservation_number)) }}" style="color:white">Reservation #: {{ $d->reservation_number }}</a></span>
+							@else
+								<span><a href="{{ route('reservation.manage-parking',base64_encode($d->reservation_number)) }}" style="color:white">Reservation #: {{ $d->reservation_number }}</a></span>
+							@endif
 							@php
 							$location = $d->location; //\App\Models\Location::where('id', $d->location_id)->first();
 							@endphp
