@@ -180,8 +180,8 @@
 									<div class="item-footer">
 										<p><strong>Reservation Date: {{ Helpers::getStringDate($d->created_at) }}</strong>
 											<strong class="pull-right">
-												Already Paid: {{ Helpers::getCurrency($d->currency_code)."".$d->paid }}<br>
-												Order Total: {{ Helpers::getCurrency($d->currency_code)."".$d->total_price }}
+												Already Paid: {{ Helpers::getCurrency($d->currency_code)."".number_format($d->paid,2) }}<br>
+												Order Total: {{ Helpers::getCurrency($d->currency_code)."".number_format($d->total_price,2) }}
 											</strong></p>
 									</div>
 									<div class="clearfix"></div>
