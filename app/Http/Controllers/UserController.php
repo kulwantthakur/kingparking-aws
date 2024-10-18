@@ -7,6 +7,8 @@ use Auth;
 use Hash;
 use Illuminate\Http\Request;
 use Session;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Cache;
 
 class UserController extends Controller
 {
@@ -59,6 +61,50 @@ class UserController extends Controller
         Session::flash('msg', ['success', 'Info updated successfully!']);
 
         return back();
+    }
+
+    public function otpLogin() {
+        return view('auth.otp_login');
+    }
+
+    public function sendOtp(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+        $user = User::where('email', $request->email)->first();
+        if (!$user) {
+            return back()->with('error', 'User not found.');
+        }
+
+        $otp = rand(100000, 999999);
+        Cache::put('otp_' . $request->email, $otp, 300); // OTP valid for 5 minutes
+        Mail::raw("Your OTP is: $otp \nThis OTP is valid for only 5 minutes.", function ($message) use ($request) {
+            $message->to($request->email)
+                    ->subject('Your OTP Code for Update/Cancel the reservation');
+        });
+
+        return back()->with(['email' => $request->email, 'success' => 'OTP has been sent to your email.']);
+    }
+
+    public function verifyOtp(Request $request)
+    {
+        $request->validate([
+            'otp' => 'required|numeric',
+            'email' => 'required|email',
+        ]);
+
+        $cachedOtp = Cache::get('otp_' . $request->email);
+        if ($cachedOtp == $request->otp) {
+            $user = User::where('email', $request->email)->first();
+
+            if ($user) {
+                Auth::login($user);
+                return redirect()->intended('profile'); 
+            } else {
+                return back()->with('error', 'User not found.');
+            }
+        } else {
+            return back()->with('error', 'Invalid OTP.');
+        }
     }
 
     public function join()

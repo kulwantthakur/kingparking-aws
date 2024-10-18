@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -85,6 +86,10 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
         //        Route::get('confirm-booking', 'ReservationController@thankyou');
     });
 });
+
+Route::get('otp-login',  [UserController::class, 'otpLogin'])->name('otp.login');
+Route::post('otp-send', [UserController::class, 'sendOtp'])->name('otp.send');
+Route::post('otp-verify', [UserController::class, 'verifyOtp'])->name('otp.verify');
 
 //bundle reservation route
 //Route::name('bundle.')->prefix('bundle')->group(function () {
