@@ -16,7 +16,7 @@
                 @elseif(!empty($res->canceled_at))
                     <h3 class="text-danger text-center">This reservation is already canceled.</h3>
                @elseif(\Carbon\Carbon::parse($res->check_out)->isPast())
-                   <h3 class="text-danger text-center">The reservation was for past dates.</h3>
+                   <h3 class="text-danger text-center">The check-in date and time must be after current time.</h3>
                    <p class="text-center">From: {{ Helpers::getStringDate($res->check_in, "Y-m-d H:i:s") }} <br>To: {{ Helpers::getStringDate($res->check_out, "Y-m-d H:i:s") }}</p>
                 @else
 				
