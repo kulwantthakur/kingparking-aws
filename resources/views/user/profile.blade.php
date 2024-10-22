@@ -139,7 +139,6 @@
 							<h3>All Bookings</h3><hr>
 							@foreach($data[0]->reservation as $d)
 							<div class="item-entry">
-							{{-- <span>Reservation #: {{ $d->reservation_number }}</span> --}}
 							@if($d->api_data)
 								<span><a href="{{ route('reservation.manage',base64_encode($d->reservation_number)) }}" style="color:white">Reservation #: {{ $d->reservation_number }}</a></span>
 							@else
@@ -169,9 +168,14 @@
 											@endif
 										</div>
 										<div class="col-md-4 col-sm-4">
-											<div class="pull-right">
+											<div class="pull-right">										
 											@if(!\Carbon\Carbon::parse($d->check_in)->isPast() && $d->status)
-											<a id="btn{{ $d->reservation_number }}" class="btn-primary" onclick="cancel('{{ $d->reservation_number }}');" href="javascript:void(0);">Cancel</a>
+												<a id="btn{{ $d->reservation_number }}" class="btn btn-danger" style="background:rgb(242, 61, 61)" onclick="cancel('{{ $d->reservation_number }}');" href="javascript:void(0);">Cancel</a>
+												@if($d->api_data)
+													<a class="btn-success" href="{{ route('reservation.manage',base64_encode($d->reservation_number)) }}" style="color:white; background: #5cb85c">Update</a>
+												@else
+													<a class="btn-success" href="{{ route('reservation.manage-parking',base64_encode($d->reservation_number)) }}" style="color:white; background: #5cb85c">Update</a>
+												@endif
 											@endif
 											{{-- <a class="btn-success" href="{{ url('edit')."/".$d->reservation_number }}">Update</a> --}}
 											</div>
@@ -185,6 +189,13 @@
 											</strong></p>
 									</div>
 									<div class="clearfix"></div>
+									<div class="row">
+										<div class="col-sm-12">
+											@if(\Carbon\Carbon::parse($d->check_in)->isPast() && $d->status)
+												<h5 class="text-danger">Unable to modify or cancel the reservation. The check-in date and time have already passed.</h5>
+											@endif
+										</div>
+									</div>
 								</div>
 							</div>
 							@endforeach

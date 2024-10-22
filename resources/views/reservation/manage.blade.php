@@ -23,7 +23,7 @@ $to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i
 		@elseif($data['api']->cancelled==1)
 			<h3 class="text-danger text-center">This reservation is already cancelled.</h3>
 		@elseif(\Carbon\Carbon::parse($dates->to_date)->isPast())
-			<h3 class="text-danger text-center">The reservation was in past dates.</h3>
+			<h3 class="text-danger text-center">The check-in date and time must be after current time.</h3>
 			<p class="text-center">From: {{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s")  }} <br>To: {{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s")  }}</p>
 		@else
 			<div class="booking-form row">	
