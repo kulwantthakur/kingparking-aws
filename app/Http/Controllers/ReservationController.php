@@ -407,7 +407,7 @@ class ReservationController extends Controller
                 $response = $this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number,
                     $res->getPayment()->getCreditCard()->getExpirationDate());
 
-                if (($response != null) && ($response->getMessages()->getResultCode() == '1')) {
+                if (($response != null) && ($response->getMessages()->getResultCode() == 'Ok')) {
                     $code = $response->getMessages()->getResultCode();
                     $msg_text = 'Refund processed successfully';
                 } else {
@@ -419,7 +419,7 @@ class ReservationController extends Controller
             } else {
                 //void
                 $response = $this->authorizeVoidTransaction($reservation->transaction_id);
-                if (($response != null) && ($response->getMessages()->getResultCode() == '1')) {
+                if (($response != null) && ($response->getMessages()->getResultCode() == 'Ok')) {
                     $code = $response->getMessages()->getResultCode();
                     $msg_text = 'Transaction voided successfully';
                     //return "Transaction voided successfully";
@@ -438,8 +438,9 @@ class ReservationController extends Controller
                 'res_data' => $res_data,
                 'card_number' => $card_number,
             ];
+            $tomail = $res_data->history[0]->email;
             Mail::to(env('KP_EMAIL'))
-                ->cc($res_data->history[0]->email)
+                ->cc($tomail)
                 ->send(new \App\Mail\CancelReservation($data, $location));
             //}
 
