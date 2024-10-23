@@ -161,7 +161,7 @@
 											<p>Booking Type: <i style="text-transform: capitalize;">{{ $d->type }}</i> </p>
 										</div>
 										<div class="col-md-2 col-sm-2" id="status{{ $d->reservation_number }}">
-											@if($d->status)
+											@if($d->status=='confirmed')
 											<p class="confirmed"><i class="fa fa-check"></i>Confirmed</p>
 											@else
 											<p class="failed"><i class="fa fa-times"></i>Cancelled</p>
@@ -169,12 +169,12 @@
 										</div>
 										<div class="col-md-4 col-sm-4">
 											<div class="pull-right">										
-											@if(!\Carbon\Carbon::parse($d->check_in)->isPast() && $d->status)
+											@if(!\Carbon\Carbon::parse($d->check_in)->isPast() && ($d->status=="confirmed"))
 												<a id="btn{{ $d->reservation_number }}" class="btn btn-danger" style="background:rgb(242, 61, 61)" onclick="cancel('{{ $d->reservation_number }}');" href="javascript:void(0);">Cancel</a>
 												@if($d->api_data)
-													<a class="btn-success" href="{{ route('reservation.manage',base64_encode($d->reservation_number)) }}" style="color:white; background: #5cb85c">Update</a>
+													<a id="update" class="btn-success" href="{{ route('reservation.manage',base64_encode($d->reservation_number)) }}" style="color:white; background: #5cb85c">Update</a>
 												@else
-													<a class="btn-success" href="{{ route('reservation.manage-parking',base64_encode($d->reservation_number)) }}" style="color:white; background: #5cb85c">Update</a>
+													<a id="update" class="btn-success" href="{{ route('reservation.manage-parking',base64_encode($d->reservation_number)) }}" style="color:white; background: #5cb85c">Update</a>
 												@endif
 											@endif
 											{{-- <a class="btn-success" href="{{ url('edit')."/".$d->reservation_number }}">Update</a> --}}
@@ -191,7 +191,7 @@
 									<div class="clearfix"></div>
 									<div class="row">
 										<div class="col-sm-12">
-											@if(\Carbon\Carbon::parse($d->check_in)->isPast() && $d->status)
+											@if(\Carbon\Carbon::parse($d->check_in)->isPast())
 												<h5 class="text-danger">Unable to modify or cancel the reservation. The check-in date and time have already passed.</h5>
 											@endif
 										</div>
@@ -477,6 +477,7 @@
 		  if (result.isConfirmed) {
 		  	$("#loader").fadeIn();
 		  	$("#btn"+id).hide();
+			$("#update").hide();
 		  	$.ajax({
 		  		headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
                 type: "POST",
