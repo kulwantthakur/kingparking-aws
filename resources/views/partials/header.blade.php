@@ -133,7 +133,7 @@
                            <li><a href="{{ route('login') }}"><i class="fa fa-sign-in"></i>&nbsp;&nbsp;Login</a></li>
                            <li><a href="{{ route('register') }}"><i class="fa fa-user-plus"></i>&nbsp;&nbsp;Register</a></li>
                            <li><a href="{{ route('otp.login') }}"><i class="fa fa-user"></i>&nbsp;&nbsp;Guest Login</a></li>
-                           <li><a href="{{ route('direct.update') }}"><i class="fa fa-exchange"></i>&nbsp;&nbsp;Update/Cancel</a></li>
+                           <li><a href="{{ route('direct.update') }}"><i class="fa fa-exchange"></i>&nbsp;&nbsp;Extension/Cancellation</a></li>
                         @endif
                         </ul>
                         </li>
