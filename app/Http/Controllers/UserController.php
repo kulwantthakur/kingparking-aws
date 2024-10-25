@@ -144,7 +144,11 @@ class UserController extends Controller
         $otpRecord = GuestLogin::where('email', $request->email)->first();
 
         if (!$otpRecord || $otpRecord->otp !== $request->otp) {
-            return back()->with('error', 'Invalid OTP.');
+            return back()->with([
+                'email' => $request->email,
+                'ticket_no' => $request->ticket_no,
+                'error' => 'Invalid OTP.'
+            ]);
         }
 
         if ($otpRecord->isExpired()) {
