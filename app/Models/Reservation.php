@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\ModelStatus\Status;
 
 class Reservation extends BaseModel
@@ -54,5 +55,10 @@ class Reservation extends BaseModel
             $location = $reservation->location;
             return $location && $location->api_location == $apiLocation;
         });
+    }
+
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
     }
 }

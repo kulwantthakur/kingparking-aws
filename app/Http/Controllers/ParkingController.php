@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Coupon;
-use App\Models\Location;
-use App\Models\Reservation;
+use Helpers;
+use Carbon\Carbon;
 use App\Models\User;
+use App\Models\Coupon;
 use App\Traits\Booking;
 use App\Traits\Payment;
-use Carbon\Carbon;
-use DB;
-use Helpers;
+use App\Models\Location;
+use App\Models\Reservation;
+use App\Models\Transaction;
+use App\Mail\CancelParking;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -234,7 +236,16 @@ class ParkingController extends Controller
                     ]
                 );
 
-                $emailData = $this->transformConfirmParkingEmailData($reservation->refresh(), $res['sub_total'], $res['grand_total']);
+                $reservation->refresh();
+
+                Transaction::create([
+                    'reservation_id' => $reservation->id,
+                    'transaction_id' => $reservation->transaction_id,
+                    'amount' => $reservation->paid_usd,
+                    'currency' => $reservation->currency_code,
+                ]);
+
+                $emailData = $this->transformConfirmParkingEmailData($reservation, $res['sub_total'], $res['grand_total']);
 
                 Mail::to(env('KP_EMAIL'))
                     ->cc($email)
@@ -292,71 +303,51 @@ class ParkingController extends Controller
         return view('reservation.parking.cancel', $data);
     }
 
-    public function cancel(Request $request, $id)
+    public function cancel($id)
     {
-        $array = [];
-        $reservation = Reservation::with('ownLocation', 'user')->where('reservation_number', $id)->first();
+        $reservation = Reservation::with('ownLocation', 'user')
+            ->where('reservation_number', $id)
+            ->firstOrFail();
+
+        $card_number = ''; $message = '';
         $location = $reservation->ownLocation;
-
         $refund_amount = $reservation->paid;
-        $return_amount_usd = $reservation->paid_usd;
 
+        // Update reservation to canceled status
         $reservation->update(['canceled_at' => Carbon::now(), 'status' => false]);
-
         $reservation->setStatus(Reservation::CANCELLED);
 
-        $response = $this->authorizeTransactionByID($reservation->transaction_id);
-        $res = $response->getTransaction();
-        //$res=json_decode(json_encode($response->getTransaction()));
-        // $card_number=$res->payment->creditCard->cardNumber;
-        $card_number = $res->getPayment()->getCreditCard()->getCardNumber();
+        $reservation->transactions->each(function ($trans) use (&$card_number, &$message) {
+            // Authorize transaction
+            $transaction_id = $trans->transaction_id;
+            $transactionResponse = $this->authorizeTransactionByID($transaction_id);
+            $transaction = $transactionResponse->getTransaction();
+            $card_number = $transaction->getPayment()->getCreditCard()->getCardNumber();
+            $expiration_date = $transaction->getPayment()->getCreditCard()->getExpirationDate();
+            $transactionStatus = $transaction->getTransactionStatus();
 
-        $transactionStatus = $res->getTransactionStatus();
-        $array = [];
-        $code = '';
-        $msg_text = '';
-        if ($transactionStatus == 'settledSuccessfully') {
-            //refund
-            $response = $this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number, $res->getPayment()->getCreditCard()->getExpirationDate());
-
-            if (($response != null) && ($response->getMessages()->getResultCode() == '1')) {
-                $code = $response->getMessages()->getResultCode();
-                $msg_text = 'Refund processed successfully';
+            // Handle transaction: Refund if settled, else void
+            if ($transactionStatus == 'settledSuccessfully') {
+                $response = $this->authorizeRefundTransaction($transaction_id, $trans->amount, $card_number, $expiration_date);
             } else {
-                // Error handling
-                $code = $response->getMessages()->getResultCode();
-                $msg_text = $response->getMessages()->getMessage()[0]->getText();
+                $response = $this->authorizeVoidTransaction($transaction_id);
             }
-            $array = ['status_code' => $code, 'text' => $msg_text];
-        } else {
-            //void
-            $response = $this->authorizeVoidTransaction($reservation->transaction_id);
-            if (($response != null) && ($response->getMessages()->getResultCode() == '1')) {
-                $code = $response->getMessages()->getResultCode();
-                $msg_text = 'Transaction voided successfully';
-                //return "Transaction voided successfully";
-            } else {
-                // Error handling
-                $code = $response->getMessages()->getResultCode();
-                $msg_text = $response->getMessages()->getMessage()[0]->getText();
-            }
-            $array = ['status_code' => $code, 'text' => $msg_text];
-        }
+            $message = $this->processTransactionResponse($response, 'Refund processed successfully');
+        });
 
+        // Prepare email data
         $data = [
             'refund_amount' => $refund_amount,
             'reservation' => $reservation,
-            // 'res_data'=>$res_data,
             'card_number' => $card_number,
         ];
 
+        // Send cancellation email
         Mail::to(env('KP_EMAIL'))
             ->cc($reservation->user->email)
-            ->send(new \App\Mail\CancelParking($data, $location));
+            ->send(new CancelParking($data, $location));
 
-        //$array=['status_code'=>$res->messages->message[0]->code, 'text'=>$res->messages->message[0]->text];
-
-        return collect($array);
+        return collect($message);
     }
 
     public function manageReservation($id)
@@ -462,16 +453,24 @@ class ParkingController extends Controller
                 'total_price' => $paid,
                 'check_in' => $res_data['from'],
                 'check_out' => $res_data['to'],
-                'transaction_id' => $reservation->transaction_id,
                 'paid' => $paid,
                 'paid_usd' => $convertedAmount + $reservation->paid_usd,
                 'number_of_days' => $res_data['number_of_days'],
                 'sub_total' => $res_data['sub_total'],
             ]);
 
+            $reservation->refresh();
+
+            Transaction::create([
+                'reservation_id' => $reservation->id,
+                'transaction_id' => Session::get('transaction_id') ?? $reservation->transaction_id,
+                'amount' => $convertedAmount,
+                'currency' => $reservation->currency_code,
+            ]);
+
             DB::commit();
 
-            $emailData = $this->transformConfirmParkingEmailData($reservation->refresh(), $res_data['sub_total'], $res_data['pay_now'], 'update');
+            $emailData = $this->transformConfirmParkingEmailData($reservation, $res_data['sub_total'], $res_data['pay_now'], 'update');
 
             if ((float) $res_data['pay_now'] >= 0) {
                 $res_data['pay_now'] = $paid;

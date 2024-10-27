@@ -7,6 +7,7 @@ use App\Interfaces\ReservationRepositoryInterface;
 use App\Models\Airport;
 use App\Models\Location;
 use App\Models\Reservation;
+use App\Models\Transaction;
 use App\Models\User;
 use App\Traits\Booking;
 use App\Traits\Payment;
@@ -371,86 +372,62 @@ class ReservationController extends Controller
         return $validationFields;
     }
 
-    public function cancel(Request $request, $id)
+    public function cancel($id)
     {
         $reservation = Reservation::where('reservation_number', $id)->first();
         $location = ApiHelper::locationById($reservation->location_id);
         $res_data = json_decode(ApiHelper::getReservationByID($id));
-        $percentage = 0;
-        foreach ($location->cancellation_policies as $cp) {
-            if ($cp->type == $reservation->type) {
-                $percentage = $cp->percentage;
-            }
-        }
 
-        $refund_amount = $reservation->paid;
-        $return_amount_usd = $reservation->paid_usd;
-        if ($percentage != 0) {
-            $return_amount_usd = $reservation->paid_usd * 100 / $percentage;
-            $refund_amount = $reservation->paid * 100 / $percentage;
-        }
+        // Calculate refund percentage and amounts
+        $percentage = collect($location->cancellation_policies)
+            ->firstWhere('type', $reservation->type)
+            ->percentage ?? 0;
+
+        $refund_amount = $percentage ? $reservation->paid * 100 / $percentage : $reservation->paid;
+        $return_amount_usd = $percentage ? $reservation->paid_usd * 100 / $percentage : $reservation->paid_usd;
+
         $cancel = ApiHelper::cancelReservation($id);
-        $array = [];
-        if ($cancel->successful()) {
-            Reservation::where('reservation_number', $id)
-                ->update(['canceled_at' => Carbon::now(), 'status' => false]);
-
-            $reservation->setStatus(Reservation::CANCELLED);
-
-            $response = $this->authorizeTransactionByID($reservation->transaction_id);
-            $res = $response->getTransaction();
-            $card_number = $res->getPayment()->getCreditCard()->getCardNumber();
-
-            $transactionStatus = $res->getTransactionStatus();
-            if ($transactionStatus == 'settledSuccessfully') {
-                //refund
-                $response = $this->authorizeRefundTransaction($reservation->transaction_id, $return_amount_usd, $card_number,
-                    $res->getPayment()->getCreditCard()->getExpirationDate());
-
-                if (($response != null) && ($response->getMessages()->getResultCode() == '1')) {
-                    $code = $response->getMessages()->getResultCode();
-                    $msg_text = 'Refund processed successfully';
-                } else {
-                    // Error handling
-                    $code = $response->getMessages()->getResultCode();
-                    $msg_text = $response->getMessages()->getMessage()[0]->getText();
-                }
-                $array = ['status_code' => $code, 'text' => $msg_text];
-            } else {
-                //void
-                $response = $this->authorizeVoidTransaction($reservation->transaction_id);
-                if (($response != null) && ($response->getMessages()->getResultCode() == '1')) {
-                    $code = $response->getMessages()->getResultCode();
-                    $msg_text = 'Transaction voided successfully';
-                    //return "Transaction voided successfully";
-                } else {
-                    // Error handling
-                    $code = $response->getMessages()->getResultCode();
-                    $msg_text = $response->getMessages()->getMessage()[0]->getText();
-                }
-                $array = ['status_code' => $code, 'text' => $msg_text];
-            }
-
-            //if($res->messages->message[0]->code!="E00027"){
-            $data = [
-                'refund_amount' => $refund_amount,
-                'reservation' => $reservation,
-                'res_data' => $res_data,
-                'card_number' => $card_number,
-            ];
-            Mail::to(env('KP_EMAIL'))
-                ->cc($res_data->history[0]->email)
-                ->send(new \App\Mail\CancelReservation($data, $location));
-            //}
-
-            //$array=['status_code'=>$res->messages->message[0]->code, 'text'=>$res->messages->message[0]->text];
-
-        } else {
-            $cancel = json_decode($cancel);
-            $array = ['status_code' => $cancel->status_code, 'text' => $cancel->message];
+        if (!$cancel->successful()) {
+            return collect(['status_code' => $cancel->status_code, 'text' => $cancel->message]);
         }
 
-        return collect($array);
+        // Update reservation status
+        Reservation::where('reservation_number', $id)
+            ->update(['canceled_at' => Carbon::now(), 'status' => false]);
+
+        $reservation->setStatus(Reservation::CANCELLED);
+
+        $message=''; $card_number=''; $result_code='';
+        // Handle transaction and process refund
+        $reservation->transactions->each(function ($trans) use (&$card_number, &$message, &$result_code, $return_amount_usd) {
+            $transaction_id = $trans->transaction_id;
+            $transaction = $this->authorizeTransactionByID($transaction_id)->getTransaction();
+            $card_number = $transaction->getPayment()->getCreditCard()->getCardNumber();
+            $expiry_date = $transaction->getPayment()->getCreditCard()->getExpirationDate();
+
+            $response = ($transaction->getTransactionStatus() == 'settledSuccessfully')
+                ? $this->authorizeRefundTransaction($transaction_id, $return_amount_usd, $card_number, $expiry_date)
+                : $this->authorizeVoidTransaction($transaction_id);
+
+            $result_code = $response->getMessages()->getResultCode();
+            $message = ($result_code == '1')
+                ? 'Refund processed successfully'
+                : $response->getMessages()->getMessage()[0]->getText();
+        });
+
+        // Send cancellation email
+        $data = [
+            'refund_amount' => $refund_amount,
+            'reservation' => $reservation,
+            'res_data' => $res_data,
+            'card_number' => $card_number,
+        ];
+
+        Mail::to(env('KP_EMAIL'))
+            ->cc($res_data->history[0]->email)
+            ->send(new \App\Mail\CancelReservation($data, $location));
+
+        return collect(['status_code' => $result_code, 'text' => $message]);
     }
 
     public function guest()
@@ -608,6 +585,12 @@ class ReservationController extends Controller
             if ((float) $res['pay_now'] > 0) {
                 $response = $this->chargeCustomer($user, $convertedAmount, $db->id);
                 $array = ['status_code' => 200, 'text' => $response];
+                Transaction::create([
+                    'reservation_id' => $db->id,
+                    'transaction_id' => Session::get('transaction_id') ?? $db->transaction_id,
+                    'amount' => $convertedAmount,
+                    'currency' => $db->currency_code,
+                ]);
             } elseif ((bool) $res['refundable'] == true) {
                 $return_amount_usd = Helpers::convertTo($res_data->history[0]->location->currency->code, str_replace('-', '', $res['pay_now']));
                 $tresponse = $this->authorizeTransactionByID($db->transaction_id);

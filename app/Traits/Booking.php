@@ -4,6 +4,7 @@ namespace App\Traits;
 
 use App\Constants\Constant;
 use App\Models\Reservation;
+use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Support\Str;
 use Session;
@@ -69,5 +70,15 @@ trait Booking
             'sub_total' => $subTotal,
             'coupon' => $reservation->coupon ?? null,
         ];
+    }
+
+    public function processTransactionResponse($response, string $successMessage): array
+    {
+        $status_code = $response->getMessages()->getResultCode();
+        $message_text = ($status_code == '1')
+            ? $successMessage
+            : $response->getMessages()->getMessage()[0]->getText();
+
+        return ['status_code' => $status_code, 'text' => $message_text];
     }
 }

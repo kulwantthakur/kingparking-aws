@@ -7,6 +7,7 @@ use App\Interfaces\ReservationRepositoryInterface;
 use App\Models\Coupon;
 use App\Models\Location;
 use App\Models\Reservation;
+use App\Models\Transaction;
 use App\Models\User;
 use App\Traits\Booking;
 use App\Traits\Payment;
@@ -53,6 +54,12 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
 
         // Retrieve transaction ID from session
         $transactionId = Session::get('transaction_id', 0);
+        Transaction::create([
+            'reservation_id' => $reservation->id,
+            'transaction_id' => $transactionId,
+            'amount' => $chargeCustomer['convertedAmount'],
+            'currency' => $reservation->currency_code,
+        ]);
 
         // Check if transaction ID is valid
         if ($transactionId === 0) {
