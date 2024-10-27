@@ -585,6 +585,12 @@ class ReservationController extends Controller
             if ((float) $res['pay_now'] > 0) {
                 $response = $this->chargeCustomer($user, $convertedAmount, $db->id);
                 $array = ['status_code' => 200, 'text' => $response];
+                Transaction::create([
+                    'reservation_id' => $db->id,
+                    'transaction_id' => Session::get('transaction_id') ?? $db->transaction_id,
+                    'amount' => $convertedAmount,
+                    'currency' => $db->currency_code,
+                ]);
             } elseif ((bool) $res['refundable'] == true) {
                 $return_amount_usd = Helpers::convertTo($res_data->history[0]->location->currency->code, str_replace('-', '', $res['pay_now']));
                 $tresponse = $this->authorizeTransactionByID($db->transaction_id);
