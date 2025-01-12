@@ -5,8 +5,10 @@ namespace App\Helper;
 use App\Models\Review;
 use Carbon\Carbon;
 use DateTime;
+use App\Models\Airport;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Cache;
 use QrCode;
 
 class Helpers
@@ -249,5 +251,12 @@ class Helpers
             'date' => $now->format('m-d-Y'),
             'time' => $now->format('H:i A'),
         ];
+    }
+
+    public static function getAirports()
+    {
+        return Cache::remember('airports', now()->addDays(15), function () {
+            return Airport::orderBy('name')->get();
+        });
     }
 }

@@ -37,12 +37,19 @@ class HomeController extends Controller
         if (Auth::check() && Auth::user()->role == 'admin') {
             return redirect('admin/dashboard');
         }
-        $airports = Airport::orderBy('name')->get();
+        $airports = $this->getAirports();
         $data['airport'] = $airports->where('cruise', false);
         $data['cruise_port'] = $airports->where('cruise', true);
         $data['airports'] = $airports;
 
         return view('home', $data);
+    }
+
+    public function getAirports()
+    {
+        return \Cache::remember('airports', now()->addDays(15), function () {
+            return Airport::orderBy('name')->get();
+        });
     }
 
     public function openLink($slug)
