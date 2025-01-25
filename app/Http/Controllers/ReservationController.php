@@ -297,8 +297,6 @@ class ReservationController extends Controller
 
     public function confirmReservation(Request $request)
     {
-	return redirect()->back()->with('message', 'We will be back soon');
-
         $validationFields = $this->getValidationFields($request);
         $validator = Validator::make($request->all(), $validationFields);
 

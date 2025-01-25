@@ -69,8 +69,6 @@ class ParkingController extends Controller
     public function confirmReservation(Request $request)
     {
         try {
-return redirect()->back()->with('message', 'We will be back soon');
-
             $res = Session::get('booking');
             $res['card_number'] = $request->card_number;
             Session::put('booking', $res);
