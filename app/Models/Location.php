@@ -18,6 +18,7 @@ class Location extends Model
         'country',
         'city',
         'phone_number',
+        'email',
         'state',
         'fax_number',
         'timezone',

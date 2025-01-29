@@ -52,6 +52,12 @@
                                     </label>
                                 </div>
                                 <div class="form-group">
+                                    <label class="col-md-12">Email Address
+                                        <input type="email" required="" name="email" value="" placeholder="" autofocus="" class="form-control form-control-line"/>
+                                        @error('email')<span class="text-danger">{{ $message }}</span>@enderror
+                                    </label>
+                                </div>
+                                <div class="form-group">
                                     <label class="col-md-12">Phone number
                                         <input type="text" required="" name="phone_number" value="" placeholder="" autofocus=""  class="form-control form-control-line"/>
                                     </label>

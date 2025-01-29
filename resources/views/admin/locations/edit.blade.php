@@ -44,6 +44,15 @@
                             </div>
                         @endif
 
+                        <div class="form-group">
+                            <label class="col-md-12">Email Address</label>
+                            <div class="col-md-12">
+                                <input type="email" required name="email" value="{{ $location->email ?? '' }}"
+                                       placeholder="Enter email" class="form-control form-control-line">
+                                       @error('email')<span class="text-danger">{{ $message }}</span>@enderror
+                            </div>
+                        </div>
+
                             <div class="form-group">
                                 <div class="col-sm-12">
                                     <button class="btn btn-success">Update</button>

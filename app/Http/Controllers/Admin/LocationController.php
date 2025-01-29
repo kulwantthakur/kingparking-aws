@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Airport;
 use App\Models\Location;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class LocationController extends Controller
 {
@@ -24,21 +25,21 @@ class LocationController extends Controller
 
     public function store(Request $request)
     {
-
+        $validated = $request->validate([
+            'email' => 'required|email|unique:locations,email',
+        ]);
+    
         try {
-
             Location::create($request->all());
 
             session()->flash('success', 'Location created successfully.');
-
-        } catch (\Exception $e) {
-
-            session()->put('error', $e->getMessage());
-
+            return redirect()->route('admin.locations.index');
+        
+        } catch (\Exception $e) {      
+            session()->flash('error', 'Error: ' . $e->getMessage());
+            return back();
+        
         }
-
-        return redirect()->back();
-
     }
 
     public function edit(Location $location)
@@ -51,10 +52,24 @@ class LocationController extends Controller
 
     public function update(Location $location, Request $request)
     {
-        $location->update($request->all());
-        session()->flash('success', 'Location updated successfully.');
-
-        return redirect()->route('admin.locations.index');
+        $rules = [
+            'email' => ['required', 'email'],
+        ];
+        if ($request->email !== $location->email) {
+            $rules['email'][] = Rule::unique('locations', 'email')->ignore($location->id);
+        }
+    
+        $validated = $request->validate($rules);
+    
+        try {
+            $location->update($validated);
+    
+            session()->flash('success', 'Location updated successfully.');
+            return redirect()->route('admin.locations.index');
+        } catch (\Exception $e) {
+            session()->flash('error', 'Error: ' . $e->getMessage());
+            return back()->withErrors($e->getMessage());
+        }
     }
 
     public function updateSoldOut(Request $request, $id)
