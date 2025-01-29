@@ -53,6 +53,8 @@ class LocationController extends Controller
     public function update(Location $location, Request $request)
     {
         $rules = [
+            'airport_id' => ['nullable', 'exists:airports,id'],
+            'price' => ['nullable', 'numeric'],
             'email' => ['required', 'email'],
         ];
         if ($request->email !== $location->email) {
