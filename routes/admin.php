@@ -29,6 +29,13 @@ Route::name('admin.')->prefix('admin')->group(function () {
         Route::post('airport/{id}', 'Admin\AdminController@airportUpdate');
         Route::get('reservations', 'Admin\AdminController@reservations');
         Route::get('customers', 'Admin\AdminController@customers');
+
+        Route::prefix('reports')->group(function () {
+            Route::get('reservations', 'Admin\ReportsController@reservations')->name('reports.reservations');
+            Route::get('revenue', 'Admin\ReportsController@revenue')->name('reports.revenue');
+            Route::post('generate-report', 'Admin\ReportsController@generateReport')->name('generate.report');
+        });
+        
     });
 
     //blog
