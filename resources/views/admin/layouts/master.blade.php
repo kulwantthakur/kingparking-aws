@@ -81,6 +81,25 @@
                         <a href="{{ url('admin/blogs') }}" class="waves-effect"><i class="fa fa-table fa-fw" aria-hidden="true"></i>Mange Blogs</a>
                     </li>
 
+                        <!-- Reports Dropdown -->
+                    <li class="dropdown">
+                        <a href="#" class="waves-effect dropdown-toggle" data-toggle="collapse" data-target="#reports-menu">
+                            <i class="fa fa-file-text fa-fw" aria-hidden="true"></i>Reports <span class="fa fa-caret-down"></span>
+                        </a>
+                        <ul id="reports-menu" class="collapse">
+                            <li>
+                                <a href="{{ url('admin/reports/reservations') }}" class="waves-effect">
+                                    <i class="fa fa-table fa-fw" aria-hidden="true"></i>Reservations
+                                </a>
+                            </li>
+                            <li>
+                                <a href="{{ url('admin/reports/revenue') }}" class="waves-effect">
+                                    <i class="fa fa-line-chart fa-fw" aria-hidden="true"></i>Revenue Reports
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
                     {{-- 
                     <li>
                         <a href="change-pictures.php" class="waves-effect"><i class="fa fa-image fa-fw" aria-hidden="true"></i>Change Pictures</a>
