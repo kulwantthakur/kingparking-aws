@@ -31,6 +31,8 @@ class ReservationController extends Controller
             ->when($request->filled('location_id'), function ($query) use ($request) {
                 return $query->where('location_id', $request->location_id);
             })
+
+            //filter by month and check_in & check_out
             ->when($request->filled('month') && !$filterBy, function ($query) use ($request) {
                 $query->where(function ($q) use ($request) {
                     $q->where(function ($q) use ($request) {
@@ -54,6 +56,32 @@ class ReservationController extends Controller
                     ->whereYear('check_in', Carbon::now()->year)
                     ->orderBy('check_in');
             })
+
+            //filter by date and check_in & check_out
+            ->when($request->filled('date') && !$filterBy, function ($query) use ($request) {
+                $query->where(function ($q) use ($request) {
+                    $date = date("Y-m-d", strtotime($request->date));
+                    $q->where(function ($q) use ($request, $date) {
+                        $q->whereDate('check_out', $date);
+                    })
+                        ->where(function ($q) use ($request, $date) {
+                            $q->whereDate('check_in', $date);
+                        });
+                })
+                ->orderBy('check_out');
+            })
+            ->when($request->filled('date') && $filterBy == 'check_out', function ($query) use ($request) {
+                $date = date("Y-m-d", strtotime($request->date));
+                $query->whereDate('check_out', $date)
+                    ->orderBy('check_out');
+            })
+            ->when($request->filled('date') && $filterBy == 'check_in', function ($query) use ($request) {
+                $date = date("Y-m-d", strtotime($request->date));
+                $query->whereDate('check_in', $date)
+                    ->orderBy('check_in');
+            })
+
+            //filter by status
             ->when($request->filled('status'), function ($query) use ($request) {
                 $query->currentStatus($request->status);
             })
