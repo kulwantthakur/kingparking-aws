@@ -39,6 +39,11 @@ class AdminApiController extends Controller
         $userData['access_token'] = $token;
         $userData['token_type'] = 'Bearer';
 
+        $user->load(['roles', 'permissions']);
+        
+        $userData['roles'] = $user->roles->pluck('name');
+        $userData['permissions'] = $user->permissions->pluck('name');
+
         // Return a successful response with the token and user information
         return $this->successResponse($userData);
     }
