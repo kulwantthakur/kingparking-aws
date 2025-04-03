@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\ModelStatus\Status;
+use Illuminate\Database\Eloquent\Builder;
 
 class Reservation extends BaseModel
 {
@@ -60,5 +61,14 @@ class Reservation extends BaseModel
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class);
+    }
+
+    public function scopeFilterByUserLocation(Builder $query, $user, $locationColumn = 'location_id')
+    {
+        if (!$user->hasRole('super admin')) {
+            $userLocationIds = $user->locations()->pluck('id');
+            $query->whereIn($locationColumn, $userLocationIds);
+        }
+        return $query;
     }
 }

@@ -7,6 +7,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Database\Eloquent\Builder;
 
 class User extends Authenticatable
 {
@@ -50,4 +51,19 @@ class User extends Authenticatable
     {
         return "{$this->first_name} {$this->last_name}";
     }
+
+    public function locations()
+    {
+        return $this->belongsToMany(Location::class, 'user_locations', 'user_id', 'location_id');
+    }
+
+    public function scopeFilterByUserLocation(Builder $query, $user, $locationColumn = 'location_id')
+    {
+        if (!$user->hasRole('super admin')) {
+            $userLocationIds = $user->locations()->pluck('id');
+            $query->whereIn($locationColumn, $userLocationIds);
+        }
+        return $query;
+    }
+
 }

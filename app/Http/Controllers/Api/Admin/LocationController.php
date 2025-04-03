@@ -32,6 +32,8 @@ class LocationController extends Controller
                     });
             }
 
+            $location->filterByUserLocation(auth()->user(), 'id');
+
             $location->orderBy('api_location');
 
             $location = $location->latest()->paginate(1000);

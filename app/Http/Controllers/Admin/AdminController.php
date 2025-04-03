@@ -7,10 +7,10 @@ use App\Models\Airport;
 use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\User;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Session;
+use Illuminate\Support\Facades\Session;
 
 class AdminController extends Controller
 {

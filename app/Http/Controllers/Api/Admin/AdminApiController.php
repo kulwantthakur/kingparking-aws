@@ -24,7 +24,12 @@ class AdminApiController extends Controller
         }
 
         // Retrieve the authenticated user with admin role
-        $user = User::where('email', $request->email)->where('role', 'admin')->first();
+        $user = User::where('email', $request->email)
+        ->where(function ($query) {
+            $query->where('role', 'admin')
+                ->orWhere('role', 'location-manager');
+        })
+        ->first();
 
         // Check if the user is an admin
         if (empty($user)) {
@@ -40,31 +45,34 @@ class AdminApiController extends Controller
         $userData['token_type'] = 'Bearer';
 
         $user->load(['roles', 'permissions']);
-        
+
         $userData['roles'] = $user->roles->pluck('name');
-        $userData['permissions'] = $user->permissions->pluck('name');
+        $userData['permissions'] = $user->getAllPermissions()->pluck('name')->toArray();
 
         // Return a successful response with the token and user information
         return $this->successResponse($userData);
     }
 
-    public function dashboard(): object
+    public function dashboard()
     {
+        $user = auth()->user();
+
         $allReservations = Reservation::with('user')
-            ->orderByDesc('reservations.id')
+            ->filterByUserLocation($user)
+            ->orderByDesc('id')
             ->take(50)
             ->get();
-        $allReservations = $allReservations->each(function ($reservation) {
-            unset($reservation->reservation_data);
-            unset($reservation->api_data);
+
+        $allReservations->each(function ($reservation) {
+            unset($reservation->reservation_data, $reservation->api_data);
         });
 
         $data = [
             'cards' => [
-                'airports' => Airport::count(),
-                'locations' => Location::count(),
-                'reservations' => Reservation::where('status', 1)->count(),
-                'reservationLabLocation' => Location::where('api_location', 1)->get()->count(),
+                'airports'              => Airport::count(),
+                'locations'             => Location::count(),
+                'reservations'          => Reservation::where('status', 1)->count(),
+                'reservationLabLocation'=> Location::where('api_location', 1)->count(),
             ],
             'reservations' => $allReservations,
         ];
@@ -74,6 +82,8 @@ class AdminApiController extends Controller
 
     public function airports(): object
     {
+        $this->authorize('view', Airport::class);
+
         $data['airports'] = Airport::paginate(20);
 
         return $this->successResponse($data);
@@ -81,6 +91,7 @@ class AdminApiController extends Controller
 
     public function locations(): object
     {
+        $this->authorize('view', Location::class);
         $data['locations'] = Location::paginate(20);
 
         return $this->successResponse($data);
@@ -111,6 +122,8 @@ class AdminApiController extends Controller
 
     public function reservations(): object
     {
+        $this->authorize('view', Reservation::class);
+
         $data['reservations'] = Reservation::with('user')->orderByDesc('reservations.id')->get();
 
         return $this->successResponse($data);
@@ -118,6 +131,8 @@ class AdminApiController extends Controller
 
     public function customers(): object
     {
+        $this->authorize('viewCustomer', User::class);
+
         $data['customers'] = User::where('role', 'user')->get();
 
         return $this->successResponse($data);

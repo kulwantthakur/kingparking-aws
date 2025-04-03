@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 
 class Location extends Model
 {
@@ -59,5 +60,14 @@ class Location extends Model
     public function airport()
     {
         return $this->belongsTo(Airport::class);
+    }
+
+    public function scopeFilterByUserLocation(Builder $query, $user, $locationColumn = 'location_id')
+    {
+        if (!$user->hasRole('super admin')) {
+            $userLocationIds = $user->locations()->pluck('id');
+            $query->whereIn($locationColumn, $userLocationIds);
+        }
+        return $query;
     }
 }

@@ -21,7 +21,7 @@ class ReservationController extends Controller
             $search = $request->get('search');
             $filterBy = $request->filled('filter_by') ? $request->get('filter_by') : null;
 
-            $query = Reservation::with('user', 'coupon');
+            $query = Reservation::with('user', 'coupon')->filterByUserLocation(auth()->user(), 'location_id');
 
             $query->when($request->filled('airport_id'), function ($query) use ($request) {
                 return $query->whereHas('location', function ($q) use ($request) {

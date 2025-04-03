@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\Admin\AdminApiController;
 use App\Http\Controllers\Api\Admin\AirportController;
 use App\Http\Controllers\Api\Admin\BlogController;
@@ -7,7 +8,8 @@ use App\Http\Controllers\Api\Admin\LocationController;
 use App\Http\Controllers\Api\Admin\ReservationController;
 use App\Http\Controllers\Api\Admin\CouponController;
 use App\Http\Controllers\Api\LookupController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\Admin\UserController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -34,6 +36,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
         Route::resource('reservations', ReservationController::class);
         Route::resource('blogs', BlogController::class);
         Route::resource('coupons', CouponController::class);
+        Route::resource('users', UserController::class);
 
         Route::get('get-customers', [AdminApiController::class, 'getCustomers']);
 
