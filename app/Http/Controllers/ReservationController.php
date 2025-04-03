@@ -176,6 +176,10 @@ class ReservationController extends Controller
     {
         Log::info('detail page Url: '.url()->full());
         $location_id = $request->location;
+        // Check if $location_id is not an integer
+        if (!is_numeric($location_id) || (int)$location_id != $location_id) {
+            return abort(404);
+        }
         $location = ApiHelper::locationById($location_id);
         $spots = 1;
         $room = $request->room;
@@ -248,6 +252,12 @@ class ReservationController extends Controller
         } else {
             return redirect('/');
         }
+
+        // Check if $type_id is not an integer
+        if (!is_numeric($type_id) || (int)$type_id != $type_id) {
+            return abort(404);
+        }
+
         $res = Session::get('reservation');
         $booking_type = $res['type'];
 
