@@ -87,11 +87,11 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
     });
 });
 
-Route::get('otp-login',  [UserController::class, 'otpLogin'])->name('otp.login');
-Route::post('otp-send', [UserController::class, 'sendOtp'])->name('otp.send');
-Route::post('otp-verify', [UserController::class, 'verifyOtp'])->name('otp.verify');
+// Route::get('otp-login',  [UserController::class, 'otpLogin'])->name('otp.login');
+// Route::post('otp-send', [UserController::class, 'sendOtp'])->name('otp.send');
+// Route::post('otp-verify', [UserController::class, 'verifyOtp'])->name('otp.verify');
 
-Route::get('direct-update',  [UserController::class, 'directUpdate'])->name('direct.update');
+// Route::get('direct-update',  [UserController::class, 'directUpdate'])->name('direct.update');
 
 //bundle reservation route
 //Route::name('bundle.')->prefix('bundle')->group(function () {

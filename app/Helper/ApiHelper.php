@@ -140,7 +140,7 @@ class ApiHelper
         //hide locations
         $hide_locations = [77, 75, 279];
         // Merge arrays into one
-        $hideLocations = array_merge($test_locations, $own_locations, $flat_commission_locations, $hide_locations);
+        $hideLocations = array_merge($test_locations, $own_locations, $hide_locations);
 
         $data = [];
         $locations = Location::where('airport_id', $airport_id)->orderBy('location_id', 'desc')->get();
