@@ -2,7 +2,16 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\Api\AdminApiController;
+use App\Http\Controllers\Api\Admin\AirportController;
+use App\Http\Controllers\Api\Admin\BlogController;
+use App\Http\Controllers\Api\Admin\LocationController;
+use App\Http\Controllers\Api\Admin\ReservationController;
+use App\Http\Controllers\Api\Admin\CouponController;
+use App\Http\Controllers\Api\LookupController;
+use App\Http\Controllers\Api\Admin\UserController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,3 +39,5 @@ Route::group(['middleware' => ['auth:sanctum']], function() {
     Route::get('customers', [AdminApiController::class, 'customers']);
     Route::post('airport/{id}', [AdminApiController::class, 'airportUpdate']);
 });
+
+Route::middleware(['throttle:3,10', 'honeypot'])->post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('forgot-password');
