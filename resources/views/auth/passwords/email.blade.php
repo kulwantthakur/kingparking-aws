@@ -14,7 +14,12 @@
                             {{ session('status') }}
                         </div>
                     @endif
-
+                    @if ($errors->has('extra_field'))
+                    <div class="alert alert-danger">
+                        {{ $errors->first('extra_field') }}
+                    </div>
+                @endif
+                
                     <form method="POST" action="{{ route('forgot-password') }}" id="reset-form">
                         @csrf
 
@@ -37,11 +42,6 @@
                                     </span>
                                 @enderror
                             </div>
-                            @error('recaptcha_token')
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $message }}</strong>
-                                </span>
-                            @enderror
                         </div>
 
                         <div class="form-group row mb-0">
