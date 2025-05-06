@@ -11,6 +11,7 @@
         <div class="alert alert-danger text-center">
             <h2 class="display-3">404</h2>
             <p class="display-5">Oops!! Something is wrong.</p>
+            <button class="btn btn-info"><a href="{{ url()->previous() }}" class="text-white">Go Back</a></button>
         </div>
     </div>
 </body>

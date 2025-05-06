@@ -42,16 +42,19 @@ KingParking.us arranges parking reservations and Offer sells and complimentary t
 KingParking.us accepts the following methods of payment to accommodate your needs including: American Express,  Visa, MasterCard, and Discover Club. All charges will be in USD.
 Credit Card Billing - Your credit card is charged when you submit your reservation online. Your charge card statement will indicate the purchase was from King Parking 
  <br><br>
-■ Trip Protection:<br>
-
-KingParking.us offer Trip Protection for a small fee that will secure your reservation 24 hours after your booking has started. Please be sure to cancel in advance to qualify for a full refund.Trip Protection must be purchased at the time of your reservation. Customers cannot add Trip Protection to an existing reservation.Trip Protection allows customers to cancel their reservation for any reason, up to 24 hours after the start date and time of the reservation. Customers will receive a full refund minus the Trip Protection Fee of $2.99. Once this time has passed king Parking standard cancellation policy will take effect.
- <br><br>
 ■ Cancellation Policy:<br>
+We understand that plans can change and sometimes you may need to cancel your parking reservation. That's why we offer a hassle-free cancellation policy. 
 
-Free cancellation of your reservation for a FULL REFUND any time up to and including your scheduled arrival date and time. If credits were used for some or all of your reservation that amount will be refunded in the same form. We will not accept any cancellation after the scheduled arrival date and time.
-You may cancel your reservation by following the procedures describedon the website:
-     • Click the link and fill out the request: <a href="{{ url('profile') }}">Click here</a>
- <br><br>
+If you need to cancel your reservation, you can do so on our website. As long as you cancel any time before the start date and time of your reservation, you will receive a full refund. Please note that we cannot accept any cancellation requests after the scheduled arrival date and time. 
+
+To ensure a smooth cancellation process, please remember to cancel in advance. It's important to note that all cancellation requests must be made through <a href="{{ url('') }}">KingParking.us</a>, and not directly with the parking facility. 
+
+Please remember that unused parking reservations will not be refunded. Make sure to use your reservation to avoid any disappointment. 
+<br>
+If you need to cancel your reservation, simply click on the "<b>cancel your reservation</b>" link provided in your email confirmation of your parking reservation. Once you cancel, you will receive an email confirmation of your cancellation. 
+
+We aim to provide the best customer service possible, and our cancellation policy is designed to make your experience with us as seamless as possible. If you have any further questions or concerns, please don't hesitate to reach out to our team.
+<br>
 ■ Refund Policy:<br>
 
 You must present your Online payment receipt to receive your quoted price and credit. If you do not present your online payment receipt to the parking lot, you will not get credit and this Online payment will not be refunded at a later date.

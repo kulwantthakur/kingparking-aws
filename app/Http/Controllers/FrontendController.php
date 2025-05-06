@@ -2,32 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 class FrontendController extends Controller
 {
-    public function about(){
+    public function about()
+    {
         return view('frontend.about');
     }
 
-    public function termsConditions(){
+    public function termsConditions()
+    {
         return view('frontend.terms_conditions');
     }
 
-    public function privacy(){
+    public function privacy()
+    {
         return view('frontend.privacy');
     }
 
-    public function lowestPrice(){
+    public function lowestPrice()
+    {
         return view('frontend.lowest_price');
     }
 
-    public function dedicatedSupport(){
+    public function dedicatedSupport()
+    {
         return view('frontend.dedicated_support');
     }
 
-    public function reservationPolicy(){
+    public function reservationPolicy()
+    {
         return view('frontend.reservation_policy');
     }
-
 }

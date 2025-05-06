@@ -82,7 +82,7 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="white-box">
-                    <h3 class="box-title">Recent Reservation</h3>
+                    <h3 class="box-title">Recent Reservation <a href="{{ url('admin/reservations') }}" class="btn btn-sm btn-primary">View All</a></h3>
                     <div class="table-responsive">
                         <table class="table">
                             <thead>
@@ -107,10 +107,32 @@
                                         Guest
                                         @endif
                                     </td>
-                                    <td><a href="#">{{ $r->reservation_number }}</a></td>
+                                    <td>
+                                        @if($r->api_data)
+                                            <a href="{{ route('reservation.manage',base64_encode($r->reservation_number)) }}">{{ $r->reservation_number }}</a>
+                                        @else
+                                            <a href="{{ route('reservation.manage-parking',base64_encode($r->reservation_number)) }}">{{ $r->reservation_number }}</a>
+                                        @endif
+                                    </td>
                                     <td>{{ $r->type }}</td>
                                     <td>{{ $r->transaction_id }}</td>
-                                    <td><span class="badge {{ $r->status==true? "badge-success":"badge-danger" }}">{{ $r->status==true ? "Confirmed":"Cancelled" }}</span></td>
+                                    @php
+                                    $badge="";
+                                    if($r->status === "failed"){
+                                        $badge="badge-danger";
+                                    }
+                                    elseif($r->status === "confirmed") {
+                                        $badge="badge-success";
+                                    }
+                                    else if($r->status === "cancelled"){
+                                        $badge="badge-warning";
+                                    }
+                                        
+                                    @endphp
+
+                                    <td><span class="badge {{ $badge }}">
+                                        {{ Str::title($r->status) }}
+                                    </span></td>
                                     <td> {{ \Carbon\Carbon::parse($r->created_at)->format('M d Y') }}</td>
                                     
                                     {{-- <td>

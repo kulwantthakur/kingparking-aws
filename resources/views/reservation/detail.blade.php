@@ -7,10 +7,11 @@
 			<div class="main-content col-md-8">
 
 				<div class="row">
+					<p class="text-blue font-20"><b>King Parking</b></p>
 					<h3 class="tab-heading">{{ $location->name }}</h3>
 					<p class="text-blue font-20">{{ $location->address.', '.$location->city.', '.$location->state->code.', '.$location->country->code }}</p>
+					<p class="font-18" style="color: #31b733;">{{ $types[0]->cost->reservation->available_spots }} Spots Available</p>
 
-					<p class="font-18" style="color: #31b733;">Free Spots Available</p>
 					<div class="row">
 						@foreach($types as $t)
 						<a href="{{ url('reservation/summary').'?type_id='.$t->type_id }}">
@@ -21,7 +22,7 @@
 									PER DAY
 							</div>
 							<div class="pull-right">
-							<div class="font-15 mrg-top-15">BOOK NOW > <small>{{ $t->type_name }}</small></div>	
+								<div class="font-15 mrg-top-15">BOOK NOW > <small>{{ $t->type_name }}</small></div>
 							</div>
 						</div>
 						</a>
@@ -77,16 +78,13 @@
 							<h3 class="tab-heading">Conditions</h3><hr>
 							<p>{!! $location->special_conditions !!}</p>
 
-							<h3 class="tab-heading" id="reviews">Reviews</h3><hr>
+							{{-- <h3 class="tab-heading" id="reviews">Reviews</h3><hr>
 							<div class="guest-review">
 								<?php $dark_review="dark-review"; ?>
 								@foreach($reviews as $review)
 								<div class="individual-review {{ $dark_review }}">
 									<h4>{{ $review->author_name }} <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
-									{{-- ({{ $review->rating }}) --}}
 									</h4>
-									{{-- <p>({{ $review->review_date }})</p> --}}
-									{{-- $review->time_description --}}
 									<div>{{ \Carbon\Carbon::parse($review->review_date)->diffForHumans() }}</div>
 									<p>{{ $review->review_text }}</p>
 								</div>
@@ -98,7 +96,7 @@
 									$dark_review="";
 								 ?>
 								@endforeach
-							</div>
+							</div> --}}
 						</div>	
 
 						<div id="ammenties" class="tab-pane fade">
@@ -132,6 +130,12 @@
 
 					</div>
 				</div>
+
+				<div>
+					<h3 class="tab-heading">Direction on Map</h3><hr>
+					<div id="google-map"></div>
+				</div>
+
 			</div>
 			<div class="col-md-4 hotel-detail-sidebar">
 				<div class="col-md-12 sidebar-wrapper clear-padding">
@@ -164,5 +168,27 @@
 		</div>
 	</div>
 <!-- END: ROOM GALLERY -->
-
 @endsection
+
+@push('script')
+<script>
+	$(document).ready(function() {
+			let latitude = '{{ $location->latitude }}';
+			let longitude = '{{ $location->longitude }}';
+			
+			// Generate the Google Maps iframe URL
+			let googleMapIframe = `
+				<iframe 
+					width="100%" 
+					height="400" 
+					frameborder="0" 
+					style="border:0" 
+					src="https://www.google.com/maps?q=${latitude},${longitude}&hl=es;z=14&output=embed" 
+					allowfullscreen>
+				</iframe>`;
+			
+			// Insert the iframe into the div
+			$('#google-map').html(googleMapIframe);
+	});
+</script>
+@endpush

@@ -1,33 +1,7 @@
 <!--START : FOOTER-->
 <section id="footer">
    <footer>
-      <div class="row main-footer-sub">
-         {{-- <div class="container clear-padding">
-            <div class="col-md-7 col-sm-7">
-               <form >
-                  <label>SUBSCRIBE TO OUR NEWSLETTER</label>
-                  <div class="clearfix"></div>
-                  <div class="col-md-9 col-sm-8 col-xs-6 clear-padding">
-                     <input class="form-control" type="email" required placeholder="Enter Your Email" name="email">
-                  </div>
-                  <div class="col-md-3 col-sm-4 col-xs-6 clear-padding">
-                     <button type="submit"><i class="fa fa-paper-plane"></i>SUBSCRIBE</button>
-                  </div>
-               </form>
-            </div>
-            <div class="col-md-5 col-sm-5">
-               <div class="social-media pull-right">
-                  <ul>
-                     <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                     <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                     <li><a href="#"><i class="fa fa-instagram"></i></a></li>
-                     <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
-                     <li><a href="#"><i class="fa fa-youtube"></i></a></li>
-                  </ul>
-               </div>
-            </div>
-         </div>
-      </div> --}}
+         <div class="row main-footer-sub">
       <div class="main-footer row">
          <div class="container clear-padding">
             <div class="text-center col-md-4 col-sm-6 about-box">
@@ -64,33 +38,54 @@
                <p><i class="fa fa-envelope-o"></i> <a href="mailto:Park@kingparking.us">Park@kingparking.us</a></p>
             </div>
             <div class="clearfix"></div>
-            <div class="col-md-12 text-center we-accept">
+
+            <div class="row">
+               <div class="text-center col-md-4 col-sm-6 we-accept">
+               <div class="text-center">
                <h4>We Accept</h4>
                <ul>
                   <li><img src="{{ asset('assets/images/card/mastercard.png') }}" alt="card"></li>
                   <li><img src="{{ asset('assets/images/card/american-express.png') }}" alt="card"></li>
                   <li><img src="{{ asset('assets/images/card/visa.png') }}" alt="card"></li>
-                  <li><img src="{{ asset('assets/images/card/mastercard.png') }}" alt="card"></li>
                </ul>
+               </div>
             </div>
-            <!-- (c) 2005, 2023. Authorize.Net is a registered trademark of CyberSource Corporation --> 
+            <div class="text-center col-md-4 col-sm-6">
+                <!-- (c) 2005, 2023. Authorize.Net is a registered trademark of CyberSource Corporation --> 
             <div class="AuthorizeNetSeal" style="margin: 0 auto;"> 
                <script type="text/javascript" language="javascript">var ANS_customer_id="9d3dd589-8a2f-4946-8518-5aa7f9fad10c";</script> 
                <script type="text/javascript" language="javascript" src="//verify.authorize.net:443/anetseal/seal.js" ></script> 
             </div>
+
+            </div>
+            <div class="text-center col-md-4 col-sm-6 we-accept">
+               <div class="text-center">
+               <h4>Follow Us</h4>
+               <ul>
+                     <li><a target="blank" href="https://www.facebook.com/kingparkingus"><img height="35px" src="{{ asset('assets/images/social/facebook.png') }}"/></a></li>
+                     <li><a target="blank" href="https://www.instagram.com/kingparkingus"><img height="35px" src="{{ asset('assets/images/social/instagram.png') }}"/></li>
+                     <li><a target="blank" href="https://www.tiktok.com/@kingparkingus"><img height="35px" src="{{ asset('assets/images/social/tiktok.png') }}"/></a></li>
+                     <li><a target="blank" href=" https://www.youtube.com/@kingparkingus"><img height="35px" src="{{ asset('assets/images/social/youtube.png') }}"/></a></li>
+               </ul>
+            </div>
+            </div>
+            </div>
+
+           
 
          </div>
       </div>
       <div class="main-footer-nav row">
          <div class="container clear-padding">
             <div class="col-md-6 col-sm-6">
-               <p>Copyright &copy; {{ date('Y') }} KingParking. All Rights Reserved.</p>
+               <p>Copyright &copy; {{ date('Y') }} King Parking. All Rights Reserved.</p>
             </div>
             <div class="col-md-6 col-sm-6">
                <ul>
                   <li><a href="{{ url('about') }}">About Us</a></li>
                   <li><a href="{{ url('terms-conditions') }}">Terms & Conditions</a></li>
                   <li><a href="{{ url('privacy') }}">Privacy Policy</a></li>
+                  <li><a target="_blank" href="{{ url('blogs') }}">Blog</a></li>
                </ul>
             </div>
             <div class="go-up">

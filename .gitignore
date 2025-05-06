@@ -49,7 +49,7 @@ Thumbs.db
 *.wmv
 
 /vendor
-/.env
+.env
 /public/images
 /public/videos
 /.htaccess

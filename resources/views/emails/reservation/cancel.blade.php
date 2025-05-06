@@ -20,11 +20,6 @@ $res_data=$data['res_data'];
 	<p><b>Parking Lot: </b> {{ $location->name  }} </p>
 	<p><b>Location: </b> {{ $location->address.', '.$location->city.', '.$location->state->name.', '.$location->zip_code.', '.$location->country->name  }} </p>
 	<p><b><span style="text-transform: capitalize;">{{ $res_data->history[0]->dates[0]->type_type }}</span> Type:</b> {{ $res_data->history[0]->dates[0]->type->name }}</p>
-	@if($res_data->history[0]->dates[0]->type_type=="parking")
-	<p><b>Number of parking spaces:</b> {{ $res_data->history[0]->dates[0]->number_of_units }} </p>
-	@else
-	<p><b>Number of rooms:</b> {{ $res_data->history[0]->dates[0]->number_of_units }} </p>
-	@endif
 	<p><b>Number of booking days:</b> {{ \Carbon\Carbon::parse($res->check_in)->diffInDays($res->check_out) + 1 }} days </p>
 	<p><b>Check in: </b> {{ Helpers::getStringDate($res->check_in, 'Y-m-d H:i:s', 'd M Y h:i a') }}</p>
 	<p><b>Check out: </b> {{ Helpers::getStringDate($res->check_out, 'Y-m-d H:i:s', 'd M Y h:i a') }}</p>
@@ -92,6 +87,6 @@ $res_data=$data['res_data'];
 <p>{!! $location->special_conditions !!}</p>
 <h4>Additional Details</h4>
 <p>{!! $location->description !!}</p>
-<p>Thank you for using KingParking Services</p>
+<p>Thank you for using King Parking Services</p>
 </div>
 @endcomponent

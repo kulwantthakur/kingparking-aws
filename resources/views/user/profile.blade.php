@@ -46,7 +46,7 @@
 								<div class="field-entry">
 									<div class="col-md-9 col-sm-8 col-xs-12 clear-padding">
 										<p><i class="fa fa-map-marker"></i>
-											{{ @$d->location->name }}
+											{{ @$location->name }}
 										</p>
 									</div>
 									<div class="col-md-3 col-sm-4 col-xs-12">
@@ -139,14 +139,21 @@
 							<h3>All Bookings</h3><hr>
 							@foreach($data[0]->reservation as $d)
 							<div class="item-entry">
-								<span>Reservation #: {{ $d->reservation_number }}</span>
+							@if($d->api_data)
+								<span><a href="{{ route('reservation.manage',base64_encode($d->reservation_number)) }}" style="color:white">Reservation #: {{ $d->reservation_number }}</a></span>
+							@else
+								<span><a href="{{ route('reservation.manage-parking',base64_encode($d->reservation_number)) }}" style="color:white">Reservation #: {{ $d->reservation_number }}</a></span>
+							@endif
+							@php
+							$location = $d->location; //\App\Models\Location::where('id', $d->location_id)->first();
+							@endphp
 								<div class="item-content">
 									<div class="item-body">
 										<div class="col-md-2 col-sm-2 clear-padding text-center">
-											<img src="{{ @$d->location->image }}" alt="image">
+											<img src="{{ @$location->image }}" alt="{{ @$location->name }}">
 										</div>
 										<div class="col-md-4 col-sm-4">
-											<h4>{{ @$d->location->name }} 
+											<h4>{{ @$location->name }} 
 												{{-- <i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i><i class="fa fa-star-o"></i> --}}
 											</h4>
 											<p>Check In: {{ Helpers::getStringDate($d->check_in) }} </p>
@@ -154,16 +161,22 @@
 											<p>Booking Type: <i style="text-transform: capitalize;">{{ $d->type }}</i> </p>
 										</div>
 										<div class="col-md-2 col-sm-2" id="status{{ $d->reservation_number }}">
-											@if($d->status)
+											@if($d->status=='confirmed')
 											<p class="confirmed"><i class="fa fa-check"></i>Confirmed</p>
 											@else
 											<p class="failed"><i class="fa fa-times"></i>Cancelled</p>
 											@endif
 										</div>
 										<div class="col-md-4 col-sm-4">
-											<div class="pull-right">
-											@if(!\Carbon\Carbon::parse($d->check_in)->isPast() && $d->status)
-											<a id="btn{{ $d->reservation_number }}" class="btn-primary" onclick="cancel('{{ $d->reservation_number }}');" href="javascript:void(0);">Cancel</a>
+											<div class="pull-right">										
+											@if(!\Carbon\Carbon::parse($d->check_in)->isPast() && ($d->status=="confirmed"))
+												@if($d->api_data)
+													<a id="btn{{ $d->reservation_number }}" class="btn btn-danger" style="background:rgb(242, 61, 61)" onclick="cancel('{{ $d->reservation_number }}');" href="javascript:void(0);">Cancel</a>
+													<a id="update" class="btn-success" href="{{ route('reservation.manage',base64_encode($d->reservation_number)) }}" style="color:white; background: #5cb85c">Update</a>
+												@else
+													<a id="ownbtn{{ $d->reservation_number }}" class="btn btn-danger" style="background:rgb(242, 61, 61)" onclick="cancelParking('{{ $d->reservation_number }}');" href="javascript:void(0);">Cancel</a>
+													<a id="update" class="btn-success" href="{{ route('reservation.manage-parking',base64_encode($d->reservation_number)) }}" style="color:white; background: #5cb85c">Update</a>
+												@endif
 											@endif
 											{{-- <a class="btn-success" href="{{ url('edit')."/".$d->reservation_number }}">Update</a> --}}
 											</div>
@@ -172,11 +185,18 @@
 									<div class="item-footer">
 										<p><strong>Reservation Date: {{ Helpers::getStringDate($d->created_at) }}</strong>
 											<strong class="pull-right">
-												Already Paid: {{ Helpers::getCurrency($d->currency_code)."".$d->paid }}<br>
-												Order Total: {{ Helpers::getCurrency($d->currency_code)."".$d->total_price }}
+												Already Paid: {{ Helpers::getCurrency($d->currency_code)."".number_format($d->paid,2) }}<br>
+												Order Total: {{ Helpers::getCurrency($d->currency_code)."".number_format($d->total_price,2) }}
 											</strong></p>
 									</div>
 									<div class="clearfix"></div>
+									<div class="row">
+										<div class="col-sm-12">
+											@if(\Carbon\Carbon::parse($d->check_in)->isPast())
+												<h5 class="text-danger">Unable to modify or cancel the reservation. The check-in date and time have already passed.</h5>
+											@endif
+										</div>
+									</div>
 								</div>
 							</div>
 							@endforeach
@@ -449,41 +469,81 @@
 @push('script')
 <script type="text/javascript">
 	function cancel(id) {
-	Swal.fire({
-		  icon: 'question',
-		  title: 'Do you want to Cancel this Reservation?',
-		  showCancelButton: true,
-		  confirmButtonText: `Yes`,
-		}).then((result) => {
-		  if (result.isConfirmed) {
-		  	$("#loader").fadeIn();
-		  	$("#btn"+id).hide();
-		  	$.ajax({
-		  		headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
-                type: "POST",
-                url: base_url+'/cancel/'+id,
-                contentType: "application/json",
-                success: function(res) {
-                	//res=JSON.parse(JSON.stringify(res));
-                	$("#status"+id).html('<p class="failed"><i class="fa fa-times"></i>Cancelled</p>');
-                	if(res.status_code==400){
-                		Swal.fire(res.text, '', 'info')
-                	}else if(res.status_code=="E00027"){
-                		Swal.fire('Reservation Cancelled!', 'The reservation has been cancelled but payment refund failed. Contact with the KingParking support team!', 'error');
-                	}else if(res.status_code="I00001"){
-                		Swal.fire('Reservation Cancelled!', 'The reservation has been cancelled successfully and payment refunded to your account!', 'success');
-                	}
-                	$("#loader").fadeOut();
-                },
-                error: function(response) {
-                	Swal.fire('Cancellation failed', '', 'info')
-                	$("#loader").fadeOut();
-                },
-            });
+		Swal.fire({
+			icon: 'question',
+			title: 'Do you want to Cancel this Reservation?',
+			showCancelButton: true,
+			confirmButtonText: `Yes`,
+			}).then((result) => {
+			if (result.isConfirmed) {
+				$("#loader").fadeIn();
+				$("#btn"+id).hide();
+				$("#update").hide();
+				$.ajax({
+					headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+					type: "POST",
+					url: base_url+'/cancel/'+id,
+					contentType: "application/json",
+					success: function(res) {
+						//res=JSON.parse(JSON.stringify(res));
+						$("#status"+id).html('<p class="failed"><i class="fa fa-times"></i>Cancelled</p>');
+						if(res.status_code==400){
+							Swal.fire(res.text, '', 'info')
+						}else if(res.status_code=="E00027"){
+							Swal.fire('Reservation Cancelled!', 'The reservation has been cancelled but payment refund failed. Contact with the King Parking support team!', 'error');
+						}else if(res.status_code="I00001"){
+							Swal.fire('Reservation Cancelled!', 'The reservation has been cancelled successfully and payment refunded to your account!', 'success');
+						}
+						$("#loader").fadeOut();
+					},
+					error: function(response) {
+						Swal.fire('Cancellation failed', '', 'info')
+						$("#loader").fadeOut();
+					},
+				});
 
-		  } else if (result.isDenied) {
-		    Swal.fire('Cancellation failed', '', 'info');
-		  }
+			} else if (result.isDenied) {
+				Swal.fire('Cancellation failed', '', 'info');
+			}
+		});
+	}
+	function cancelParking(id) {
+		Swal.fire({
+			icon: 'question',
+			title: 'Do you want to Cancel this Reservation?',
+			showCancelButton: true,
+			confirmButtonText: `Yes`,
+			}).then((result) => {
+			if (result.isConfirmed) {
+				$("#loader").fadeIn();
+				$("#ownbtn"+id).hide();
+				$("#update").hide();
+				$.ajax({
+					headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
+					type: "POST",
+					url: base_url+'/cancel-parking/'+id,
+					contentType: "application/json",
+					success: function(res) {
+						//res=JSON.parse(JSON.stringify(res));
+						$("#status"+id).html('<p class="failed"><i class="fa fa-times"></i>Cancelled</p>');
+						if(res.status_code==400){
+							Swal.fire(res.text, '', 'info')
+						}else if(res.status_code=="E00027"){
+							Swal.fire('Reservation Cancelled!', 'The reservation has been cancelled but payment refund failed. Contact with the King Parking support team!', 'error');
+						}else if(res.status_code="I00001"){
+							Swal.fire('Reservation Cancelled!', 'The reservation has been cancelled successfully and payment refunded to your account!', 'success');
+						}
+						$("#loader").fadeOut();
+					},
+					error: function(response) {
+						Swal.fire('Cancellation failed', '', 'info')
+						$("#loader").fadeOut();
+					},
+				});
+
+			} else if (result.isDenied) {
+				Swal.fire('Cancellation failed', '', 'info');
+			}
 		});
 	}
 	// $(function(){

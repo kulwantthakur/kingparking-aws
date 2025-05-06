@@ -9,6 +9,8 @@ if(isset($data['api']->status_code)){
 }else{
 	$dates=$data['api']->history[0]->dates[0];
 }
+$from_time = $dates->from_date ? \Carbon\Carbon::parse($dates->from_date)->format('h:i A') : '';
+$to_time = $dates->to_date ? \Carbon\Carbon::parse($dates->to_date)->format('h:i A') : '';
 @endphp
 <div class="row user-profile">
 	<div class="container">
@@ -21,7 +23,7 @@ if(isset($data['api']->status_code)){
 		@elseif($data['api']->cancelled==1)
 			<h3 class="text-danger text-center">This reservation is already cancelled.</h3>
 		@elseif(\Carbon\Carbon::parse($dates->to_date)->isPast())
-			<h3 class="text-danger text-center">The reservation was in past dates.</h3>
+			<h3 class="text-danger text-center">The check-in date and time must be after current time.</h3>
 			<p class="text-center">From: {{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s")  }} <br>To: {{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s")  }}</p>
 		@else
 			<div class="booking-form row">	
@@ -30,16 +32,124 @@ if(isset($data['api']->status_code)){
 							@csrf
 							<input type="hidden" name="id" value="{{ $data['api']->reservation_number }}">
 							<div>
-								<label>Check in</label>
-								<input type="text" required="required" name="check_in" autocomplete="off" value="{{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s", "m-d-Y H:i:s")  }}" class="form-control check_in_update" placeholder="DD/MM/YYYY">
+								<label>Check in date</label>
+								<input type="text" required id="check_in_date" name="check_in_date" autocomplete="off" value="{{ Helpers::getStringDate($dates->from_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control check_in_date" placeholder="DD/MM/YYYY">
 							</div>
 							<div>
-								<label>Check out</label>
-								<input type="text" required="required" name="check_out" autocomplete="off" value="{{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s", "m-d-Y H:i:s")  }}" class="form-control check_out_update" placeholder="DD/MM/YYYY">
+								<label>Check in time</label>
+								<select required name="check_in_time" id="check_in_time" class="form-control check_in_time" placeholder="hh:mm A">
+									<option value="" >hh:mm A</option>
+									<option value="12:00 AM" {{ old('check_in_time', $from_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
+									<option value="12:30 AM" {{ old('check_in_time', $from_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
+									<option value="01:00 AM" {{ old('check_in_time', $from_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
+									<option value="01:30 AM" {{ old('check_in_time', $from_time) == '01:30 AM' ? 'selected' : '' }}>1:30 AM</option>
+									<option value="02:00 AM" {{ old('check_in_time', $from_time) == '02:00 AM' ? 'selected' : '' }}>2:00 AM</option>
+									<option value="02:30 AM" {{ old('check_in_time', $from_time) == '02:30 AM' ? 'selected' : '' }}>2:30 AM</option>
+									<option value="03:00 AM" {{ old('check_in_time', $from_time) == '03:00 AM' ? 'selected' : '' }}>3:00 AM</option>
+									<option value="03:30 AM" {{ old('check_in_time', $from_time) == '03:30 AM' ? 'selected' : '' }}>3:30 AM</option>
+									<option value="04:00 AM" {{ old('check_in_time', $from_time) == '04:00 AM' ? 'selected' : '' }}>4:00 AM</option>
+									<option value="04:30 AM" {{ old('check_in_time', $from_time) == '04:30 AM' ? 'selected' : '' }}>4:30 AM</option>
+									<option value="05:00 AM" {{ old('check_in_time', $from_time) == '05:00 AM' ? 'selected' : '' }}>5:00 AM</option>
+									<option value="05:30 AM" {{ old('check_in_time', $from_time) == '05:30 AM' ? 'selected' : '' }}>5:30 AM</option>
+									<option value="06:00 AM" {{ old('check_in_time', $from_time) == '06:00 AM' ? 'selected' : '' }}>6:00 AM</option>
+									<option value="06:30 AM" {{ old('check_in_time', $from_time) == '06:30 AM' ? 'selected' : '' }}>6:30 AM</option>
+									<option value="07:00 AM" {{ old('check_in_time', $from_time) == '07:00 AM' ? 'selected' : '' }}>7:00 AM</option>
+									<option value="07:30 AM" {{ old('check_in_time', $from_time) == '07:30 AM' ? 'selected' : '' }}>7:30 AM</option>
+									<option value="08:00 AM" {{ old('check_in_time', $from_time) == '08:00 AM' ? 'selected' : '' }}>8:00 AM</option>
+									<option value="08:30 AM" {{ old('check_in_time', $from_time) == '08:30 AM' ? 'selected' : '' }}>8:30 AM</option>
+									<option value="09:00 AM" {{ old('check_in_time', $from_time) == '09:00 AM' ? 'selected' : '' }}>9:00 AM</option>
+									<option value="09:30 AM" {{ old('check_in_time', $from_time) == '09:30 AM' ? 'selected' : '' }}>9:30 AM</option>
+									<option value="10:00 AM" {{ old('check_in_time', $from_time) == '10:00 AM' ? 'selected' : '' }}>10:00 AM</option>
+									<option value="10:30 AM" {{ old('check_in_time', $from_time) == '10:30 AM' ? 'selected' : '' }}>10:30 AM</option>
+									<option value="11:00 AM" {{ old('check_in_time', $from_time) == '11:00 AM' ? 'selected' : '' }}>11:00 AM</option>
+									<option value="11:30 AM" {{ old('check_in_time', $from_time) == '11:30 AM' ? 'selected' : '' }}>11:30 AM</option>
+									<option value="12:00 PM" {{ old('check_in_time', $from_time) == '12:00 PM' ? 'selected' : '' }}>12:00 PM</option>
+									<option value="12:30 PM" {{ old('check_in_time', $from_time) == '12:30 PM' ? 'selected' : '' }}>12:30 PM</option>
+									<option value="01:00 PM" {{ old('check_in_time', $from_time) == '01:00 PM' ? 'selected' : '' }}>1:00 PM</option>
+									<option value="01:30 PM" {{ old('check_in_time', $from_time) == '01:30 PM' ? 'selected' : '' }}>1:30 PM</option>
+									<option value="02:00 PM" {{ old('check_in_time', $from_time) == '02:00 PM' ? 'selected' : '' }}>2:00 PM</option>
+									<option value="02:30 PM" {{ old('check_in_time', $from_time) == '02:30 PM' ? 'selected' : '' }}>2:30 PM</option>
+									<option value="03:00 PM" {{ old('check_in_time', $from_time) == '03:00 PM' ? 'selected' : '' }}>3:00 PM</option>
+									<option value="03:30 PM" {{ old('check_in_time', $from_time) == '03:30 PM' ? 'selected' : '' }}>3:30 PM</option>
+									<option value="04:00 PM" {{ old('check_in_time', $from_time) == '04:00 PM' ? 'selected' : '' }}>4:00 PM</option>
+									<option value="04:30 PM" {{ old('check_in_time', $from_time) == '04:30 PM' ? 'selected' : '' }}>4:30 PM</option>
+									<option value="05:00 PM" {{ old('check_in_time', $from_time) == '05:00 PM' ? 'selected' : '' }}>5:00 PM</option>
+									<option value="05:30 PM" {{ old('check_in_time', $from_time) == '05:30 PM' ? 'selected' : '' }}>5:30 PM</option>
+									<option value="06:00 PM" {{ old('check_in_time', $from_time) == '06:00 PM' ? 'selected' : '' }}>6:00 PM</option>
+									<option value="06:30 PM" {{ old('check_in_time', $from_time) == '06:30 PM' ? 'selected' : '' }}>6:30 PM</option>
+									<option value="07:00 PM" {{ old('check_in_time', $from_time) == '07:00 PM' ? 'selected' : '' }}>7:00 PM</option>
+									<option value="07:30 PM" {{ old('check_in_time', $from_time) == '07:30 PM' ? 'selected' : '' }}>7:30 PM</option>
+									<option value="08:00 PM" {{ old('check_in_time', $from_time) == '08:00 PM' ? 'selected' : '' }}>8:00 PM</option>
+									<option value="08:30 PM" {{ old('check_in_time', $from_time) == '08:30 PM' ? 'selected' : '' }}>8:30 PM</option>
+									<option value="09:00 PM" {{ old('check_in_time', $from_time) == '09:00 PM' ? 'selected' : '' }}>9:00 PM</option>
+									<option value="09:30 PM" {{ old('check_in_time', $from_time) == '09:30 PM' ? 'selected' : '' }}>9:30 PM</option>
+									<option value="10:00 PM" {{ old('check_in_time', $from_time) == '10:00 PM' ? 'selected' : '' }}>10:00 PM</option>
+									<option value="10:30 PM" {{ old('check_in_time', $from_time) == '10:30 PM' ? 'selected' : '' }}>10:30 PM</option>
+									<option value="11:00 PM" {{ old('check_in_time', $from_time) == '11:00 PM' ? 'selected' : '' }}>11:00 PM</option>
+									<option value="11:30 PM" {{ old('check_in_time', $from_time) == '11:30 PM' ? 'selected' : '' }}>11:30 PM</option>
+								</select>
+							</div>
+							<div>
+								<label>Check out date</label>
+								<input type="text" required id="check_out_date" name="check_out_date" autocomplete="off" value="{{ Helpers::getStringDate($dates->to_date, "Y-m-d H:i:s", "m-d-Y")  }}" class="form-control check_in_out" placeholder="DD/MM/YYYY">
+							</div>
+							<div>
+								<label>Check out time</label>
+								<select name="check_out_time" required id="check_out_time" class="form-control check_out_time" placeholder="hh:mm A">
+									<option value="">hh:mm A</option>
+									<option value="12:00 AM" {{ old('check_out_time', $to_time) == '12:00 AM' ? 'selected' : '' }}>12:00 AM</option>
+									<option value="12:30 AM" {{ old('check_out_time', $to_time) == '12:30 AM' ? 'selected' : '' }}>12:30 AM</option>
+									<option value="01:00 AM" {{ old('check_out_time', $to_time) == '01:00 AM' ? 'selected' : '' }}>1:00 AM</option>
+									<option value="01:30 AM" {{ old('check_out_time', $to_time) == '01:30 AM' ? 'selected' : '' }}>1:30 AM</option>
+									<option value="02:00 AM" {{ old('check_out_time', $to_time) == '02:00 AM' ? 'selected' : '' }}>2:00 AM</option>
+									<option value="02:30 AM" {{ old('check_out_time', $to_time) == '02:30 AM' ? 'selected' : '' }}>2:30 AM</option>
+									<option value="03:00 AM" {{ old('check_out_time', $to_time) == '03:00 AM' ? 'selected' : '' }}>3:00 AM</option>
+									<option value="03:30 AM" {{ old('check_out_time', $to_time) == '03:30 AM' ? 'selected' : '' }}>3:30 AM</option>
+									<option value="04:00 AM" {{ old('check_out_time', $to_time) == '04:00 AM' ? 'selected' : '' }}>4:00 AM</option>
+									<option value="04:30 AM" {{ old('check_out_time', $to_time) == '04:30 AM' ? 'selected' : '' }}>4:30 AM</option>
+									<option value="05:00 AM" {{ old('check_out_time', $to_time) == '05:00 AM' ? 'selected' : '' }}>5:00 AM</option>
+									<option value="05:30 AM" {{ old('check_out_time', $to_time) == '05:30 AM' ? 'selected' : '' }}>5:30 AM</option>
+									<option value="06:00 AM" {{ old('check_out_time', $to_time) == '06:00 AM' ? 'selected' : '' }}>6:00 AM</option>
+									<option value="06:30 AM" {{ old('check_out_time', $to_time) == '06:30 AM' ? 'selected' : '' }}>6:30 AM</option>
+									<option value="07:00 AM" {{ old('check_out_time', $to_time) == '07:00 AM' ? 'selected' : '' }}>7:00 AM</option>
+									<option value="07:30 AM" {{ old('check_out_time', $to_time) == '07:30 AM' ? 'selected' : '' }}>7:30 AM</option>
+									<option value="08:00 AM" {{ old('check_out_time', $to_time) == '08:00 AM' ? 'selected' : '' }}>8:00 AM</option>
+									<option value="08:30 AM" {{ old('check_out_time', $to_time) == '08:30 AM' ? 'selected' : '' }}>8:30 AM</option>
+									<option value="09:00 AM" {{ old('check_out_time', $to_time) == '09:00 AM' ? 'selected' : '' }}>9:00 AM</option>
+									<option value="09:30 AM" {{ old('check_out_time', $to_time) == '09:30 AM' ? 'selected' : '' }}>9:30 AM</option>
+									<option value="10:00 AM" {{ old('check_out_time', $to_time) == '10:00 AM' ? 'selected' : '' }}>10:00 AM</option>
+									<option value="10:30 AM" {{ old('check_out_time', $to_time) == '10:30 AM' ? 'selected' : '' }}>10:30 AM</option>
+									<option value="11:00 AM" {{ old('check_out_time', $to_time) == '11:00 AM' ? 'selected' : '' }}>11:00 AM</option>
+									<option value="11:30 AM" {{ old('check_out_time', $to_time) == '11:30 AM' ? 'selected' : '' }}>11:30 AM</option>
+									<option value="12:00 PM" {{ old('check_out_time', $to_time) == '12:00 PM' ? 'selected' : '' }}>12:00 PM</option>
+									<option value="12:30 PM" {{ old('check_out_time', $to_time) == '12:30 PM' ? 'selected' : '' }}>12:30 PM</option>
+									<option value="01:00 PM" {{ old('check_out_time', $to_time) == '01:00 PM' ? 'selected' : '' }}>1:00 PM</option>
+									<option value="01:30 PM" {{ old('check_out_time', $to_time) == '01:30 PM' ? 'selected' : '' }}>1:30 PM</option>
+									<option value="02:00 PM" {{ old('check_out_time', $to_time) == '02:00 PM' ? 'selected' : '' }}>2:00 PM</option>
+									<option value="02:30 PM" {{ old('check_out_time', $to_time) == '02:30 PM' ? 'selected' : '' }}>2:30 PM</option>
+									<option value="03:00 PM" {{ old('check_out_time', $to_time) == '03:00 PM' ? 'selected' : '' }}>3:00 PM</option>
+									<option value="03:30 PM" {{ old('check_out_time', $to_time) == '03:30 PM' ? 'selected' : '' }}>3:30 PM</option>
+									<option value="04:00 PM" {{ old('check_out_time', $to_time) == '04:00 PM' ? 'selected' : '' }}>4:00 PM</option>
+									<option value="04:30 PM" {{ old('check_out_time', $to_time) == '04:30 PM' ? 'selected' : '' }}>4:30 PM</option>
+									<option value="05:00 PM" {{ old('check_out_time', $to_time) == '05:00 PM' ? 'selected' : '' }}>5:00 PM</option>
+									<option value="05:30 PM" {{ old('check_out_time', $to_time) == '05:30 PM' ? 'selected' : '' }}>5:30 PM</option>
+									<option value="06:00 PM" {{ old('check_out_time', $to_time) == '06:00 PM' ? 'selected' : '' }}>6:00 PM</option>
+									<option value="06:30 PM" {{ old('check_out_time', $to_time) == '06:30 PM' ? 'selected' : '' }}>6:30 PM</option>
+									<option value="07:00 PM" {{ old('check_out_time', $to_time) == '07:00 PM' ? 'selected' : '' }}>7:00 PM</option>
+									<option value="07:30 PM" {{ old('check_out_time', $to_time) == '07:30 PM' ? 'selected' : '' }}>7:30 PM</option>
+									<option value="08:00 PM" {{ old('check_out_time', $to_time) == '08:00 PM' ? 'selected' : '' }}>8:00 PM</option>
+									<option value="08:30 PM" {{ old('check_out_time', $to_time) == '08:30 PM' ? 'selected' : '' }}>8:30 PM</option>
+									<option value="09:00 PM" {{ old('check_out_time', $to_time) == '09:00 PM' ? 'selected' : '' }}>9:00 PM</option>
+									<option value="09:30 PM" {{ old('check_out_time', $to_time) == '09:30 PM' ? 'selected' : '' }}>9:30 PM</option>
+									<option value="10:00 PM" {{ old('check_out_time', $to_time) == '10:00 PM' ? 'selected' : '' }}>10:00 PM</option>
+									<option value="10:30 PM" {{ old('check_out_time', $to_time) == '10:30 PM' ? 'selected' : '' }}>10:30 PM</option>
+									<option value="11:00 PM" {{ old('check_out_time', $to_time) == '11:00 PM' ? 'selected' : '' }}>11:00 PM</option>
+									<option value="11:30 PM" {{ old('check_out_time', $to_time) == '11:30 PM' ? 'selected' : '' }}>11:30 PM</option>
+								</select>
 							</div>
 							<div>
 								<label>Name</label>
-								<input type="text" required="required" name="name" autocomplete="off" value="{{ $data['api']->history[0]->reserved_for }}" class="form-control name" placeholder="Customer name">
+								<input type="text" required name="name" autocomplete="off" value="{{ $data['api']->history[0]->reserved_for }}" class="form-control name" placeholder="Customer name">
 							</div>
 							<div>
 								<button id="btn_aval" class="btn btn-primary">Check Availability</button>
@@ -124,7 +234,7 @@ if(isset($data['api']->status_code)){
 <script type="text/javascript">
 	$(function(){
 		$("#btn_aval").attr('disabled', true);
-		$(".check_in_update, .check_out_update, .name").change(function(){
+		$(".check_in_date, .check_in_time , .check_out_date, .check_out_time, .name").change(function(){
 			$("#btn_aval").attr('disabled', false);
 		});
 	});
@@ -133,6 +243,19 @@ if(isset($data['api']->status_code)){
 		$("#btn_aval").attr('disabled', true);
 		$("#table").empty();
 		event.preventDefault();
+		var checkInDate = $('#check_in_date').val();
+        var checkInTime = $('#check_in_time').val();
+		var checkOutDate = $('#check_out_date').val();
+        var checkOutTime = $('#check_out_time').val();
+
+        // Combine date and time into a single value
+        var combinedCheckIn = checkInDate + ' ' + checkInTime;
+        var combinedCheckOut = checkOutDate + ' ' + checkOutTime;
+        // Set the combined value in the hidden input
+        $('#check_in_date').val(combinedCheckIn);
+		$('#check_out_date').val(combinedCheckOut);
+
+
 		var formData = $("#form").serialize();
 		$.ajax({
 			headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
@@ -160,6 +283,8 @@ if(isset($data['api']->status_code)){
 			error: function(response) {
 			},
 		});
+		$('#check_in_date').val(checkInDate);
+		$('#check_out_date').val(checkOutDate);
 	});
 	function confirmUpdate(el){
 		$(el).attr('disabled', true).text('Updating...');
@@ -265,7 +390,7 @@ if(isset($data['api']->status_code)){
 			        		icon='info';
 			        	}else if(res.status_code=="E00027"){
 			        		text='Reservation Cancelled!';
-			        		desc='The reservation has been cancelled but payment refund failed. Contact with the KingParking support team!';
+			        		desc='The reservation has been cancelled successfully and the refund amount will be transferred to you within 3 to 5 business days.';
 			        		icon='error';
 			        	}else if(res.status_code="I00001"){
 			        		text='Reservation Cancelled!';

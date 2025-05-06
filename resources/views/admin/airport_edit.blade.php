@@ -25,8 +25,46 @@
                     <div class="form-group">
                         <label class="col-md-12">Name</label>
                         <div class="col-md-12">
-                            <input type="text" required name="name" value="{{ $data->name }}" placeholder="Airport Name" autofocus readonly="readonly" class="form-control form-control-line"> </div>
+                            <input type="text" required name="name" value="{{ $data->name }}" placeholder="Airport Name" readonly="readonly" class="form-control form-control-line"> 
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Page Title</label>
+                        <div class="col-md-12">
+                            <input type="text" name="title" value="{{ $data->title }}" autofocus placeholder="Airport title" class="form-control form-control-line"> 
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Meta Title</label>
+                        <div class="col-md-12">
+                            <input type="text" name="meta_title" value="{{ $data->meta_title }}" placeholder="Meta Title" class="form-control form-control-line"> 
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Meta Description</label>
+                        <div class="col-md-12">
+                            <input type="text" name="description" value="{{ $data->description }}" placeholder="Airport title" class="form-control form-control-line"> 
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">H2 Text</label>
+                        <div class="col-md-12">
+                            <input type="text" name="h2" value="{{ $data->h2 }}" placeholder="Airport H2" class="form-control form-control-line"> 
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-12">Airport Description</label>
+                        <div class="col-md-12">
+                            <textarea rows="10" name="blog" placeholder="Airport Description" class="form-control form-control-line">{{ $data->blog }}</textarea>
+                        </div>
+                    </div>
+
+
                         <div class="form-group">
                             <label for="example-email" class="col-md-12">Cruise</label>
                             <div class="col-md-12">
@@ -41,7 +79,7 @@
                         <div class="col-sm-12">
                             <button class="btn btn-success">Update</button>
                         </div>
-                    </div>
+                       </div>
                 </form>
 
             </div>
