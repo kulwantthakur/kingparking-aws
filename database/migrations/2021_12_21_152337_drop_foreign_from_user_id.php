@@ -14,7 +14,7 @@ class DropForeignFromUserId extends Migration
     public function up()
     {
         Schema::table('reservations', function (Blueprint $table) {
-            $table->dropForeign(['user_id']);
+            // $table->dropForeign(['user_id']);
         });
     }
 

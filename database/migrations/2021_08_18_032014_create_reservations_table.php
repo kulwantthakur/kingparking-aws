@@ -15,10 +15,9 @@ class CreateReservationsTable extends Migration
     {
         Schema::create('reservations', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('user_id')->unsigned();
-            $table->bigInteger('location_id')->unsigned();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('location_id')->constrained()->onDelete('cascade');
             $table->string('type');
-            //$table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->string('reservation_number');
             $table->boolean('status')->default(true);
             $table->double('total_price');
@@ -34,6 +33,10 @@ class CreateReservationsTable extends Migration
      */
     public function down()
     {
+        Schema::table('reservations', function (Blueprint $table) {
+            $table->dropForeign(['user_id']);
+            $table->dropForeign(['location_id']);
+        });
         Schema::dropIfExists('reservations');
     }
 }
