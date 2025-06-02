@@ -93,4 +93,15 @@ class ForgotPasswordTest extends TestCase
 
         $response->assertStatus(302)->assertRedirect('/');
     }
+
+    /** @test */
+    public function it_returns_success_response_for_nonexistent_email()
+    {
+        $response = $this->postJson('/api/forgot-password', [
+            'email' => 'nonexistent@example.com'
+        ]);
+
+        $response->assertStatus(302)
+            ->assertRedirect('/');
+    }
 } 

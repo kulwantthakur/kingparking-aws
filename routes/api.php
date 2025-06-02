@@ -48,7 +48,7 @@ Route::group(['middleware' => ['auth:sanctum']], function () {
 });
 
 Route::middleware([
-    'throttle:3,5', // Rate limit: 3 requests per 10 minutes
+    'throttle:5,1', // Rate limit: 3 requests per 10 minutes
     'honeypot', // Honeypot protection
     'throttle:ip,60,1', // IP-based rate limiting: 60 requests per minute
 ])->post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('forgot-password');
