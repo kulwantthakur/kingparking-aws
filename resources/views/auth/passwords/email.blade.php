@@ -1,61 +1,52 @@
-@extends('layouts.app')
-
+@extends('layouts.master')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Reset Password') }}</div>
 
-                <div class="card-body">
+<!-- START: PAGE TITLE -->
+<div class="row page-title">
+    <div class="container clear-padding text-center flight-title">
+        <h3>RESET PASSWORD</h3>
+        <h4 class="thank">Enter your email to reset password</h4>
+    </div>
+</div>
+<!-- END: PAGE TITLE -->
+
+<!-- START: LOGIN/REGISTER -->
+<div class="row login-row">
+    <div class="container">
+        <div class="col-sm-7 sign-up-form mrg-top-0">
+            <div class="login-form mrg-top-0">
+                <div class="col-md-12">
+                    <h4>Reset Password</h4>
                     @if (session('status'))
                         <div class="alert alert-success" role="alert">
                             {{ session('status') }}
                         </div>
                     @endif
-                    @if ($errors->has('extra_field'))
-                    <div class="alert alert-danger">
-                        {{ $errors->first('extra_field') }}
-                    </div>
-                @endif
-                
-                    <form method="POST" action="{{ route('forgot-password') }}" id="reset-form">
+                    
+                    <form method="POST" action="{{ route('password.email') }}" id="reset-form">
                         @csrf
-
-                        <div class="form-group row">
-                            <label for="email" class="col-md-4 col-form-label text-md-right">{{ __('E-Mail Address') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                <input 
-                                    type="text" 
-                                    name="extra_field" 
-                                    id="extra_field" 
-                                    autocomplete="off" 
-                                    style="display: none;" 
-                                    />
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
+                        <label>Email</label>
+                        <div class="input-group">
+                            <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" placeholder="Email address" required autocomplete="email" autofocus>
+                            <span class="input-group-addon"><i class="fa fa-envelope-o fa-fw"></i></span>
                         </div>
 
-                        <div class="form-group row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Send Password Reset Link') }}
-                                </button>
-                            </div>
-                        </div>
+                        <input 
+                            type="text" 
+                            name="extra_field" 
+                            id="extra_field" 
+                            autocomplete="off" 
+                            style="display: none;" 
+                        />
+
+                        <button class="mrg-top-10" type="submit">SEND RESET LINK <i class="fa fa-paper-plane"></i></button>
                     </form>
                 </div>
-
             </div>
         </div>
     </div>
 </div>
+<!-- END: LOGIN/REGISTER -->
+
 @endsection
