@@ -5,6 +5,8 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 
 //temp route
 Route::get('migrate', function () {
@@ -87,9 +89,18 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
     });
 });
 
-// Route::get('otp-login',  [UserController::class, 'otpLogin'])->name('otp.login');
-// Route::post('otp-send', [UserController::class, 'sendOtp'])->name('otp.send');
-// Route::post('otp-verify', [UserController::class, 'verifyOtp'])->name('otp.verify');
+// Rate limit OTP and password reset routes
+Route::middleware('throttle:3,5')->group(function () {
+    Route::get('otp-login',  [UserController::class, 'otpLogin'])->name('otp.login');
+    Route::post('otp-send', [UserController::class, 'sendOtp'])->name('otp.send');
+    Route::post('otp-verify', [UserController::class, 'verifyOtp'])->name('otp.verify');
+    
+    // Password reset routes
+    Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+    Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+    Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+    Route::post('password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
+});
 
 // Route::get('direct-update',  [UserController::class, 'directUpdate'])->name('direct.update');
 

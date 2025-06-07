@@ -77,35 +77,42 @@ class UserController extends Controller
     public function sendOtp(Request $request)
     {
         $request->validate([
-            'ticket_no' => 'sometimes|required',
+            'ticket_no' => 'required',
             'email' => 'required|email'
         ]);
 
-        GuestLogin::where('email', $request->email)->delete();
+        // Check if user exists
         $user = User::where('email', $request->email)->first();
         if (!$user) {
             return back()->with('error', 'User not found.');
         }
-        $otp = $this->generateOtp();
-        if ($request->ticket_no) {
-            $ticket = Reservation::where('reservation_number', $request->ticket_no)->first();
-            if (!$ticket || $ticket->user_id != $user->id) {
-                return back()->with('error', 'Email and ticket number do not match or invalid data.');
-            }
-            $this->createGuestLogin($request->email, $otp, $request->ticket_no);
-            $this->sendOtpEmail($request->email, $otp);
 
-            return back()->with([
-                'email' => $request->email,
-                'ticket_no' => $request->ticket_no,
-                'success' => 'OTP has been sent to your email.'
-            ]);
+        // Validate reservation exists and is active
+        $reservation = Reservation::where('reservation_number', $request->ticket_no)
+            ->where('user_id', $user->id)
+            ->where('check_out', '>', now())
+            ->first();
+
+        if (!$reservation) {
+            return back()->with('error', 'No active reservation found for this ticket number.');
         }
-        $this->createGuestLogin($request->email, $otp);
+
+        // Rate limiting for OTP requests
+        $key = 'otp_requests_' . $request->ip();
+        if (Cache::get($key) >= 3) {
+            return back()->with('error', 'Too many OTP requests. Please try again later.');
+        }
+        Cache::add($key, 1, 300); // 5 minutes window
+        Cache::increment($key);
+
+        // Generate and send OTP
+        $otp = $this->generateOtp();
+        $this->createGuestLogin($request->email, $otp, $request->ticket_no);
         $this->sendOtpEmail($request->email, $otp);
 
         return back()->with([
             'email' => $request->email,
+            'ticket_no' => $request->ticket_no,
             'success' => 'OTP has been sent to your email.'
         ]);
     }
