@@ -90,7 +90,7 @@ Route::name('reservation.')->prefix('reservation')->group(function () {
 });
 
 // Rate limit OTP and password reset routes
-Route::middleware('throttle:3,5')->group(function () {
+Route::middleware('throttle:10,10')->group(function () {
     Route::get('otp-login',  [UserController::class, 'otpLogin'])->name('otp.login');
     Route::post('otp-send', [UserController::class, 'sendOtp'])->name('otp.send');
     Route::post('otp-verify', [UserController::class, 'verifyOtp'])->name('otp.verify');

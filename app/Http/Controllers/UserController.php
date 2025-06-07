@@ -77,24 +77,35 @@ class UserController extends Controller
     public function sendOtp(Request $request)
     {
         $request->validate([
-            'ticket_no' => 'required',
+            'ticket_no' => 'sometimes|required',
             'email' => 'required|email'
         ]);
 
-        // Check if user exists
+        GuestLogin::where('email', $request->email)->delete();
         $user = User::where('email', $request->email)->first();
         if (!$user) {
             return back()->with('error', 'User not found.');
         }
 
-        // Validate reservation exists and is active
-        $reservation = Reservation::where('reservation_number', $request->ticket_no)
-            ->where('user_id', $user->id)
-            ->where('check_out', '>', now())
-            ->first();
+        if($request->ticket_no) {
+            // Validate reservation exists and is active
+            $reservation = Reservation::where('reservation_number', $request->ticket_no)
+                ->where('user_id', $user->id)
+                ->where('check_out', '>', now())
+                ->first();
 
-        if (!$reservation) {
-            return back()->with('error', 'No active reservation found for this ticket number.');
+            if (!$reservation) {
+                return back()->with('error', 'No active reservation found for this ticket number.');
+            }
+        }
+
+        // Validate reservation exists and is active
+        $isReservationActive = Reservation::where('user_id', $user->id)
+        ->where('check_out', '>', now())
+        ->first();
+
+        if (!$isReservationActive) {
+            return back()->with('error', 'No active reservation found for this users.');
         }
 
         // Rate limiting for OTP requests
