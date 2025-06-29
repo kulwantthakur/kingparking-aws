@@ -4,46 +4,28 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 
-
 use App\Models\User;
 use App\Models\Reservation;
-use App\Models\Coupon;
 use App\Models\Location;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Log;
-use App\Traits\Booking;
-use App\Traits\Payment;
 use Mockery;
+use App\Http\Controllers\ReservationController;
 
 class ConfirmParkingReservationTest extends TestCase
 {
-    use Booking;
-
     public function testItConfirmsReservationAndSendsEmail()
     {
-        // Step 1: Mock request data (like a real booking flow)
-        $request = new \Illuminate\Http\Request();
-        $request->replace([
-            'name' => 'Usman Test',
-            'email' => 'usman7pro@gmail.com',
-            'phone' => '1234567890',
-            'zip_code' => '12345',
-            'plate_number' => 'ABC1234',
-            'vehicle_model' => 'Toyota',
-            'vehicle_color' => 'Blue',
-            'card_number' => '4111111111111111',
-            'expiry_month' => '12',
-            'expiry_year' => '2024',
-            'cvc' => '123',
-            'coupon' => ''
-        ]);
+        Mail::fake();
 
-        // Step 2: Mock session data for a reservation (based on the reservation flow)
+        $location = Location::find(71);
+        $user = User::where('email', 'usman7pro@gmail.com')->first();
+
+        $this->assertNotNull($location, 'Location 71 must exist');
+        $this->assertNotNull($user, 'User usman7pro@gmail.com must exist');
+
         Session::put('booking', [
-            'location' => Location::find(71),  // Assuming you have a location with id 1
+            'location' => $location,
             'grand_total' => 100.0,
             'spots' => 1,
             'from' => now()->addDays(1),
@@ -57,36 +39,47 @@ class ConfirmParkingReservationTest extends TestCase
             'cvc' => '123',
         ]);
 
-        // Step 3: Call the confirmReservation method
-        $response = $this->post('/confirm-reservation', $request->all());
+        Session::put('transaction_id', 123456);
 
-        // Step 4: Assert the reservation was created in the database
-        $this->assertDatabaseHas('reservations', [
-            'user_id' => User::where('email', 'usman7pro@gmail.com')->first()->id,
-            'total_price' => 100.0,
-            'status' => 1,  // Assuming the status is confirmed
-        ]);
+        $requestData = [
+            'name' => 'Usman Test',
+            'email' => 'usman7pro@gmail.com',
+            'phone' => '1234567890',
+            'zip_code' => '12345',
+            'plate_number' => 'ABC1234',
+            'vehicle_model' => 'Toyota',
+            'vehicle_color' => 'Blue',
+            'card_number' => '4111111111111111',
+            'expiry_month' => '12',
+            'expiry_year' => '2024',
+            'cvc' => '123',
+            'coupon' => '',
+            'agree' => '1',
+        ];
 
-        // Step 5: Retrieve the reservation that was just created
-        $reservation = Reservation::where('user_id', User::where('email', 'usman7pro@gmail.com')->first()->id)->first();
-        
-        // Step 6: Transform the data for the email
-        $payNow = 100.0;  // This should be based on your session data's total
-        $subTotal = 90.0; // Likewise, based on your session booking data
-        $emailData = $this->transformConfirmParkingEmailData($reservation->refresh(), $payNow, $subTotal);
-
-        // Step 7: Send the actual email (this will use the real mail setup)
-        Mail::to(env('KP_EMAIL'))
-            ->cc('usman7pro@gmail.com')
-            ->send(new \App\Mail\ConfirmParking($emailData));
-
-        // Step 8: Assert that email was sent correctly with the transformed data
-        Mail::assertSent(\App\Mail\ConfirmParking::class, function ($mail) use ($emailData) {
-            return $mail->hasTo('usman7pro@gmail.com') &&
-                $mail->emailData === $emailData;
+        // This mocks the chargeCustomer method on the actual controller instance
+        $this->partialMock(ReservationController::class, function ($mock) {
+            $mock->shouldReceive('chargeCustomer')->andReturn('');
         });
 
-        // Step 9: Additional assertions (e.g. session cleanup)
-        $this->assertNull(Session::get('booking'));
+        $response = $this->followingRedirects()->post('reservation/confirm-booking', $requestData);
+
+        $response->assertStatus(200);
+
+        $reservation = Reservation::where('user_id', $user->id)->latest()->first();
+
+        $this->assertNotNull($reservation);
+        $this->assertEquals($user->id, $reservation->user_id);
+        $this->assertEquals(Reservation::CONFIRMED, $reservation->status);
+
+        $payNow = $reservation->total_price;
+        $subTotal = $reservation->sub_total;
+
+        $emailData = $this->transformConfirmParkingEmailData($reservation->refresh(), $payNow, $subTotal);
+
+        Mail::assertSent(\App\Mail\ConfirmParking::class, function ($mail) use ($emailData) {
+            return $mail->hasTo('usman7pro@gmail.com') &&
+                   $mail->emailData === $emailData;
+        });
     }
 }

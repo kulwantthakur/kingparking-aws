@@ -263,6 +263,13 @@ class ParkingController extends Controller
 
                 $reservation->setStatus(Reservation::CONFIRMED);
 
+                //reset the coupon so it can be used again by the customer
+                if ($request->coupon == "RKP-$5-DISCOUNT") {
+                    $coupon->status = false;
+                    $coupon->reservation_id = null;
+                    $coupon->save();
+                }
+
                 return view('reservation/thankyou', $data);
 
             } else {
