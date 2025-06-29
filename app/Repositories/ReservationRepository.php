@@ -92,6 +92,14 @@ class ReservationRepository extends BaseRepository implements ReservationReposit
 
         $reservation->setStatus(Reservation::CONFIRMED);
 
+        //reset the coupon so it can be used again by the customer
+        if ($payload['coupon'] == "RKP-$5-DISCOUNT") {
+            $coupon = Coupon::where('coupon', $payload['coupon'])->first();
+            $coupon->status = false;
+            $coupon->reservation_id = null;
+            $coupon->save();
+        }
+
         return $data;
     }
 
