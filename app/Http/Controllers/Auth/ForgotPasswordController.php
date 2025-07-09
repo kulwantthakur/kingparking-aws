@@ -49,19 +49,18 @@ class ForgotPasswordController extends Controller
         Cache::increment($key);
 
         // Check if user has any active reservations
-        $hasActiveReservation = $user->reservation()
-            ->where('check_out', '>', now())
-            ->exists();
+        // $hasActiveReservation = $user->reservation()
+        //     ->where('check_out', '>', now())
+        //     ->exists();
 
-        if (!$hasActiveReservation) {
-            return back()->with('error', 'Password reset is only available for users with active reservations.');
-        }
+        // if (!$hasActiveReservation) {
+        //     return back()->with('error', 'Password reset is only available for users with active reservations.');
+        // }
 
         // Send password reset link
         $response = $this->broker()->sendResetLink(
             $request->only('email')
         );
-
         return $response == \Password::RESET_LINK_SENT
             ? back()->with('status', trans($response))
             : back()->withErrors(['email' => trans($response)]);
