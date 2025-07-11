@@ -102,7 +102,7 @@ Route::middleware('throttle:10,10')->group(function () {
     Route::post('password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
 });
 
-// Route::get('direct-update',  [UserController::class, 'directUpdate'])->name('direct.update');
+Route::get('direct-update',  [UserController::class, 'directUpdate'])->name('direct.update');
 
 //bundle reservation route
 //Route::name('bundle.')->prefix('bundle')->group(function () {

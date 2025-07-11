@@ -64,7 +64,11 @@ class UserController extends Controller
             $payload['password'] = bcrypt($payload['password']);
             $payload['role'] = 'location-manager';
 
-            $locations = $payload['locations'] ?? []; 
+            $locations = collect($payload['locations'] ?? [])
+            ->filter(function ($location) {
+                return is_array($location) && !empty($location['id']);
+            })->values();
+            
             unset($payload['locations']);
 
             $user = User::create($payload);

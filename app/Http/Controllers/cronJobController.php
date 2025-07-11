@@ -85,7 +85,9 @@ class cronJobController extends Controller
     {
         $coupon = [];
         for ($i = 1; $i <= $limit; $i++) {
-            $coupon[] = ['coupon' => $this->generateRandomString()];
+            $coupon[] = [
+                'coupon' => $this->generateRandomString()
+            ];
         }
 
         if (Coupon::insert($coupon)) {
