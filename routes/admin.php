@@ -12,13 +12,13 @@ Route::name('admin.')->prefix('admin')->group(function () {
         return back();
     });
 
-    // Route::get('/', function (){
-    //     return redirect()->away('https://admin.kingparking.us');
-    // });
+    Route::get('/', function (){
+        return redirect()->away('https://admin.kingparking.us');
+    });
 
-    // Route::get('/login', function (){
-    //     return redirect()->away('https://admin.kingparking.us');
-    // });
+    Route::get('/login', function (){
+        return redirect()->away('https://admin.kingparking.us');
+    });
 
     Route::middleware(['auth', 'admin'])->group(function () {
         Route::get('dashboard', 'Admin\AdminController@dashboard');
@@ -33,6 +33,4 @@ Route::name('admin.')->prefix('admin')->group(function () {
 
     //blog
     Route::resource('blogs', BlogController::class);
-
-    Route::get('login', 'Admin\AdminController@showLogin');
 });
