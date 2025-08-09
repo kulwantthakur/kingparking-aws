@@ -8,6 +8,7 @@ use App\Models\Coupon;
 use App\Models\Location;
 use App\Models\Review;
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 
 class cronJobController extends Controller
 {
@@ -81,18 +82,33 @@ class cronJobController extends Controller
         return 'slug updated successfully!';
     }
 
-    public function coupon($limit)
+    public function coupon(Request $request)
     {
-        $coupon = [];
-        for ($i = 1; $i <= $limit; $i++) {
-            $coupon[] = [
-                'coupon' => $this->generateRandomString()
+        // Validate incoming request
+        $request->validate([
+            'limit' => 'required|integer|min:1',
+            'price' => 'required|numeric|min:0',
+            'location_id' => 'required|integer',
+            'day' => 'required|string'
+        ]);
+    
+        $couponData = [];
+    
+        for ($i = 1; $i <= $request->limit; $i++) {
+            $couponData[] = [
+                'coupon' => $this->generateRandomString(),
+                'price' => $request->price,
+                'location_id' => $request->location_id,
+                'day' => $request->day,
             ];
         }
-
-        if (Coupon::insert($coupon)) {
-            return $limit.' coupon generated successfully.';
-        }
+    
+        // Insert coupons into DB
+        Coupon::insert($couponData);
+    
+        return response()->json([
+            'message' => $request->limit . ' coupons generated successfully.'
+        ]);
     }
 
     public function generateRandomString($length = 7)

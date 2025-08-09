@@ -117,7 +117,7 @@ Route::resource('reviews', ReviewController::class);
 Route::get('location-reviews/{id}', 'ReviewController@reviewByLocationID');
 
 //generate coupon routes
-Route::get('generate-coupon/{limit}', 'cronJobController@coupon');
+Route::get('generate-coupon', 'cronJobController@coupon');
 Route::get('verify-coupon/{coupon}', 'AjaxController@verifyCoupon');
 
 //admin routes
